@@ -5,6 +5,9 @@ import { getPostBySlug, getAllPosts } from '@/lib/blogData'
 import { notFound } from 'next/navigation'
 import JsonLd from '../../components/JsonLd'
 
+// Every slug is known at build time, so anything else is a real 404.
+export const dynamicParams = false
+
 // Generate static params for all blog posts (for static generation)
 export async function generateStaticParams() {
   const posts = getAllPosts()

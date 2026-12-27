@@ -1,3 +1,4 @@
+import { siteConfig } from '@/lib/seo'
 import JsonLd from '../components/JsonLd'
 // Blog Layout - SEO Optimized with Schema Markup
 // Handles metadata and structured data for blog section
@@ -70,12 +71,7 @@ export default function BlogLayout({ children }) {
       areaServed: 'IN',
       availableLanguage: ['English', 'Hindi', 'Punjabi']
     },
-    sameAs: [
-      'https://www.facebook.com/easebuilds',
-      'https://www.instagram.com/easebuilds',
-      'https://twitter.com/easebuilds',
-      'https://www.linkedin.com/company/easebuilds'
-    ]
+    sameAs: siteConfig.profiles
   }
 
   // Blog Schema - CollectionPage

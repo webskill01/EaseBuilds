@@ -156,7 +156,7 @@ export default function Hero() {
                 {[
                   { icon: FaUsers, value: 15, suffix: '', label: 'Projects', gradient: 'from-blue-50 to-cyan-50', iconGradient: 'from-blue-600 to-cyan-500', textColor: 'text-blue-600', borderColor: 'border-blue-100', delay: 0 },
                   { icon: FaAward, value: 10, suffix: '', label: 'Systems Live', gradient: 'from-green-50 to-emerald-50', iconGradient: 'from-green-600 to-emerald-500', textColor: 'text-green-600', borderColor: 'border-green-100', delay: 0.1 },
-                  { icon: FaClock, text: '2-4', label: 'Weeks', gradient: 'from-orange-50 to-red-50', iconGradient: 'from-orange-600 to-red-500', textColor: 'text-orange-600', borderColor: 'border-orange-100', delay: 0.2 }
+                  { icon: FaClock, text: '2-3', label: 'Weeks', gradient: 'from-orange-50 to-red-50', iconGradient: 'from-orange-600 to-red-500', textColor: 'text-orange-600', borderColor: 'border-orange-100', delay: 0.2 }
                 ].map((stat, index) => (
                   <motion.div
                     key={index}

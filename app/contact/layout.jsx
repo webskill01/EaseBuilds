@@ -1,3 +1,4 @@
+import { siteConfig } from '@/lib/seo'
 import JsonLd from '../components/JsonLd'
 // Contact Page Layout - SEO Optimized
 // Metadata and Schema Markup for Contact Page
@@ -103,7 +104,7 @@ export default function ContactLayout({ children }) {
         latitude: 30.3394,
         longitude: 76.4400
       },
-      email: 'info@easebuilds.in',
+      email: siteConfig.contact.email,
       openingHoursSpecification: [
         {
           '@type': 'OpeningHoursSpecification',

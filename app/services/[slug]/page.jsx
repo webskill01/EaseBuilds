@@ -157,7 +157,6 @@ export default function DynamicServicePage() {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   className="inline-flex items-center justify-center gap-2 px-5 py-3 w-72 bg-white text-blue-600 font-bold rounded-xl shadow-2xl text-lg"
-                  aria-label="Call EaseBuilds for service inquiry"
                 >
                   <FaPhoneAlt />
                   Call Now
@@ -170,7 +169,6 @@ export default function DynamicServicePage() {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   className="btn-whatsapp"
-                  aria-label="WhatsApp EaseBuilds"
                 >
                   <FaWhatsapp className="text-2xl" />
                   {serviceData.hero.cta}

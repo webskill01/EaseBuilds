@@ -5,6 +5,9 @@ import { services, generateServiceSchema } from '@/lib/servicesData'
 import { notFound } from 'next/navigation'
 import JsonLd from '../../components/JsonLd'
 
+// Every slug is known at build time, so anything else is a real 404.
+export const dynamicParams = false
+
 // Generate static params for all services
 export async function generateStaticParams() {
   return Object.values(services).map((service) => ({

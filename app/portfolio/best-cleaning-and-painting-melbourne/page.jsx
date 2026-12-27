@@ -257,7 +257,7 @@ export default function MelbourneCaseStudy() {
               <h2 className="text-2xl font-bold mb-3">Running a business in Australia?</h2>
               <p className="text-gray-300 mb-6">Tell me what you need. You will get a straight answer on whether I am the right fit.</p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="inline-block bg-green-500 hover:bg-green-600 text-white font-bold px-6 py-3 rounded-lg">
+                <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="inline-block bg-green-700 hover:bg-green-800 text-white font-bold px-6 py-3 rounded-lg">
                   Message on WhatsApp
                 </a>
                 <Link href="/portfolio" className="inline-block bg-white/10 hover:bg-white/20 text-white font-bold px-6 py-3 rounded-lg">

@@ -312,7 +312,7 @@ export default function LeadManagementPage() {
             ))}
           </div>
 
-          <p className="text-center text-sm text-gray-500 max-w-2xl mx-auto mt-8">
+          <p className="text-center text-sm text-gray-600 max-w-2xl mx-auto mt-8">
             One price covers all of it. The app is not a bigger plan — it is the same product, on a
             different screen.
           </p>

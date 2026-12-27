@@ -2,9 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Import Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@500;600;700;800;900&display=swap');
-
 @layer base {
   * {
     box-sizing: border-box;
@@ -25,7 +22,7 @@
 
   body {
     @apply bg-white text-gray-900;
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: var(--font-inter), system-ui, sans-serif;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
     width: 100%;
@@ -78,17 +75,14 @@
   /* Typography - Mobile First */
   h1 {
     @apply text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight;
-    font-family: 'Poppins', 'Inter', sans-serif;
   }
 
   h2 {
     @apply text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight;
-    font-family: 'Poppins', 'Inter', sans-serif;
   }
 
   h3 {
     @apply text-xl sm:text-2xl md:text-3xl font-semibold;
-    font-family: 'Poppins', 'Inter', sans-serif;
   }
 
   h4 {
@@ -185,8 +179,9 @@
      on the blue cards where white was originally chosen for contrast. */
   .btn-whatsapp {
     @apply btn;
-    @apply bg-green-500 text-white shadow-lg;
-    @apply hover:bg-green-600 hover:shadow-xl;
+    /* green-700: white text on green-500 is 2.3:1, WCAG AA needs 4.5:1 */
+    @apply bg-green-700 text-white shadow-lg;
+    @apply hover:bg-green-800 hover:shadow-xl;
   }
 
   /* Ghost Button - tertiary, in-page navigation */

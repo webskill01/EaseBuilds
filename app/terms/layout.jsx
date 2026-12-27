@@ -1,3 +1,4 @@
+import { siteConfig } from '@/lib/seo'
 import JsonLd from '../components/JsonLd'
 // Terms of Service Layout - SEO Optimized
 // Metadata and Schema Markup for Terms of Service Page
@@ -70,7 +71,7 @@ export default function TermsLayout({ children }) {
         '@type': 'ContactPoint',
         telephone: '+91-6283380110',
         contactType: 'Customer Service',
-        email: 'info@easebuilds.in',
+        email: siteConfig.contact.email,
         areaServed: 'IN',
         availableLanguage: ['English', 'Hindi', 'Punjabi']
       }
@@ -91,7 +92,7 @@ export default function TermsLayout({ children }) {
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: '+91-6283380110',
-      email: 'info@easebuilds.in',
+      email: siteConfig.contact.email,
       contactType: 'Customer Service',
       areaServed: 'IN',
       availableLanguage: ['English', 'Hindi', 'Punjabi']

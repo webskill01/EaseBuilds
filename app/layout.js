@@ -122,6 +122,17 @@ export default function RootLayout({ children }) {
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
               gtag('config', '${GA_ID}');
+              // One listener covers every contact link. Sends the page and link
+              // type only - never the href, which can hold a visitor's answers.
+              document.addEventListener('click', function(e){
+                var a = e.target.closest && e.target.closest('a[href]');
+                if (!a) return;
+                var h = a.getAttribute('href');
+                var n = h.indexOf('https://wa.me/') === 0 ? 'whatsapp_click'
+                  : h.indexOf('tel:') === 0 ? 'call_click'
+                  : h.indexOf('mailto:') === 0 ? 'email_click' : null;
+                if (n) gtag('event', n, { page_path: location.pathname });
+              }, true);
             `,
           }}
         />

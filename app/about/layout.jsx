@@ -1,3 +1,4 @@
+import { siteConfig } from '@/lib/seo'
 import JsonLd from '../components/JsonLd'
 // About Page Layout - SEO Optimized
 
@@ -80,18 +81,13 @@ export default function AboutLayout({ children }) {
       '@type': 'ContactPoint',
       telephone: '+916283380110',
       contactType: 'customer service',
-      email: 'info@easebuilds.in',
+      email: siteConfig.contact.email,
       areaServed: ['Patiala', 'Rajpura', 'Sangrur', 'Punjab'],
       availableLanguage: ['English', 'Hindi', 'Punjabi'],
     }],
     
     
-    sameAs: [
-      'https://facebook.com/easebuilds',
-      'https://twitter.com/easebuilds',
-      'https://linkedin.com/company/easebuilds',
-      'https://instagram.com/easebuilds',
-    ],
+    sameAs: siteConfig.profiles,
     
     knowsAbout: [
       'Web Development',

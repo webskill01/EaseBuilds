@@ -9,7 +9,6 @@ import {
   FaPaintBrush, 
   FaSearch,
   FaArrowRight,
-  FaStar,
   FaCheckCircle,
   FaEye,
   FaTimes
@@ -30,7 +29,6 @@ const services = [
     iconColor: 'text-blue-600',
     features: ['Responsive Design', 'Fast Loading', 'SEO Ready', 'Custom Features'],
     link: '/services/custom-website-design',
-    rating: 5,
     deliveryTime: '2-3 weeks'
   },
   {
@@ -45,7 +43,6 @@ const services = [
     features: ['Payment Gateway', 'Inventory', 'Analytics', 'Mobile Shopping'],
     // 7.1b: page deleted; store builds are custom-design scope now
     link: '/services/custom-website-design',
-    rating: 5,
     deliveryTime: '3 weeks'
   },
   {
@@ -59,7 +56,6 @@ const services = [
     iconColor: 'text-purple-600',
     features: ['Mobile First', 'Touch Optimized', 'Fast on 4G', 'PWA Ready'],
     link: '/services/custom-website-design',
-    rating: 5,
     deliveryTime: '2 weeks'
   },
   {
@@ -74,7 +70,6 @@ const services = [
     features: ['Core Web Vitals', 'Image Optimization', 'Code Splitting', 'CDN Setup'],
     // 7.1b: page deleted; Core Web Vitals work belongs with SEO
     link: '/services/seo-services',
-    rating: 5,
     deliveryTime: '1 week'
   },
   {
@@ -88,7 +83,6 @@ const services = [
     iconColor: 'text-pink-600',
     features: ['Brand Identity', 'User Research', 'Wireframing', 'Prototyping'],
     link: '/services/custom-website-design',
-    rating: 5,
     deliveryTime: '2-3 weeks'
   },
   {
@@ -102,7 +96,6 @@ const services = [
     iconColor: 'text-cyan-600',
     features: ['Local SEO', 'Keyword Research', 'On-Page SEO', 'Link Building'],
     link: '/services/seo-services',
-    rating: 5,
     deliveryTime: 'Ongoing'
   },
 ]
@@ -157,14 +150,7 @@ function ServiceCard({ service, index }) {
                   {service.description}
                 </p>
 
-                <div className="flex items-center gap-2">
-                  <div className="flex items-center gap-0.5">
-                    {[...Array(service.rating)].map((_, i) => (
-                      <FaStar key={i} className="text-yellow-400 text-xs" />
-                    ))}
-                  </div>
-                  <span className="text-xs font-semibold text-blue-600">{service.deliveryTime}</span>
-                </div>
+                <span className="block text-xs font-semibold text-blue-600">{service.deliveryTime}</span>
 
                 <div className="space-y-1.5">
                   {service.features.map((feature, idx) => (
@@ -194,6 +180,7 @@ function ServiceCard({ service, index }) {
                 <Link
                   href={service.link}
                   onClick={(e) => e.stopPropagation()}
+                  aria-label={`More about ${service.title}`}
                   className="w-9 h-9 flex items-center justify-center bg-gray-100 hover:bg-blue-50 rounded-xl transition-colors flex-shrink-0"
                 >
                   <FaArrowRight className={`${service.iconColor} text-sm`} />
@@ -233,7 +220,7 @@ function ServiceCard({ service, index }) {
                   className="flex items-center justify-center gap-2 px-4 py-2 bg-white text-gray-900 rounded-xl text-xs font-bold hover:bg-gray-100 transition-colors"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  Learn More
+                  Explore {service.title}
                   <FaArrowRight />
                 </Link>
                 
@@ -271,6 +258,7 @@ function ServiceCard({ service, index }) {
           >
             <button
               onClick={() => setShowModal(false)}
+              aria-label="Close details"
               className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center bg-gray-100 hover:bg-gray-200 rounded-full transition-colors z-10"
             >
               <FaTimes />

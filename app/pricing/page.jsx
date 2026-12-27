@@ -254,15 +254,15 @@ export default function PricingPage() {
 
           <ol className="grid sm:grid-cols-3 gap-6 max-w-5xl mx-auto">
             {QUOTE_STEPS.map((step, index) => (
-              <ScrollReveal key={step.title} direction="up" delay={index * 0.1}>
-                <li className="bg-white rounded-2xl border border-blue-100 p-6 h-full">
+              <li key={step.title} className="h-full">
+                <ScrollReveal direction="up" delay={index * 0.1} className="bg-white rounded-2xl border border-blue-100 p-6">
                   <span className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white flex items-center justify-center font-bold text-lg mb-4">
                     {index + 1}
                   </span>
                   <h3 className="font-bold text-gray-900 mb-2">{step.title}</h3>
                   <p className="text-sm text-gray-600 leading-relaxed">{step.body}</p>
-                </li>
-              </ScrollReveal>
+                </ScrollReveal>
+              </li>
             ))}
           </ol>
         </div>

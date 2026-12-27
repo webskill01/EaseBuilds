@@ -83,7 +83,7 @@ export default function QuoteForm({ steps, intro, whatsapp, title = 'EaseBuilds'
                   href={buildQuoteLink(whatsapp, intro, steps, answers)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full min-h-[52px] flex items-center justify-center gap-2 rounded-xl bg-green-600 px-6 font-bold text-white shadow-lg hover:bg-green-700 hover:shadow-xl transition-all"
+                  className="w-full min-h-[52px] flex items-center justify-center gap-2 rounded-xl bg-green-700 px-6 font-bold text-white shadow-lg hover:bg-green-800 hover:shadow-xl transition-all"
                 >
                   <FaWhatsapp aria-hidden="true" className="w-5 h-5" />
                   Send on WhatsApp

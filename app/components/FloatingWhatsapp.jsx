@@ -62,7 +62,8 @@ export default function FloatingWhatsApp() {
                   <span>Need help? Chat with us!</span>
                   <button
                     onClick={() => setShowTooltip(false)}
-                    className="text-gray-400 hover:text-white"
+                    aria-label="Dismiss message"
+                    className="flex items-center justify-center w-6 h-6 text-gray-300 hover:text-white"
                   >
                     <FaTimes className="text-xs" />
                   </button>
@@ -78,7 +79,7 @@ export default function FloatingWhatsApp() {
             href="https://wa.me/916283380110?text=Hi%20EaseBuilds!%20I%20need%20help%20with%20web%20development"
             target="_blank"
             rel="noopener noreferrer"
-            className="relative flex items-center justify-center w-14 h-14 bg-green-500 text-white rounded-full shadow-2xl hover:bg-green-600 transition-all group"
+            className="relative flex items-center justify-center w-14 h-14 bg-green-700 text-white rounded-full shadow-2xl hover:bg-green-800 transition-all group"
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
             aria-label="Chat on WhatsApp"
@@ -86,11 +87,6 @@ export default function FloatingWhatsApp() {
             
             {/* Icon */}
             <FaWhatsapp className="text-3xl relative z-10 group-hover:scale-110 transition-transform" />
-            
-            {/* Notification badge */}
-            <span className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center border-2 border-white">
-              1
-            </span>
           </motion.a>
         </motion.div>
       )}

@@ -201,15 +201,18 @@ export default function HowItWorks() {
               })
             }
           }}
-          className={`transition-all duration-300 rounded-full ${
-            activeStep === index 
-              ? `w-2 h-2 bg-gradient-to-r ${step.gradient}` 
-              : 'w-2 h-2 bg-gray-300'
-          }`}
+          className="w-6 h-6 flex items-center justify-center"
           role="tab"
           aria-selected={activeStep === index}
           aria-label={`View step ${index + 1}: ${step.title}`}
-        />
+        >
+          {/* 8px dot inside a 24px target (WCAG 2.5.8) */}
+          <span
+            className={`w-2 h-2 rounded-full transition-colors duration-300 ${
+              activeStep === index ? `bg-gradient-to-r ${step.gradient}` : 'bg-gray-300'
+            }`}
+          />
+        </button>
       ))}
     </div>
   </div>

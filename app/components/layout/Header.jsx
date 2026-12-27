@@ -203,6 +203,7 @@ export default function Header() {
               {/* Mobile Call Button */}
               <motion.a
                 href="tel:+916283380110"
+                aria-label="Call EaseBuilds"
                 className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg focus:outline-none"
                 whileTap={{ scale: 0.9 }}
               >

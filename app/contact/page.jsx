@@ -178,6 +178,7 @@ const handleSubmit = async (e) => {
 
     if (response.ok && data.success) {
       setFormStatus({ submitting: false, submitted: true, error: null })
+      window.gtag?.('event', 'generate_lead', { method: 'contact_form' })
       setFormData({ 
         name: '', 
         email: '', 

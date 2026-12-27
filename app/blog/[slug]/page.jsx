@@ -168,7 +168,8 @@ export default function BlogPostPage() {
                 <div className="flex items-center gap-2">
                   <FaCalendar />
                   <span>
-                    {new Date(post.publishedDate).toLocaleDateString('en-IN', {
+                    {post.updatedDate !== post.publishedDate && 'Updated '}
+                    {new Date(post.updatedDate).toLocaleDateString('en-IN', {
                       day: 'numeric',
                       month: 'long',
                       year: 'numeric'
@@ -266,9 +267,9 @@ export default function BlogPostPage() {
                 <div className="lg:hidden bg-white rounded-2xl shadow-lg p-6 mb-8">
                   <div className="flex items-center gap-2 mb-4">
                     <FaBookOpen className="text-blue-600" />
-                    <h3 className="font-bold text-gray-900">Table of Contents</h3>
+                    <p className="font-bold text-gray-900">Table of Contents</p>
                   </div>
-                  <nav className="space-y-2">
+                  <nav className="space-y-2" aria-label="Table of contents">
                     {post.tableOfContents.map((item) => (
                       <a
                         key={item.id}
