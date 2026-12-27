@@ -81,6 +81,7 @@ export default function init(root) {
         $('#pinfo').innerHTML = `<p>${p[3]}</p><a href="https://${p[2]}" target="_blank" rel="noopener">Open the live site</a>`
       })
     pi = i
+    ready(`/images/home/${p[0]}-m.avif`)
     await ready(src)
     if (r != pr) return
     if (!m.src.endsWith(src)) ghost(m, box.scrollTop)
@@ -100,7 +101,14 @@ export default function init(root) {
   if ($('#ptabs')) {
     $$('#ptabs button').forEach((b, i) => (b.onclick = () => showP(i)))
     tabs($('#ptabs'))
-    seen($('#ptabs'), () => showP(0), '600px')
+    seen(
+      $('#ptabs'),
+      () => {
+        showP(0)
+        P.forEach((p) => ready(`/images/home/${p[0]}-d.avif`))
+      },
+      '600px',
+    )
     $$('.viewer .seg button').forEach((b) => (b.onclick = () => showP(pi, b.dataset.v)))
   }
 
@@ -126,17 +134,17 @@ export default function init(root) {
     const m = $('.map'),
       q = $('#gq'),
       t = G[i][1]
-    if (!calm)
-      for (let k = 1; k <= t.length; k++) {
-        q.textContent = t.slice(0, k)
-        await wait(32)
-        if (r != run) return
-      }
-    q.textContent = t
-    fade($('#gcard'), cardG)
+    cardG()
     m.classList.remove('drop')
     void m.offsetWidth
     m.classList.add('drop')
+    if (!calm)
+      for (let k = 1; k <= t.length; k++) {
+        q.textContent = t.slice(0, k)
+        await wait(16)
+        if (r != run) return
+      }
+    q.textContent = t
   }
   if ($('#gchips')) {
     $$('#gchips button').forEach((b, i) => {
@@ -241,10 +249,10 @@ export default function init(root) {
   const kpi = (a) =>
     `<div class="kp">${a.map(([v, l, m, id]) => `<div><b ${id ? `id="${id}"` : ''} data-v="${v}" data-m="${m || ''}">0</b>${l}</div>`).join('')}</div>`
   const fm = (m) => (v) => (m == 'r' ? inr(v) : Math.round(v) + (m || ''))
-  const count = () =>
+  const count = (ms = 1100) =>
     $$('.kp b').forEach((b) => {
       const v = +b.dataset.v
-      roll(b, 0, v, fm(b.dataset.m), 1100)
+      roll(b, 0, v, fm(b.dataset.m), ms)
     })
   const chart = (title, data, money) =>
     `<div class="view" data-glide role="group" aria-label="View"><button aria-pressed="true" data-w="g">Graph</button><button aria-pressed="false" data-w="w">Today</button></div><div class="w1"><div class="ct"><h3>${title}</h3><button class="lk">Table</button><div class="rng" data-glide role="group" aria-label="Range"><button aria-pressed="false" data-r="7">7 days</button><button aria-pressed="true" data-r="30">30 days</button></div></div><div class="plot" tabindex="0" role="img"></div></div>`
@@ -308,7 +316,7 @@ export default function init(root) {
       el.classList.add('mo')
       const step = (tm) => {
         if (id != mr || !li.isConnected) return
-        const k = Math.min(1, Math.max(0, (tm - t0) / 520)),
+        const k = Math.min(1, Math.max(0, (tm - t0) / 300)),
           e = 1 - (1 - k) ** 3
         if (k == 1) {
           li.setAttribute('d', ln)
@@ -374,7 +382,7 @@ export default function init(root) {
                   { opacity: 0, translate: '0 6px' },
                   { opacity: 1, translate: '0 0' },
                 ],
-                { duration: 380, easing: 'cubic-bezier(.22,1,.36,1)' },
+                { duration: 200, easing: 'cubic-bezier(.22,1,.36,1)' },
               )
           })
         }),
@@ -510,25 +518,26 @@ export default function init(root) {
       },
     ],
   ]
+  let dr = 0
   const showS = (i) => {
     pick($('#stabs'), i)
     if (!$('#spanel').firstChild) {
       S[i][1]()
       return count()
     }
-    // the graph, tabs and totals stay put and change shape; only the words fade
-    S[i][1]()
-    count()
-    if (!calm)
-      $$('.kp div,.w2 > *,.ct h3', $('#spanel')).forEach((e, k) =>
-        e.animate(
-          [
-            { opacity: 0, translate: '0 8px' },
-            { opacity: 1, translate: '0 0' },
-          ],
-          { duration: 420, delay: Math.min(k, 5) * 35, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' },
-        ),
-      )
+    // Let the highlight paint first, then rebuild the panel. Only the last press counts.
+    const r = ++dr
+    requestAnimationFrame(() =>
+      setTimeout(() => {
+        if (r != dr) return
+        S[i][1]()
+        count(320)
+        if (!calm)
+          $$('.kp div,.w2 > *,.ct h3', $('#spanel')).forEach((e) =>
+            e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' }),
+          )
+      }),
+    )
   }
   if ($('#stabs')) {
     $$('#stabs button').forEach((b, i) => (b.onclick = () => showS(i)))
@@ -759,23 +768,47 @@ export default function init(root) {
     const T = $('#teaser')
     if (!calm && !navigator.connection?.saveData)
       watch((e) => (e[0].isIntersecting ? T.play().catch(() => {}) : T.pause()), { threshold: 0.35 }).observe(T)
-    const dlg = $('#dlg'),
-      openD = (h) => {
-        $('#dbody').innerHTML = h
-        dlg.showModal()
-      }
+    const dlg = $('#dlg')
+    let from = null
+    const flip = (back) => {
+      const a = from.getBoundingClientRect(),
+        b = dlg.getBoundingClientRect(),
+        small = {
+          opacity: 0,
+          transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${a.width / b.width})`,
+        },
+        big = { opacity: 1, transform: 'none' }
+      return dlg.animate(back ? [big, small] : [small, big], {
+        duration: back ? 220 : 340,
+        easing: back ? 'ease-in' : 'cubic-bezier(.22,1,.36,1)',
+        fill: back ? 'forwards' : 'none',
+      })
+    }
+    const openD = (el, h) => {
+      from = el
+      $('#dbody').innerHTML = h
+      dlg.showModal()
+      if (!calm) flip()
+    }
     $('#play').onclick = () => {
-      openD('<video src="/images/home/promo.mp4" controls autoplay playsinline width="608" height="1080"></video>')
+      openD(
+        $('.phone'),
+        '<video src="/images/home/promo.mp4" poster="/images/home/promo.avif" controls autoplay playsinline width="608" height="1080"></video>',
+      )
       T.pause()
     }
     $$('.post').forEach(
       (b) =>
         (b.onclick = () =>
-          openD(`<img src="/images/home/post${b.dataset.p}.avif" alt="${b.firstElementChild.alt}" width="588" height="735">`)),
+          openD(b, `<img src="/images/home/post${b.dataset.p}.avif" alt="${b.firstElementChild.alt}" width="588" height="735">`)),
     )
     const shut = async () => {
-      if (!calm) await dlg.animate({ opacity: 0, scale: 0.97 }, { duration: 180, easing: 'ease-in' }).finished
+      dlg.classList.add('bye')
+      if (!calm) await flip(true).finished
       dlg.close()
+      dlg.classList.remove('bye')
+      dlg.getAnimations().forEach((x) => x.cancel())
+      if (!calm && !navigator.connection?.saveData) T.play().catch(() => {})
     }
     $('#x').onclick = shut
     dlg.oncancel = (e) => {

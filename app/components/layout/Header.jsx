@@ -32,7 +32,6 @@ export default function Header() {
   const [drop, setDrop] = useState(false)
   const dropRef = useRef(null)
   const navRef = useRef(null)
-  const barRef = useRef(null)
   const pillRef = useRef(null)
   const isOn = (href) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`))
   const servicesOn = path.startsWith('/services')
@@ -40,30 +39,6 @@ export default function Header() {
   useEffect(() => {
     setOpen(false)
     setDrop(false)
-  }, [path])
-
-  // The glass takes its tone from whatever is passing underneath: clear with white
-  // text over blue, light with dark text over white.
-  useEffect(() => {
-    const bar = barRef.current
-    const under = new Set()
-    const io = new IntersectionObserver(
-      (es) => {
-        es.forEach((e) => (e.isIntersecting ? under.add(e.target) : under.delete(e.target)))
-        bar.dataset.tone = under.size ? 'blue' : 'white'
-      },
-      { rootMargin: '-34px 0px -94% 0px' },
-    )
-    const find = () =>
-      document
-        .querySelectorAll('.blue,.hero-viewport,nav[aria-label="Breadcrumb"],footer,.tone-ink,section[class*="from-blue-6"],section[class*="from-blue-7"]')
-        .forEach((el) => io.observe(el))
-    find()
-    const t = setTimeout(find, 600)
-    return () => {
-      clearTimeout(t)
-      io.disconnect()
-    }
   }, [path])
 
   // The highlight glides from the old page's link to the new one. It is set
@@ -109,7 +84,7 @@ export default function Header() {
 
   return (
     <header className="fixed inset-x-0 top-2 z-50 lg:top-3 mx-auto w-[calc(100%-24px)] max-w-[1252px]">
-      <div ref={barRef} data-tone="blue" className="site-glass flex items-center gap-1 rounded-2xl py-1 pl-3 pr-1.5 lg:py-[7px] lg:pl-3.5 lg:pr-2">
+      <div className="site-glass flex items-center gap-1 rounded-2xl py-1 pl-3 pr-1.5 lg:py-[7px] lg:pl-3.5 lg:pr-2">
         <Link href="/" className="mr-auto flex min-h-[40px] items-center gap-2 text-lg lg:min-h-[44px] lg:gap-2.5 lg:text-xl font-semibold">
           <Image src="/images/logo-mark.webp" alt="" width={36} height={36} priority className="h-[30px] w-[30px] lg:h-9 lg:w-9" />
           EaseBuilds

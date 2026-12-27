@@ -87,7 +87,7 @@ export default function init(root) {
             { opacity: 0, translate: '0 22px' },
             { opacity: 1, translate: '0 0' },
           ],
-          { duration: 620, delay: k * 85, easing: EASE, fill: 'backwards' },
+          { duration: 420, delay: k * 55, easing: EASE, fill: 'backwards' },
         ),
       )
     }

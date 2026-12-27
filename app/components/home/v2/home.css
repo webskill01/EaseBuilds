@@ -3609,13 +3609,13 @@
 }
 .hm :where(button, a, label, summary, input) {
   transition:
-    background-color 0.32s var(--ease),
-    color 0.32s var(--ease),
-    border-color 0.32s var(--ease),
-    box-shadow 0.32s var(--ease),
-    opacity 0.32s var(--ease),
+    background-color 0.18s ease-out,
+    color 0.18s ease-out,
+    border-color 0.18s ease-out,
+    box-shadow 0.18s ease-out,
+    opacity 0.18s ease-out,
     scale 0.2s var(--ease),
-    translate 0.32s var(--ease);
+    translate 0.18s ease-out;
 }
 .hm :where([data-glide]) {
   position: relative;
@@ -3629,15 +3629,12 @@
   background: #fff;
   box-shadow: 0 8px 18px -10px rgb(4 18 74 / 0.6);
   pointer-events: none;
-  transition:
-    transform 0.46s var(--ease),
-    width 0.46s var(--ease),
-    height 0.46s var(--ease);
+  transform-origin: 0 0;
 }
 .hm .gl > button {
   position: relative;
   z-index: 1;
-  transition: color 0.3s var(--ease);
+  transition: color 0.16s ease-out;
 }
 .hm .gl > button[aria-pressed='true'],
 .hm .gl > button[aria-pressed='true']:hover,
@@ -3675,8 +3672,8 @@
 }
 .hm .frame {
   transition:
-    border-radius 0.5s var(--ease),
-    border-width 0.5s var(--ease);
+    border-radius 0.34s var(--ease),
+    border-width 0.34s var(--ease);
 }
 .hm .plot.mo .ln {
   animation: none;
@@ -3684,24 +3681,74 @@
 }
 .hm .plot.mo text,
 .hm .plot.mo circle {
-  animation: soft 0.4s 0.18s var(--ease) backwards;
+  animation: soft 0.2s 0.12s var(--ease) backwards;
 }
 @keyframes soft {
   from {
     opacity: 0;
   }
 }
-.hm dialog[open] {
-  animation: dlgin 0.34s var(--ease);
+.hm dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: fit-content;
+  height: fit-content;
+  max-width: calc(100vw - 32px);
+  max-height: none;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+}
+.hm dialog::backdrop {
+  background: rgb(4 14 52 / 0.78);
 }
 .hm dialog[open]::backdrop {
   animation: soft 0.3s ease-out;
 }
-@keyframes dlgin {
-  from {
-    opacity: 0;
-    scale: 0.95;
-  }
+.hm dialog.bye::backdrop {
+  opacity: 0;
+  transition: opacity 0.2s ease-in;
+}
+.hm #dbody :is(video, img) {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 32px);
+  max-height: min(84svh, 860px);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.6);
+}
+.hm #dbody video {
+  height: min(84svh, 860px);
+  aspect-ratio: 608/1080;
+}
+.hm #x {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: var(--deep);
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 22px -6px rgb(0 0 0 / 0.55);
+}
+.hm #x:hover {
+  background: #dce7ff;
+}
+.hm #x svg {
+  width: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
 }
 
 /* text and buttons always sit above a neighbour's shadow */
@@ -3754,13 +3801,71 @@
     padding-top: 74px;
   }
 }
-.hm .phone.device,
-.hm .phone {
-  border-width: 5px;
+
+/* every phone has the same thin edge */
+.hm .device,
+.hm .mob,
+.hm .phone,
+.hm .chat.device,
+.hm .frame.m {
+  border-width: 3px;
 }
 @media (max-width: 799px) {
-  .hm .phone.device,
-  .hm .phone {
-    border-width: 4px;
+  .hm .device,
+  .hm .mob,
+  .hm .phone,
+  .hm .chat.device,
+  .hm .frame.m {
+    border-width: 2px;
+  }
+}
+
+.hm .playbtn {
+  min-height: 42px;
+  padding: 0 16px 0 10px;
+  gap: 6px;
+  font-size: 1rem;
+}
+.hm .playbtn svg {
+  width: 20px;
+}
+@media (max-width: 799px) {
+  .hm .playbtn {
+    bottom: 12px;
+    min-height: 34px;
+    padding: 0 13px 0 7px;
+    gap: 4px;
+    font-size: 0.9rem;
+  }
+  .hm .playbtn svg {
+    width: 17px;
+  }
+  .hm .playbtn::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+  }
+}
+
+/* The map card answers the click at once. No blur here: re-blurring the whole
+   map on every frame is what made the card stutter. */
+.hm .map .glass {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: linear-gradient(180deg, #fff, rgb(246 249 255 / 0.95));
+}
+.hm .drop .gcard {
+  animation: up 0.34s var(--ease) backwards;
+}
+.hm .drop .pinwrap {
+  animation: drop 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.hm .drop .route {
+  animation: route 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes up {
+  from {
+    transform: translateY(28px);
+    opacity: 0;
   }
 }

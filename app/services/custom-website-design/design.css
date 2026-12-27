@@ -205,9 +205,9 @@
   border-radius: 18px;
   border: 1px solid transparent;
   transition:
-    background-color 0.4s var(--ease),
-    border-color 0.4s var(--ease),
-    box-shadow 0.4s var(--ease);
+    background-color 0.24s var(--ease),
+    border-color 0.24s var(--ease),
+    box-shadow 0.24s var(--ease);
 }
 .hm .wi.on {
   background: var(--pale);
@@ -246,7 +246,7 @@
   border-radius: 2px;
   background: var(--blue);
   transition:
-    rotate 0.4s var(--ease),
+    rotate 0.28s var(--ease),
     background-color 0.3s;
 }
 .hm .wi i:after {
@@ -266,15 +266,15 @@
   opacity: 0;
   visibility: hidden;
   transition:
-    grid-template-rows 0.46s var(--ease),
+    grid-template-rows 0.3s var(--ease),
     opacity 0.3s var(--ease),
-    visibility 0s 0.46s;
+    visibility 0s 0.3s;
 }
 .hm .wi.on .wd {
   grid-template-rows: 1fr;
   opacity: 1;
   visibility: visible;
-  transition-delay: 0s, 0.08s, 0s;
+  transition-delay: 0s;
 }
 .hm .wd > div {
   overflow: hidden;
@@ -329,18 +329,18 @@
   visibility: hidden;
   translate: 0 10px;
   transition:
-    opacity 0.2s ease-in,
-    translate 0.2s ease-in,
-    visibility 0s 0.2s;
+    opacity 0.1s ease-in,
+    translate 0.1s ease-in,
+    visibility 0s 0.1s;
 }
 .hm .pn.on {
   opacity: 1;
   visibility: visible;
   translate: 0 0;
   transition:
-    opacity 0.42s 0.12s var(--ease),
-    translate 0.46s 0.12s var(--ease),
-    visibility 0s 0.12s;
+    opacity 0.24s 0.03s var(--ease),
+    translate 0.26s 0.03s var(--ease),
+    visibility 0s;
 }
 .hm .ticks {
   list-style: none;
@@ -409,7 +409,7 @@
 /* the sample site */
 .hm .lab {
   --ac: #1b50dc;
-  transition: --ac 0.6s var(--ease);
+  transition: --ac 0.35s var(--ease);
   height: min(500px, 100svh - 180px);
   display: grid;
   place-items: center;
@@ -428,12 +428,12 @@
   width: 100%;
   height: 100%;
   container-type: inline-size;
-  transition: border-radius 0.5s var(--ease);
+  transition: border-radius 0.34s var(--ease);
 }
 .hm .lab[data-s='m'] .lfr {
   width: auto;
   aspect-ratio: 9/16.4;
-  border: 5px solid #06143f;
+  border: 3px solid #06143f;
   border-radius: 34px;
 }
 .hm .lsite {
@@ -580,8 +580,8 @@
   translate: 0 16px;
   visibility: hidden;
   transition:
-    opacity 0.4s var(--ease),
-    translate 0.5s var(--ease),
+    opacity 0.24s var(--ease),
+    translate 0.28s var(--ease),
     visibility 0s 0.4s;
 }
 .hm .lab.g .lgo {
@@ -1041,5 +1041,10 @@
   }
   .hm .lab[data-s='d'] .lfr {
     height: 270px;
+  }
+}
+@media (max-width: 799px) {
+  .hm .lab[data-s='m'] .lfr {
+    border-width: 2px;
   }
 }
