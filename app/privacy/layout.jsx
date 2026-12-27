@@ -6,7 +6,7 @@ import JsonLd from '../components/JsonLd'
 // SEO Metadata - Optimized lengths
 export const metadata = {
   title: 'Privacy Policy - EaseBuilds Web Development Patiala', // 53 chars
-  description: 'Privacy Policy for EaseBuilds web development services. Learn how we collect, use, and protect your personal information, and how to have it corrected or deleted.',
+  description: 'Privacy Policy for EaseBuilds. How we collect, use, and protect your personal information, and how to have it corrected or deleted.',
   openGraph: {
     // Next replaces openGraph across segments, it does not deep-merge, so a
     // child that sets a partial object drops the root layout's og:site_name
@@ -54,8 +54,8 @@ export default function PrivacyLayout({ children }) {
     name: 'Privacy Policy',
     description: 'Privacy Policy and data protection information for EaseBuilds web development services',
     url: 'https://easebuilds.in/privacy',
-    lastReviewed: '2025-01-01',
-    dateModified: '2025-01-01',
+    lastReviewed: '2026-12-28',
+    dateModified: '2026-12-28',
     datePublished: '2024-01-01',
     isPartOf: {
       '@type': 'WebSite',

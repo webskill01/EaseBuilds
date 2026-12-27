@@ -26,9 +26,7 @@ const PARTS = [
           'Fill out contact forms',
           'Request quotes or consultations',
           'Sign up for services',
-          'Subscribe to newsletter',
           'Contact via phone/WhatsApp',
-          'Participate in surveys',
         ]}
       />
       <div className="box">
@@ -89,7 +87,7 @@ const PARTS = [
     <>
       <h2>3. Cookies &amp; Tracking</h2>
       <p>
-        We use cookies to enhance your experience, analyze traffic, and serve relevant content. You can control cookies through your
+        We use cookies to keep the website working and to understand how it is used. We do not use advertising cookies. You can control cookies through your
         browser settings.
       </p>
       <div className="tw" tabIndex={0} role="region" aria-label="Cookies we use">
@@ -105,7 +103,6 @@ const PARTS = [
             {[
               ['Essential', 'Required for functionality', 'Required'],
               ['Analytics', 'Understand usage patterns', 'Optional'],
-              ['Marketing', 'Advertising & remarketing', 'Optional'],
             ].map(([type, use, need]) => (
               <tr key={type}>
                 <td>
@@ -163,7 +160,7 @@ export default function PrivacyPage() {
     <Legal
       title="Privacy Policy"
       text="We respect your privacy and are committed to protecting your personal data"
-      dates="Last updated: January 1, 2025"
+      dates="Last updated: December 28, 2026"
       points={[
         ['Data Protection', 'Industry-standard security measures protect your information'],
         ['Secure Storage', 'Encrypted storage compliant with Indian data laws'],
