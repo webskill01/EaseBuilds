@@ -806,3 +806,21 @@
     text-shadow: none !important;
   }
 }
+
+/* Pages that open on a blue hero: the breadcrumb lies over it, so one blue runs
+   unbroken from the top of the page. Pages with a white top keep the solid bar. */
+body:has(.hero-viewport, .inner) nav[aria-label='Breadcrumb'] {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 6;
+  background: none;
+}
+body .hero-viewport {
+  padding-top: 112px;
+  padding-bottom: 40px;
+}
+@media (min-width: 1024px) {
+  body .hero-viewport {
+    padding-top: 128px;
+  }
+}

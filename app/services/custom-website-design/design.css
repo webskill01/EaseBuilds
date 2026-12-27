@@ -988,13 +988,6 @@
   }
 }
 
-/* the breadcrumb lies over the hero, so the blue runs unbroken from the top */
-body:has(.inner) nav[aria-label='Breadcrumb'] {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 6;
-  background: none;
-}
 .hm .lab .lph {
   min-height: 74px;
 }
