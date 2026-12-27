@@ -6,7 +6,7 @@ import JsonLd from '../components/JsonLd'
 // SEO Metadata - Optimized lengths
 export const metadata = {
   title: 'Privacy Policy - EaseBuilds Web Development Patiala', // 53 chars
-  description: 'Privacy Policy for EaseBuilds web development services. Learn how we collect, use, and protect your personal information. GDPR compliant. Contact +91 6283380110', // 159 chars
+  description: 'Privacy Policy for EaseBuilds web development services. Learn how we collect, use, and protect your personal information, and how to have it corrected or deleted.',
   openGraph: {
     // Next replaces openGraph across segments, it does not deep-merge, so a
     // child that sets a partial object drops the root layout's og:site_name
