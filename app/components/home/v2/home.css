@@ -4017,3 +4017,21 @@
     scroll-margin-top: 32px;
   }
 }
+
+/* phone screens: straight sides, only slightly rounded corners */
+.hm.hm :is(.device, .phone, .mob, .chat.device, .frame.m, .tvp),
+.hm.hm .sitev .frame.m {
+  border-radius: 14px;
+}
+.hm.hm .hero .mob {
+  border-radius: 11px;
+}
+@media (max-width: 799px) {
+  .hm.hm :is(.device, .phone, .chat.device, .frame.m, .tvp),
+  .hm.hm .sitev .frame.m {
+    border-radius: 12px;
+  }
+  .hm.hm .hero .mob {
+    border-radius: 8px;
+  }
+}

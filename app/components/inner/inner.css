@@ -2891,7 +2891,6 @@
 }
 .hm .sitev .frame.m {
   border-width: 3px;
-  border-radius: 26px;
 }
 .hm .sitev .bar {
   flex: none;
@@ -4474,4 +4473,22 @@
 /* same backdrop under photos and icons, so it does not blink when they swap */
 .hm .whyg .shotv:not(.dr) {
   background: radial-gradient(circle at 50% 42%, #fff, #d9e5ff);
+}
+
+/* the chat phone on the EaseBot page is a full-length phone on every screen */
+.hm .tg {
+  height: clamp(440px, 100svh - 290px, 560px);
+}
+@media (max-width: 1099px) {
+  .hm .tg {
+    height: 580px;
+  }
+}
+@media (max-width: 799px) {
+  .hm .tg {
+    height: clamp(480px, 70svh, 620px);
+  }
+  .hm .phn {
+    height: clamp(430px, 58svh, 540px);
+  }
 }

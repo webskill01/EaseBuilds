@@ -29,6 +29,25 @@ const item = (on) => `relative z-10 inline-flex min-h-[44px] items-center gap-2 
 
 export default function Header() {
   const path = usePathname()
+
+  // Every page switch starts at the top. Back and forward keep the place you were at,
+  // and links to a section (#...) go to that section.
+  const back = useRef(false)
+  const first = useRef(true)
+  useEffect(() => {
+    const pop = () => (back.current = true)
+    window.addEventListener('popstate', pop)
+    return () => window.removeEventListener('popstate', pop)
+  }, [])
+  useEffect(() => {
+    const skip = first.current || back.current || window.location.hash
+    first.current = back.current = false
+    if (skip) return
+    const top = () => window.scrollTo({ top: 0, behavior: 'instant' })
+    top()
+    const raf = requestAnimationFrame(top)
+    return () => cancelAnimationFrame(raf)
+  }, [path])
   const [open, setOpen] = useState(false)
   const [drop, setDrop] = useState(false)
   const dropRef = useRef(null)
