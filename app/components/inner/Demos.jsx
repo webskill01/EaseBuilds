@@ -7,6 +7,7 @@ const PAGES = {
   seo: () => import('@/app/services/seo-services/demo'),
   auto: () => import('@/app/services/business-automation/demo'),
   easebot: () => import('@/app/services/lead-management/demo'),
+  pricing: () => import('@/app/pricing/demo'),
 }
 
 // Shared panels and steps first, then the page's own demo. Loads after the page

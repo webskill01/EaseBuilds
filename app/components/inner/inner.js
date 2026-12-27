@@ -1,5 +1,5 @@
 // Behaviour shared by every inner page: reason lists, stacked panels and steps.
-import { ghost, ready } from '@/app/components/home/v2/motion'
+import { EASE, calm, ghost, ready } from '@/app/components/home/v2/motion'
 
 // Panels lie on top of each other, so a section never changes height.
 export const show = (box, i) =>
@@ -54,10 +54,23 @@ export default function init(root) {
         if (!im || im.src.endsWith(src)) return
         await ready(src)
         if (r != run) return
-        ghost(im)
-        im.src = src
-        im.alt = w.dataset.alt || ''
-        im.parentElement.classList.toggle('ico', !w.dataset.alt)
+        const put = () => {
+          im.src = src
+          im.alt = w.dataset.alt || ''
+          im.parentElement.classList.toggle('ico', !w.dataset.alt)
+        }
+        if (w.dataset.alt || calm()) {
+          if (w.dataset.alt) ghost(im)
+          return put()
+        }
+        // Icons are see-through, so two at once look like a glitch: one leaves, then the next arrives.
+        const out = im.animate([{}, { opacity: 0, scale: 0.86 }], { duration: 110, easing: 'ease-in', fill: 'forwards' })
+        await out.finished.catch(() => {})
+        if (r != run) return out.cancel()
+        put()
+        await im.decode().catch(() => {})
+        out.cancel()
+        if (r == run) im.animate([{ opacity: 0, scale: 0.86 }, {}], { duration: 260, easing: EASE })
       }
     })
   })

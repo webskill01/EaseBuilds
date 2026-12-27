@@ -166,7 +166,7 @@ function Check() {
   )
 }
 
-const SHORT = ['Local', 'On-page', 'Technical', 'Content', 'Links', 'Competitors']
+const SHORT = ['Local', 'On-page', 'Technical', 'Content', 'Competitors']
 
 export default function SeoServices() {
   return (

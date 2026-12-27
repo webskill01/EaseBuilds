@@ -177,18 +177,19 @@
   .btn-primary {
     @apply btn;
     @apply text-white;
-    background: linear-gradient(180deg, #2f66ee, #1746c4);
+    /* hover changes only the colour under a fixed gradient, so nothing flashes */
+    background: linear-gradient(180deg, rgb(12 44 150 / 0), rgb(12 44 150 / 0.62)) #2f66ee;
     box-shadow: var(--glass-edge);
-    &:hover { background: linear-gradient(180deg, #1f52d6, #0f3494); }
+    &:hover { background-color: #1a49c4; }
   }
 
   /* Secondary Button - phone, and any second-choice action */
   .btn-secondary {
     @apply btn;
     @apply text-blue-700 border border-blue-600/40;
-    background: linear-gradient(180deg, #fff, rgb(255 255 255 / 0.86));
+    background: linear-gradient(180deg, #fff, rgb(255 255 255 / 0.86)) rgb(255 255 255 / 0);
     box-shadow: inset 0 -10px 16px -10px rgb(42 99 240 / 0.3), 0 14px 26px -16px rgb(2 12 60 / 0.55);
-    &:hover { background: #fff; }
+    &:hover { background-color: #fff; }
   }
 
   /* WhatsApp Button - the primary CTA sitewide (Task 7.4).
@@ -199,9 +200,9 @@
     /* green-700: white text on green-500 is 2.3:1, WCAG AA needs 4.5:1 */
     /* navy, so it stands out on white and on the blue sections alike */
     @apply text-white;
-    background: linear-gradient(180deg, #12307f, #071848);
+    background: linear-gradient(180deg, rgb(4 14 48 / 0), rgb(4 14 48 / 0.8)) #12307f;
     box-shadow: var(--glass-edge);
-    &:hover { background: linear-gradient(180deg, #0d2566, #04102f); }
+    &:hover { background-color: #0b1f58; }
   }
 
   /* Ghost Button - tertiary, in-page navigation */

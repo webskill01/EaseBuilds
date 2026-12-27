@@ -436,7 +436,7 @@ const PRICES = [
   ],
 ]
 
-export function Prices() {
+export function Prices({ here }) {
   return (
     <section className="calc scr" id="prices">
       <div className="wrap">
@@ -444,9 +444,11 @@ export function Prices() {
           <h2>
             Tick what you need, <em>see the price</em>
           </h2>
-          <a className="more" href="/pricing">
-            Full pricing details
-          </a>
+          {!here && (
+            <a className="more" href="/pricing">
+              Full pricing details
+            </a>
+          )}
         </div>
         <div className="tabs ctabs" role="group" aria-label="Service group" id="ctabs" data-glide>
           {PRICES.map((g, i) => (
@@ -527,7 +529,7 @@ export function Quote() {
   )
 }
 
-export function Faq({ faqs, title }) {
+export function Faq({ faqs, title, intro }) {
   return (
     <section className="faq scr" id="questions">
       <div className="wrap">
@@ -539,6 +541,7 @@ export function Faq({ faqs, title }) {
               </>
             )}
           </h2>
+          {intro && <p className="intro">{intro}</p>}
           <form className="askme" id="askme">
             <label htmlFor="myq">Yours is not here? Ask it.</label>
             <textarea id="myq" maxLength={400} placeholder="Type your question" />
