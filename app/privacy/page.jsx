@@ -111,8 +111,8 @@ const PARTS = [
                 <td>
                   <strong>{type}</strong>
                 </td>
-                <td>{use}</td>
-                <td>{need}</td>
+                <td data-l="What it is for">{use}</td>
+                <td data-l="Needed?">{need}</td>
               </tr>
             ))}
           </tbody>
