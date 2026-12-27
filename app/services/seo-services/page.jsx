@@ -2,7 +2,7 @@ import HomeDemos from '@/app/components/home/v2/HomeDemos'
 import { map } from '@/app/components/home/v2/map'
 import { Contact, Faq, Google, Icon } from '@/app/components/home/v2/sections'
 import Demos from '@/app/components/inner/Demos'
-import { Band, Dots, Glass, Hero, Other, Process, Reasons, Seg, Tick, Wa } from '@/app/components/inner/parts'
+import { Band, Dots, Glass, Hero, Other, Process, Reasons, Seg, TableSec, Tick, Wa } from '@/app/components/inner/parts'
 import { services } from '@/lib/servicesData'
 
 const S = services.seoServices
@@ -224,6 +224,48 @@ export default function SeoServices() {
           }
           intro="Step-by-step journey from start to finish. The first four have an end, the last two keep going."
           steps={S.process}
+        />
+        <TableSec
+          id="choose"
+          title={
+            <>
+              How to choose an <em>SEO company in Patiala</em>
+            </>
+          }
+          intro="Ask every company the same six questions, us included. The answers tell you more than a sales call."
+          head={['Ask this', 'A good answer', 'Walk away if']}
+          rows={[
+            [
+              'Can you guarantee the first position?',
+              'No. Google decides, and nobody outside Google controls it.',
+              'They say yes, or give a date for it.',
+            ],
+            [
+              'Which searches will you work on?',
+              'A written list of searches people really make, agreed before you pay.',
+              'They say “all your keywords”.',
+            ],
+            [
+              'Who owns the accounts?',
+              'You do: Google profile, Search Console and Analytics are in your name.',
+              'They keep the logins, or you cannot see them.',
+            ],
+            [
+              'How will you get me more reviews?',
+              'A simple way to ask your real customers.',
+              'They offer to buy or write reviews. Google can remove them and penalise your profile.',
+            ],
+            [
+              'What will I see each month?',
+              'Positions, impressions and enquiries, from your own accounts.',
+              'You get a screenshot or a score you cannot check.',
+            ],
+            [
+              'What do I keep if I stop?',
+              'Every page, the profile and all the logins.',
+              'Pages or links disappear when you leave.',
+            ],
+          ]}
         />
         <Band
           title={

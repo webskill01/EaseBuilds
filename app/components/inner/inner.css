@@ -4492,3 +4492,80 @@
     height: clamp(430px, 58svh, 540px);
   }
 }
+
+/* price list and comparison tables */
+.hm .ptab {
+  padding: clamp(48px, 6vw, 88px) 0;
+  background: #fff;
+  scroll-margin-top: 56px;
+}
+.hm .ptab table {
+  width: 100%;
+  margin-top: 28px;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  text-align: left;
+  line-height: 1.4;
+}
+.hm .ptab :is(th, td) {
+  padding: 18px 24px;
+  vertical-align: top;
+}
+.hm .ptab thead th {
+  background: var(--pale);
+  color: var(--deep);
+  font-weight: 650;
+}
+.hm .ptab tbody :is(th, td) {
+  border-top: 1px solid var(--line);
+}
+.hm .ptab tbody th {
+  width: 27%;
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+.hm #prices td:nth-child(2) {
+  white-space: nowrap;
+  font-size: 1.2rem;
+  font-weight: 650;
+  color: var(--blue);
+}
+.hm .ptab .tn {
+  margin-top: 16px;
+}
+@media (max-width: 799px) {
+  .hm .ptab thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .hm .ptab :is(table, tbody, tr, th, td) {
+    display: block;
+  }
+  .hm .ptab table {
+    margin-top: 20px;
+  }
+  .hm .ptab tbody tr {
+    padding: 18px;
+  }
+  .hm .ptab tbody tr + tr {
+    border-top: 1px solid var(--line);
+  }
+  .hm .ptab tbody :is(th, td) {
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+  .hm .ptab tbody td {
+    margin-top: 8px;
+  }
+  .hm #choose td::before {
+    content: attr(data-l);
+    display: block;
+    font-size: 1rem;
+    font-weight: 650;
+    color: var(--blue);
+  }
+}

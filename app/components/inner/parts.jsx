@@ -236,6 +236,42 @@ export function Process({ id = 'pstack', steps, ...rest }) {
   )
 }
 
+// A real <table>, so search engines can read it as one. On phones each row becomes a card.
+export function TableSec({ title, intro, head, rows, note, id }) {
+  return (
+    <section className="ptab" id={id}>
+      <div className="wrap">
+        <h2>{title}</h2>
+        {intro && <p className="intro">{intro}</p>}
+        <table>
+          <thead>
+            <tr>
+              {head.map((h) => (
+                <th key={h} scope="col">
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r[0]}>
+                <th scope="row">{r[0]}</th>
+                {r.slice(1).map((c, i) => (
+                  <td key={head[i + 1]} data-l={head[i + 1]}>
+                    {c}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {note && <p className="tn">{note}</p>}
+      </div>
+    </section>
+  )
+}
+
 export function Band({ title, children }) {
   return (
     <section className="band">

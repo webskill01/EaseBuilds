@@ -1,7 +1,7 @@
 import HomeDemos from '@/app/components/home/v2/HomeDemos'
 import { Contact, Faq, Icon, Pic, Steps } from '@/app/components/home/v2/sections'
 import Demos from '@/app/components/inner/Demos'
-import { Hero, Other, Panelled, Seg, Ticks, Wa } from '@/app/components/inner/parts'
+import { Hero, Other, Panelled, Seg, TableSec, Ticks, Wa } from '@/app/components/inner/parts'
 import { FAQS, OCCASIONS, REELS, SLUG, VIDEOS } from './data'
 
 const ASK = 'Hi EaseBuilds, I would like videos or posts for my business.'
@@ -205,6 +205,30 @@ export default function VideosAndPosts() {
         >
           <Player />
         </Hero>
+        <TableSec
+          id="prices"
+          title={
+            <>
+              Video and poster <em>price list</em>
+            </>
+          }
+          intro="You get one fixed price before we start."
+          head={['What', 'Price', 'What you get']}
+          rows={[
+            ['Motion graphics video', 'from ₹2,999 a video', 'A promo, an explainer, a character or moving text. Nothing has to be filmed.'],
+            [
+              'Reel editing',
+              'from ₹399 a reel',
+              'One reel of up to 60 seconds with cuts, captions and music. First cut in 48 to 72 hours, by our partner Best Edits.',
+            ],
+            [
+              'Posts and posters',
+              'from ₹999 a month',
+              'Festival, offer and menu posters in post and story sizes. We agree how many a month first.',
+            ],
+          ]}
+          note="A longer video, a drawn character or more scenes cost more than the starting price."
+        />
         <Posters />
         <Maker />
         <Panelled

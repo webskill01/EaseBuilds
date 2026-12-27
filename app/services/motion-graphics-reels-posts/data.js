@@ -23,19 +23,24 @@ export const OCCASIONS = [
 
 export const FAQS = [
   {
-    question: 'How much does a motion graphics video cost?',
+    question: 'What is the price of a motion graphics video in India?',
     answer:
       'Our motion graphics videos start at ₹2,999. The final price depends on how long the video is, whether it needs a drawn character, and how many different scenes it has. You get one fixed figure before we start.',
   },
   {
-    question: 'What is the price of reel editing?',
+    question: 'What is the price of editing one reel?',
     answer:
-      'Reel editing starts at ₹399 a reel. It is done by our partner, Best Edits. That covers a reel of up to 60 seconds with cuts, captions and music, made from clips you film on your phone.',
+      'One reel starts at ₹399. It is done by our partner, Best Edits. That covers a reel of up to 60 seconds with cuts, captions and music, made from clips you film on your phone.',
   },
   {
     question: 'How much does social media post design cost?',
     answer:
       'Posts and posters start at ₹999 a month. The price depends on how many you need each month, and we agree that number with you before the first one is made.',
+  },
+  {
+    question: 'Are you a video editor or graphic designer in Patiala?',
+    answer:
+      'Yes. EaseBuilds is a studio in Patiala. Motion graphics and posters are made in-house, and reels are edited by our partner, Best Edits. Everything can be done over WhatsApp, or you can meet us in Patiala.',
   },
   {
     question: 'What is the difference between motion graphics and a reel?',
