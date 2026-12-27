@@ -14,6 +14,7 @@ const SERVICES = [
   ['SEO', '/services/seo-services', 'Get found on Google and Maps'],
   ['Automation and bots', '/services/business-automation', 'WhatsApp bots and work that runs itself'],
   ['Lead management', '/services/lead-management', 'EaseBot, for enquiries and follow-ups'],
+  ['Videos and posts', '/services/motion-graphics-reels-posts', 'Motion graphics, reels and posters'],
 ]
 const LINKS = [
   ['Work', '/portfolio'],

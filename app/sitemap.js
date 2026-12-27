@@ -16,6 +16,7 @@ const pages = [
   '/services/seo-services',
   '/services/lead-management',
   '/services/business-automation',
+  '/services/motion-graphics-reels-posts',
   '/privacy',
   '/terms',
 ]

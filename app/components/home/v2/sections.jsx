@@ -384,6 +384,8 @@ export function Videos() {
           note="a video, or posts from ₹999 a month"
           cta="Ask about videos"
           msg="Hi EaseBuilds, I would like videos or posts for my business."
+          href="/services/motion-graphics-reels-posts"
+          link="See more videos"
         />
         <div className="vis fan">
           <button className="post l" data-p="1" aria-label="Enlarge the coffee offer poster">

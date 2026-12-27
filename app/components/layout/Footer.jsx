@@ -10,6 +10,7 @@ const COLUMNS = [
     ['SEO services', '/services/seo-services'],
     ['Business automation', '/services/business-automation'],
     ['Lead management (EaseBot)', '/services/lead-management'],
+    ['Videos and posts', '/services/motion-graphics-reels-posts'],
   ]],
   ['Studio', [
     ['Our work', '/portfolio'],

@@ -1,15 +1,31 @@
-import { FaAws, FaFigma, FaGithub, FaNodeJs, FaReact } from 'react-icons/fa'
+import { FaAws, FaFigma, FaFilm, FaGithub, FaNodeJs, FaReact, FaTheaterMasks } from 'react-icons/fa'
 import {
+  SiElementor,
   SiExpress,
+  SiFastapi,
   SiFirebase,
   SiFramer,
+  SiGooglesheets,
   SiGraphql,
+  SiGreensock,
   SiMongodb,
+  SiMui,
   SiNextdotjs,
   SiPostgresql,
+  SiPrisma,
+  SiPuppeteer,
+  SiPython,
+  SiRazorpay,
+  SiRedis,
+  SiResend,
+  SiSqlite,
   SiStripe,
   SiTailwindcss,
+  SiTelegram,
+  SiThreedotjs,
   SiVercel,
+  SiWhatsapp,
+  SiWordpress,
 } from 'react-icons/si'
 import HomeDemos from '@/app/components/home/v2/HomeDemos'
 import { Contact, Pic, Quote, Steps } from '@/app/components/home/v2/sections'
@@ -25,28 +41,73 @@ const SHOW = {
   'best-cleaning-and-painting-melbourne': ['Foreign client', 't-best', { img: 'best' }],
   'modgill-travels-taxi-booking-patiala': ['Travel agency', 't-modgill', { img: 'modgill' }],
   'c3-career-consultants': ['Institution', 't-c3', { img: 'c3' }],
+  'gb-international-school-nabha': ['School', 't-gbis', { img: 'gbis' }],
   'tape-india-ecommerce': ['Online store', 't-tape', { img: 'tape' }],
   'pariksha-exam-paper-platform': ['Students', 'pariksha-d', { img: 'pariksha', phone: false, h: 625 }],
   'easebot-lead-management': ['Sales team', 'ic-bot'],
 }
 const ITEMS = projects.map((p) => ({ ...p, type: SHOW[p.slug][0], pic: SHOW[p.slug][1], site: SHOW[p.slug][2] }))
 
+// Grouped by the job it does. Everything added on 2026-12-27 is in a real project's package list.
 const TECH = [
-  ['Next.js', SiNextdotjs],
-  ['React', FaReact],
-  ['Tailwind CSS', SiTailwindcss],
-  ['Node.js', FaNodeJs],
-  ['Express.js', SiExpress],
-  ['GraphQL', SiGraphql],
-  ['MongoDB', SiMongodb],
-  ['PostgreSQL', SiPostgresql],
-  ['Framer', SiFramer],
-  ['Stripe', SiStripe],
-  ['Vercel', SiVercel],
-  ['Firebase', SiFirebase],
-  ['AWS S3', FaAws],
-  ['Figma', FaFigma],
-  ['GitHub', FaGithub],
+  [
+    'Websites and apps',
+    [
+      ['Next.js', SiNextdotjs],
+      ['React', FaReact],
+      ['Tailwind CSS', SiTailwindcss],
+      ['WordPress', SiWordpress],
+      ['Elementor', SiElementor],
+      ['Material UI', SiMui],
+      ['Framer', SiFramer],
+      ['Figma', FaFigma],
+    ],
+  ],
+  [
+    'Bots and automation',
+    [
+      ['Baileys for WhatsApp', SiWhatsapp],
+      ['Telegram Bot API', SiTelegram],
+      ['Google Sheets API', SiGooglesheets],
+      ['Puppeteer', SiPuppeteer],
+      ['Playwright', FaTheaterMasks],
+      ['Python', SiPython],
+      ['Node.js', FaNodeJs],
+    ],
+  ],
+  [
+    'Data and servers',
+    [
+      ['Express.js', SiExpress],
+      ['FastAPI', SiFastapi],
+      ['GraphQL', SiGraphql],
+      ['MongoDB', SiMongodb],
+      ['PostgreSQL', SiPostgresql],
+      ['Prisma', SiPrisma],
+      ['Redis', SiRedis],
+      ['SQLite', SiSqlite],
+      ['Firebase', SiFirebase],
+    ],
+  ],
+  [
+    'Payments and hosting',
+    [
+      ['Razorpay', SiRazorpay],
+      ['Stripe', SiStripe],
+      ['Resend email', SiResend],
+      ['AWS S3', FaAws],
+      ['Vercel', SiVercel],
+      ['GitHub', FaGithub],
+    ],
+  ],
+  [
+    'Video and motion',
+    [
+      ['Remotion', FaFilm],
+      ['GSAP', SiGreensock],
+      ['Three.js', SiThreedotjs],
+    ],
+  ],
 ]
 
 // EaseBot has no public site to show, so this is an example of its list.
@@ -142,10 +203,10 @@ export default function PortfolioPage() {
           note="4.9 Google rating"
         >
           <ul className="wall" aria-label="Pick a project">
-            {ITEMS.map((p) => (
+            {ITEMS.map((p, i) => p.site && (
               <li key={p.id}>
-                <a href="#work">
-                  <span className={p.site ? '' : 'ico'}>
+                <a href="#work" data-i={i}>
+                  <span>
                     <Pic name={p.pic} w={480} h={300} eager />
                   </span>
                   <b>{p.type}</b>
@@ -154,6 +215,33 @@ export default function PortfolioPage() {
             ))}
           </ul>
         </Hero>
+
+        <section className="tech">
+          <div className="wrap">
+            <h2>
+              Technologies <em>We Master</em>
+            </h2>
+            <div className="chips onw" data-glide data-panels="tech" role="group" aria-label="Kind of work">
+              {TECH.map(([group], i) => (
+                <button type="button" key={group} aria-pressed={!i}>
+                  {group}
+                </button>
+              ))}
+            </div>
+            <div className="stack" id="tech">
+              {TECH.map(([group, list], i) => (
+                <ul className={`pn${i ? '' : ' on'}`} key={group} inert={i > 0}>
+                  {list.map(([name, I]) => (
+                    <li key={name}>
+                      <I aria-hidden="true" />
+                      {name}
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
+        </section>
 
         <section className="projs scr" id="work">
           <div className="wrap">
@@ -181,21 +269,6 @@ export default function PortfolioPage() {
         </section>
 
         <Quote />
-        <section className="tech">
-          <div className="wrap">
-            <h2>
-              Technologies <em>We Master</em>
-            </h2>
-            <ul>
-              {TECH.map(([name, I]) => (
-                <li key={name}>
-                  <I aria-hidden="true" />
-                  {name}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
         <Steps
           title={
             <>

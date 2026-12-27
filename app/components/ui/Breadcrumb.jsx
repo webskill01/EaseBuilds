@@ -31,6 +31,7 @@ export default function Breadcrumb() {
     'services': 'Services',
     'custom-website-design': 'Custom Website Design',
     'seo-services': 'SEO Services',
+    'motion-graphics-reels-posts': 'Videos and Posts',
     'pricing': 'Pricing',
     'about': 'About Us',
     'contact': 'Contact',

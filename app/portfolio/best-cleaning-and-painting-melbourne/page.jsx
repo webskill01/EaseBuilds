@@ -128,9 +128,9 @@ function Results() {
               </button>
             ))}
           </div>
-          <div className="stack" id="ranks">
+          <div className="stack serp" id="ranks">
             {rankings.map(([query, pos], i) => (
-              <div className={`pn serp${i ? '' : ' on'}`} key={query} inert={i > 0}>
+              <div className={`pn${i ? '' : ' on'}`} key={query} inert={i > 0}>
                 <div className="lq">
                   <Glass />
                   {query}

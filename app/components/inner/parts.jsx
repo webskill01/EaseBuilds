@@ -252,6 +252,7 @@ const ALL = [
   ['ic-search', 'SEO Services', '/services/seo-services', 'Get found on Google and Maps when people nearby search.'],
   ['ic-gear', 'Business Automation', '/services/business-automation', 'Reminders, follow-ups and reports that run themselves.'],
   ['ic-bot', 'Lead Management (EaseBot)', '/services/lead-management', 'Every enquiry recorded, every follow-up remembered.'],
+  ['ic-play', 'Videos and Posts', '/services/motion-graphics-reels-posts', 'Motion graphics, reels and posters that show what you sell.'],
 ]
 
 export function Other({ not }) {
