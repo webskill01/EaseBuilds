@@ -246,7 +246,7 @@ export default function init(root) {
     const w = el.clientWidth,
       h = el.clientHeight,
       l = 44,
-      r = 52,
+      r = CH.money ? 66 : 52,
       t = 16,
       b = 28,
       mx = Math.max(...D),

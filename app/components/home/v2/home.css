@@ -3324,3 +3324,281 @@
     margin-top: 34px;
   }
 }
+
+/* ---- owner fixes, 27 Dec ---- */
+.hm .scroll,
+.hm .msgs,
+.hm .opts,
+.hm .plot,
+.hm .w2,
+.hm .panel {
+  scrollbar-width: none;
+}
+.hm .scroll::-webkit-scrollbar,
+.hm .msgs::-webkit-scrollbar,
+.hm .opts::-webkit-scrollbar,
+.hm .plot::-webkit-scrollbar,
+.hm .w2::-webkit-scrollbar {
+  display: none;
+}
+.hm .frame {
+  --h: min(500px, 100svh - 340px);
+  height: var(--h);
+  width: min(100%, var(--h) * 1.6);
+  margin-inline: auto;
+}
+.hm .frame.m {
+  --h: clamp(540px, 100svh - 230px, 660px);
+  height: var(--h);
+  width: calc(var(--h) * 0.48);
+  border-width: 5px;
+  border-radius: 30px;
+}
+@media (min-width: 800px) {
+  .hm .how h2 {
+    text-align: center;
+    margin-inline: auto;
+  }
+  .hm .how li {
+    text-align: center;
+  }
+  .hm .how li img {
+    margin-inline: auto;
+  }
+  .hm .how li > span {
+    display: block;
+    max-width: 17em;
+    margin-inline: auto;
+  }
+  .hm .how ol:before {
+    left: 12.5%;
+    right: 12.5%;
+  }
+}
+@media (min-width: 1100px) {
+  .hm .panel > .w2 {
+    height: 0;
+    min-height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+@media (max-width: 799px) {
+  .hm .hero .show {
+    --p: clamp(200px, 100svh - 548px, 280px);
+    height: calc(var(--p) + 62px);
+    margin-top: 18px;
+  }
+  .hm .mob {
+    top: 0;
+    bottom: auto;
+    right: 0;
+    height: var(--p);
+    width: calc(var(--p) * 0.485);
+    border-width: 3px;
+    border-radius: 19px;
+  }
+  .hm .browser {
+    left: 0;
+    right: calc(var(--p) * 0.485 + 12px);
+    top: auto;
+    bottom: 62px;
+    height: auto;
+    aspect-ratio: 16/10.4;
+    border-radius: 12px;
+  }
+  .hm .browser .bar {
+    height: 24px;
+    gap: 4px;
+    padding: 0 9px;
+    font-size: 0.72rem;
+  }
+  .hm .browser .bar i {
+    width: 6px;
+    height: 6px;
+  }
+  .hm .browser .bar span {
+    margin-left: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hm .browser .pan {
+    height: calc(100% - 24px);
+  }
+  .hm .peek {
+    width: 33%;
+    border-radius: 9px;
+  }
+  .hm .peek.l {
+    left: 0;
+    top: 6px;
+  }
+  .hm .peek.r {
+    right: auto;
+    left: 31%;
+    top: 2px;
+  }
+  .hm .frame {
+    height: auto;
+    width: 100%;
+    aspect-ratio: 16/10.6;
+  }
+  .hm .frame.m {
+    height: auto;
+    width: min(76%, 270px);
+    aspect-ratio: 9/18.6;
+    border-width: 4px;
+    border-radius: 26px;
+  }
+  .hm .map {
+    height: clamp(370px, 100svh - 400px, 480px);
+  }
+  .hm .gcard {
+    grid-template-columns: 76px 1fr;
+    gap: 10px;
+  }
+  .hm .gcard ul {
+    flex-wrap: wrap;
+    gap: 5px;
+    overflow: visible;
+  }
+  .hm .gcard li {
+    font-size: 0.82rem;
+    padding: 3px 9px;
+  }
+  .hm .talk {
+    --c: clamp(460px, 100svh - 350px, 560px);
+  }
+  .hm .chat {
+    width: min(100%, 310px);
+    border-width: 5px;
+  }
+}
+@media (max-width: 799px) {
+  .hm .work.scr {
+    min-height: 0;
+    padding-bottom: 36px;
+  }
+}
+@media (min-width: 1100px) {
+  .hm .w2 .big {
+    position: sticky;
+    bottom: 0;
+  }
+}
+.hm .act .b {
+  white-space: nowrap;
+}
+@media (max-width: 350px) {
+  .hm .act .b {
+    white-space: normal;
+  }
+}
+@media (min-width: 1100px) {
+  .hm .w2 .big {
+    box-shadow:
+      0 0 0 7px #fff,
+      0 14px 0 7px #fff;
+  }
+}
+@media (min-width: 1100px) and (max-height: 760px) {
+  .hm .soft .top p {
+    white-space: normal;
+    font-size: 1.15rem;
+  }
+}
+
+/* ---- glass: gradient, bright top edge, soft shadow. No backdrop blur on flat blue, it would cost paint and look the same ---- */
+.hm .b {
+  background: linear-gradient(180deg, #2f66ee, #1746c4);
+  border: 1px solid rgb(255 255 255/0.28);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255/0.5),
+    inset 0 -8px 14px -8px rgb(5 24 100/0.5),
+    0 14px 26px -14px rgb(13 54 168/0.75);
+}
+.hm .b:hover {
+  background: linear-gradient(180deg, #1f52d6, #0f3494);
+}
+.hm .b.w {
+  background: linear-gradient(180deg, #fff, rgb(255 255 255/0.84));
+  border-color: rgb(255 255 255/0.9);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -10px 16px -10px rgb(42 99 240/0.35),
+    0 16px 30px -14px rgb(2 12 60/0.65);
+}
+.hm .b.w:hover {
+  background: #fff;
+}
+.hm .chips button,
+.hm .need label,
+.hm .ways a,
+.hm .names,
+.hm .app .tabs,
+.hm .seg,
+.hm .side .tabs button[aria-selected='true'] ~ button {
+  --gl: linear-gradient(180deg, rgb(255 255 255/0.24), rgb(255 255 255/0.09));
+}
+.hm .chips button:not([aria-pressed='true']),
+.hm .need label {
+  background: var(--gl);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255/0.36),
+    inset 0 1.5px 0 rgb(255 255 255/0.42),
+    0 10px 20px -14px rgb(2 12 60/0.7);
+}
+.hm .need label:has(:checked) {
+  background: #fff;
+}
+.hm .ways a {
+  background: var(--gl);
+  border-color: rgb(255 255 255/0.32);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255/0.42),
+    0 18px 30px -20px rgb(2 12 60/0.7);
+}
+.hm .seg,
+.hm .app .tabs {
+  background: rgb(4 18 74/0.3);
+  border: 1px solid rgb(255 255 255/0.24);
+  box-shadow: inset 0 1px 0 rgb(255 255 255/0.24);
+}
+.hm .app .tabs {
+  width: fit-content;
+  padding: 4px;
+  border-radius: 16px;
+}
+.hm .owner {
+  background: linear-gradient(160deg, rgb(255 255 255/0.22), rgb(255 255 255/0.07));
+}
+.hm .names {
+  background: linear-gradient(180deg, rgb(255 255 255/0.2), rgb(255 255 255/0.08));
+  border: 1px solid rgb(255 255 255/0.3);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255/0.4),
+    0 18px 30px -18px rgb(2 12 60/0.8);
+  border-radius: 99px;
+  padding: 4px !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+@media (min-width: 800px) {
+  .hm .names {
+    right: auto;
+    left: 4%;
+    flex-wrap: nowrap;
+  }
+}
+@media (max-width: 799px) {
+  .hm .app .tabs {
+    width: auto;
+  }
+  .hm .names {
+    border-radius: 26px;
+  }
+  .hm .owner {
+    background: none;
+  }
+}

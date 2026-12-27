@@ -4,6 +4,9 @@
 
 @layer base {
   :root {
+
+  /* bright top edge and soft drop: the glass look without a blur filter */
+  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.42), inset 0 0 0 1px rgb(255 255 255 / 0.12), 0 14px 26px -14px rgb(8 28 86 / 0.7);
     --blue: #1b50dc;
     --deep: #0f3494;
     --navy: #081c56;
@@ -173,14 +176,19 @@
   /* Primary Button - the WhatsApp/contact CTA */
   .btn-primary {
     @apply btn;
-    @apply bg-blue-600 text-white hover:bg-gray-900;
+    @apply text-white;
+    background: linear-gradient(180deg, #2f66ee, #1746c4);
+    box-shadow: var(--glass-edge);
+    &:hover { background: linear-gradient(180deg, #1f52d6, #0f3494); }
   }
 
   /* Secondary Button - phone, and any second-choice action */
   .btn-secondary {
     @apply btn;
-    @apply bg-white text-blue-600 border-2 border-blue-600;
-    @apply hover:bg-blue-50;
+    @apply text-blue-700 border border-blue-600/40;
+    background: linear-gradient(180deg, #fff, rgb(255 255 255 / 0.86));
+    box-shadow: inset 0 -10px 16px -10px rgb(42 99 240 / 0.3), 0 14px 26px -16px rgb(2 12 60 / 0.55);
+    &:hover { background: #fff; }
   }
 
   /* WhatsApp Button - the primary CTA sitewide (Task 7.4).
@@ -190,7 +198,10 @@
     @apply btn;
     /* green-700: white text on green-500 is 2.3:1, WCAG AA needs 4.5:1 */
     /* navy, so it stands out on white and on the blue sections alike */
-    @apply bg-gray-900 text-white hover:bg-gray-950;
+    @apply text-white;
+    background: linear-gradient(180deg, #12307f, #071848);
+    box-shadow: var(--glass-edge);
+    &:hover { background: linear-gradient(180deg, #0d2566, #04102f); }
   }
 
   /* Ghost Button - tertiary, in-page navigation */
