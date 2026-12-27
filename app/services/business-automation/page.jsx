@@ -1,357 +1,240 @@
-'use client'
-
-// Business Automation - the Cluster C pillar.
-// Same visual language as /services/lead-management and the industry pages.
-
-import Link from 'next/link'
-import { motion } from 'framer-motion'
-import {
-  FaWhatsapp,
-  FaPhoneAlt,
-  FaPlus,
-  FaMinus,
-  FaArrowRight,
-  FaTable,
-  FaBell,
-  FaSitemap,
-  FaUserCheck,
-  FaClipboardList,
-} from 'react-icons/fa'
-import ScrollReveal from '@/app/components/animations/ScrollReveal'
-import Accordion from '@/app/components/ui/Accordion'
-import Tabs from '@/app/components/ui/Tabs'
+import HomeDemos from '@/app/components/home/v2/HomeDemos'
+import { Contact, Faq } from '@/app/components/home/v2/sections'
+import Demos from '@/app/components/inner/Demos'
+import { Hero, Other, Process, Reasons, Seg, Tick, Wa } from '@/app/components/inner/parts'
 import QuoteForm from '@/app/components/QuoteForm'
-import { BUILDS, PROCESS, PROOF, WHY, FAQS, STEPS, QUOTE_INTRO, WHATSAPP } from './data'
+import { BUILDS, FAQS, PROCESS, PROOF, QUOTE_INTRO, STEPS, WHATSAPP, WHY } from './data'
+import { FLOWS } from './flows'
 
-const WA_HREF = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(QUOTE_INTRO)}`
-
-// ponytail: the four things this page can say without inventing a client.
-const FACTS = [
-  { icon: FaClipboardList, value: 'Quoted', label: 'Fixed price, agreed upfront' },
-  { icon: FaUserCheck, value: 'Flat', label: 'Never per person or message' },
-  { icon: FaTable, value: 'Yours', label: 'Data mirrors to your own sheet' },
-  { icon: FaBell, value: 'Daily', label: 'We run EaseBot on ourselves' },
-]
-
-
-export default function BusinessAutomationPage() {
-
+function Flow() {
   return (
-    <>
-      {/* ── Hero ─────────────────────────────────────────── */}
-      <section className="relative hero-viewport flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 z-0 bg-gradient-to-br from-blue-700 via-blue-600 to-cyan-600" />
-        <div className="absolute inset-0 z-0 opacity-10">
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage: 'radial-gradient(circle, white 2px, transparent 2px)',
-              backgroundSize: '50px 50px',
-            }}
-          />
-        </div>
+    <div className="flow" id="flow">
+      <Seg name="fsel" label="Example" options={FLOWS.map((f) => f.name)} />
+      <ol>
+        {FLOWS[0].steps.map(([title, text], i) => (
+          <li key={i}>
+            <i>
+              <b>{i + 1}</b>
+              <Tick />
+            </i>
+            <span>
+              <strong>{title}</strong>
+              <small>{text}</small>
+            </span>
+          </li>
+        ))}
+        <em aria-hidden="true" id="fbar" />
+      </ol>
+      <button type="button" className="b" id="frun">
+        Run it
+      </button>
+    </div>
+  )
+}
 
-        <div className="container-custom relative z-30 py-10">
-          <div className="max-w-4xl mx-auto text-center">
-            <motion.div
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-white/20 backdrop-blur-md rounded-full mb-4 sm:mb-6 border border-white/30"
-            >
-              <FaSitemap className="text-white text-lg sm:text-xl" />
-              <span className="text-sm sm:text-base font-semibold text-white">
-                Custom automation &middot; Patiala, Punjab
-              </span>
-            </motion.div>
+const PICS = ['step-chat', 'ic-dash', 'ic-web', 'step-globe', 'ic-bot', 'ic-gear']
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 leading-tight drop-shadow-lg">
-              Business Automation for Small Businesses
-            </h1>
-
-            <h2 className="text-xl sm:text-2xl md:text-3xl text-blue-100 mb-6 font-semibold">
-              Stop doing by hand what your business could do by itself.
-            </h2>
-
-            <p className="text-base sm:text-lg md:text-xl text-white/90 mb-8 max-w-3xl mx-auto leading-relaxed px-4">
-              The copying between sheets, the follow-ups nobody remembers, the reminder that only
-              goes out when someone thinks of it. We build the system that does it — reached through
-              WhatsApp, Telegram, or your own web panel.
-            </p>
-
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center mb-8">
-              <motion.a
-                href="#quote"
-                whileHover={{ scale: 1.05, boxShadow: '0 20px 40px rgba(0,0,0,0.3)' }}
-                whileTap={{ scale: 0.95 }}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-white text-blue-600 font-bold rounded-xl shadow-2xl transition-all text-sm sm:text-base lg:text-lg"
-              >
-                <FaArrowRight className="text-base sm:text-lg" />
-                Get a Quote
-              </motion.a>
-
-              <motion.a
-                href="tel:+916283380110"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-white/15 backdrop-blur-md border-2 border-white/40 text-white font-bold rounded-xl transition-all text-sm sm:text-base lg:text-lg"
-              >
-                <FaPhoneAlt className="text-base sm:text-lg" />
-                Call Now
-              </motion.a>
-            </div>
-
-            <p className="text-sm text-white/80">
-              Five questions. We quote on what you actually do, not a package.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Facts strip ──────────────────────────────────── */}
-      <section className="section-padding tone-ink">
-        <div className="container-custom">
-          <div className="grid grid-cols-2 md:grid-cols-4 max-w-5xl mx-auto">
-            {FACTS.map((fact, index) => (
-              <ScrollReveal key={fact.label} direction="up" delay={index * 0.06}>
-                <div className="h-full px-5 py-6 sm:px-7 sm:py-8 border-l border-white/10 first:border-l-0 md:border-l">
-                  <fact.icon className="text-xl text-sky-400/90 mb-4" aria-hidden="true" />
-                  <div className="text-3xl sm:text-4xl lg:text-5xl font-bold tabular-nums tracking-tight text-white">
-                    {fact.value}
-                  </div>
-                  <div className="mt-2 text-sm leading-snug tone-muted">{fact.label}</div>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Problem ──────────────────────────────────────── */}
-      <section className="section-padding tone-sand">
-        <div className="container-custom">
-          <ScrollReveal direction="up">
-            <div className="text-center max-w-3xl mx-auto">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                The work nobody scheduled, that somebody still does
-              </h2>
-              <p className="text-base sm:text-lg text-gray-600">
-                Nobody planned to spend six hours a week copying names into a sheet, chasing who paid,
-                and rebuilding the same report. It accumulated. It does not show up as a cost because
-                it never gets invoiced &mdash;{' '}
-                <strong className="text-gray-900">
-                  it shows up as the enquiry nobody called back.
-                </strong>
-              </p>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* ── What we build ────────────────────────────────── */}
-      <section className="section-padding tone-paper">
-        <div className="container-custom">
-          <ScrollReveal direction="up">
-            <div className="text-center mb-8 sm:mb-12">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                Six things that usually pay for themselves
-              </h2>
-              <p className="text-base sm:text-lg text-gray-600 max-w-3xl mx-auto">
-                Most jobs are a mix of these, shaped to how you already work.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-            {BUILDS.map((b, index) => (
-              <ScrollReveal key={b.title} direction="up" delay={(index % 3) * 0.1}>
-                <div className="relative group h-full">
-                  <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-300" />
-                  <div className="relative bg-white rounded-2xl shadow-xl p-6 h-full flex flex-col">
-                    <span className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white flex items-center justify-center mb-4">
-                      <b.icon className="w-6 h-6" />
-                    </span>
-                    <h3 className="font-bold text-lg text-gray-900 mb-2">{b.title}</h3>
-                    <p className="text-sm sm:text-base text-gray-600 leading-relaxed flex-1">
-                      {b.body}
-                    </p>
-                    {b.href && (
-                      <Link
-                        href={b.href}
-                        className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-blue-600 hover:text-blue-700"
-                      >
-                        {b.linkText} <FaArrowRight className="w-3 h-3" />
-                      </Link>
-                    )}
-                  </div>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Process ──────────────────────────────────────── */}
-      <section className="section-padding tone-sand">
-        <div className="container-custom">
-          <ScrollReveal direction="up">
-            <div className="text-center mb-8 sm:mb-12">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                Four steps, and you know the price at step two
-              </h2>
-            </div>
-          </ScrollReveal>
-
-          <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-            {PROCESS.map((step, index) => (
-              <ScrollReveal key={step.title} direction="up" delay={index * 0.1}>
-                <li className="bg-white rounded-2xl border border-blue-100 p-6 h-full">
-                  <span className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white flex items-center justify-center font-bold text-lg mb-4">
-                    {index + 1}
-                  </span>
-                  <h3 className="font-bold text-gray-900 mb-2">{step.title}</h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">{step.body}</p>
-                </li>
-              </ScrollReveal>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* ── Proof ────────────────────────────────────────── */}
-      <section className="section-padding tone-ink">
-        <div className="container-custom">
-          <ScrollReveal direction="up">
-            <div className="text-center mb-8 sm:mb-12">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4">
-                Running systems, not a slide deck
-              </h2>
-              <p className="text-base sm:text-lg tone-muted max-w-3xl mx-auto">
-                We are early in selling this, so here is exactly what exists and who uses it.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-            {PROOF.map((p, index) => (
-              <ScrollReveal key={p.title} direction="up" delay={index * 0.1}>
-                <div className="tone-card rounded-2xl border p-6 h-full flex flex-col shadow-[0_12px_32px_-12px_rgba(0,0,0,0.6)]">
-                  <span className="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-400/25 text-sky-300 flex items-center justify-center mb-4">
-                    <p.icon className="w-6 h-6" />
-                  </span>
-                  <h3 className="font-bold text-lg text-white mb-2">{p.title}</h3>
-                  <p className="text-sm sm:text-base tone-muted leading-relaxed flex-1">
-                    {p.body}
-                  </p>
-                  {p.href && (
-                    <Link
-                      href={p.href}
-                      className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-sky-300 hover:text-sky-200"
-                    >
-                      {p.linkText} <FaArrowRight className="w-3 h-3" />
-                    </Link>
-                  )}
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Why us ───────────────────────────────────────── */}
-      <section className="section-padding tone-sand">
-        <div className="container-custom">
-          <ScrollReveal direction="up">
-            <div className="text-center mb-8 sm:mb-12">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                What makes this different from a subscription
-              </h2>
-            </div>
-          </ScrollReveal>
-
-          <Tabs idPrefix="whyus" items={WHY} />
-        </div>
-      </section>
-
-      {/* ── FAQ ──────────────────────────────────────────── */}
-      <section className="section-padding tone-paper">
-        <div className="container-custom">
-          <ScrollReveal direction="up">
-            <div className="text-center mb-8 sm:mb-12">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                Things people ask
-              </h2>
-            </div>
-          </ScrollReveal>
-
-          {/* the one accordion, Task 7.3 */}
-          <Accordion items={FAQS} className="max-w-3xl mx-auto" />
-        </div>
-      </section>
-
-      {/* ── Quote ────────────────────────────────────────── */}
-      <section id="quote" className="section-padding tone-sand">
-        <div className="container-custom">
-          <ScrollReveal direction="up">
-            <div className="text-center mb-8 sm:mb-12">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                Five questions and we can price it
-              </h2>
-              <p className="text-base sm:text-lg text-gray-600 max-w-3xl mx-auto">
-                Tell us what you do by hand. WhatsApp opens with your answers filled in &mdash; you
-                just hit send.
-              </p>
-            </div>
-          </ScrollReveal>
-          <ScrollReveal direction="up" delay={0.1}>
-            <QuoteForm
-              steps={STEPS}
-              intro={QUOTE_INTRO}
-              whatsapp={WHATSAPP}
-              title="EaseBuilds"
-            />
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* ── Closing CTA ──────────────────────────────────── */}
-      <section className="section-padding bg-gradient-to-br from-blue-700 via-blue-600 to-cyan-600 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage: 'radial-gradient(circle, white 2px, transparent 2px)',
-              backgroundSize: '50px 50px',
-            }}
-          />
-        </div>
-        <div className="container-custom relative z-10 text-center">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4">
-            Already know what you want automated?
+function Hours() {
+  return (
+    <section className="hrs blue scr">
+      <div className="wrap two">
+        <div className="head">
+          <h2>
+            The work nobody scheduled, that <em>somebody still does</em>
           </h2>
-          <p className="text-base sm:text-lg text-white/90 max-w-2xl mx-auto mb-8">
-            Send us one line about it. If it is not worth automating, we will tell you that too.
+          <p>
+            Nobody planned to spend six hours a week copying names into a sheet, chasing who paid, and rebuilding the same report.
+            It accumulated. It does not show up as a cost because it never gets invoiced —{' '}
+            <b>it shows up as the enquiry nobody called back.</b>
           </p>
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
-            <motion.a
-              href={WA_HREF}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="w-full sm:w-auto btn-whatsapp"
-            >
-              <FaWhatsapp className="text-lg sm:text-xl" />
-              WhatsApp Us
-            </motion.a>
-            <Link
-              href="/services/lead-management"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-white/15 backdrop-blur-md border-2 border-white/40 text-white font-bold rounded-xl text-sm sm:text-base"
-            >
-              See EaseBot &mdash; from &#8377;1,199/mo
-            </Link>
+        </div>
+        <div className="act">
+          <div className="go">
+            <Wa id="hsend" msg="Hi EaseBuilds, I would like to automate some manual work.">
+              Ask what can be automated
+            </Wa>
           </div>
         </div>
-      </section>
-    </>
+        <div className="vis est" id="hest">
+          <div className="row">
+            <label htmlFor="hr">Hours spent by hand, every week</label>
+            <output id="hout" htmlFor="hr">
+              6 hours
+            </output>
+            <input type="range" id="hr" min="1" max="40" defaultValue="6" />
+          </div>
+          <div className="days" id="hdays" aria-hidden="true">
+            {Array.from({ length: 260 }, (_, i) => (
+              <i key={i} className={i < 39 ? 'on' : ''} />
+            ))}
+          </div>
+          <div className="res" aria-live="polite">
+            <div>
+              <span>In a year</span>
+              <b id="hyear">312 hours</b>
+            </div>
+            <div>
+              <span>That is</span>
+              <b id="hday">39 working days</b>
+            </div>
+            <p>Counted as 8-hour days over 52 weeks. Each square is one working day.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Seats() {
+  return (
+    <section className="seat blue scr">
+      <div className="wrap two">
+        <div className="head">
+          <h2>
+            What makes this different <em>from a subscription</em>
+          </h2>
+          <div className="chips" data-glide data-panels="ystack" role="group" aria-label="Reasons">
+            {['Not a reseller', 'No per-person fee', 'Your data', 'One person'].map((x, i) => (
+              <button type="button" key={x} aria-pressed={i === 0}>
+                {x}
+              </button>
+            ))}
+          </div>
+          <div className="stack" id="ystack">
+            {WHY.map((w, i) => (
+              <div className={`pn${i ? '' : ' on'}`} key={w.title} inert={i > 0}>
+                <h3>{w.title}</h3>
+                <p>{w.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="vis est" id="sest">
+          <div className="row">
+            <label htmlFor="sr">People on your team</label>
+            <output id="sout" htmlFor="sr">
+              5 people
+            </output>
+            <input type="range" id="sr" min="1" max="20" defaultValue="5" />
+          </div>
+          <div className="cmpb">
+            <span>Charged per person</span>
+            <b id="sper">5 payments a month</b>
+            <div id="scoins" aria-hidden="true">
+              {Array.from({ length: 20 }, (_, i) => (
+                <i key={i} className={i < 5 ? 'on' : ''}>
+                  ₹
+                </i>
+              ))}
+            </div>
+          </div>
+          <div className="cmpb us">
+            <span>Built by us</span>
+            <b>1 figure for the whole team</b>
+            <div aria-hidden="true">
+              <i className="on">₹</i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const SHORT = ['Map it', 'Fixed quote', 'We build', 'You own it']
+
+export default function BusinessAutomation() {
+  return (
+    <HomeDemos>
+      <Demos page="auto">
+        <Hero
+          title={
+            <>
+              Business Automation for <em>Small Businesses</em>
+            </>
+          }
+          sub="Stop doing by hand what your business could do by itself."
+          text={
+            <>
+              The copying between sheets, the follow-ups nobody remembers, the reminder that only goes out when someone thinks of
+              it. <b>We build the system that does it</b> — reached through WhatsApp, Telegram, or your own web panel.
+            </>
+          }
+          cta="Get a Quote"
+          msg={QUOTE_INTRO}
+          more={['Answer five questions', '#quote']}
+        >
+          <Flow />
+        </Hero>
+        <Reasons
+          id="b"
+          title={
+            <>
+              Six things that <em>usually pay for themselves</em>
+            </>
+          }
+          intro="Most jobs are a mix of these, shaped to how you already work."
+          items={BUILDS.map((b, i) => ({
+            title: b.title,
+            description: b.body,
+            image: `/images/home/${PICS[i]}.avif`,
+            link: b.href && [b.linkText, b.href],
+          }))}
+        />
+        <Hours />
+        <Process
+          title={
+            <>
+              Four steps, and you know the price <em>at step two</em>
+            </>
+          }
+          steps={PROCESS.map((p, i) => ({ title: p.title, short: SHORT[i], description: p.body }))}
+        />
+        <Reasons
+          id="r"
+          title={
+            <>
+              Running systems, <em>not a slide deck</em>
+            </>
+          }
+          intro="We are early in selling this, so here is exactly what exists and who uses it."
+          items={PROOF.map((p, i) => ({
+            title: p.title,
+            description: p.body,
+            image: ['/images/home/ic-bot.avif', '/images/home/pariksha-d.avif', '/images/home/ic-gear.avif'][i],
+            imageAlt: i === 1 ? 'Pariksha, our exam paper platform' : undefined,
+            link: p.href && [p.linkText, p.href],
+          }))}
+        />
+        <Seats />
+        <Faq
+          faqs={FAQS}
+          title={
+            <>
+              Things <em>people ask</em>
+            </>
+          }
+        />
+        <section className="qsec scr" id="quote">
+          <div className="wrap">
+            <h2>
+              Five questions and <em>we can price it</em>
+            </h2>
+            <p className="intro">Tell us what you do by hand. WhatsApp opens with your answers filled in — you just hit send.</p>
+            <QuoteForm steps={STEPS} intro={QUOTE_INTRO} whatsapp={WHATSAPP} title="EaseBuilds" />
+          </div>
+        </section>
+        <Other not="/services/business-automation" />
+        <Contact
+          title={
+            <>
+              Already know <em>what you want automated?</em>
+            </>
+          }
+          text="Send us one line about it. If it is not worth automating, we will tell you that too."
+          link={['See EaseBot — from ₹1,199/mo', '/services/lead-management']}
+        />
+      </Demos>
+    </HomeDemos>
   )
 }

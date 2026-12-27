@@ -23,8 +23,7 @@ import {
 
 export const WHATSAPP = '916283380110'
 
-export const QUOTE_INTRO =
-  'Hi EaseBuilds, I would like a quote for automating something in my business.'
+export const QUOTE_INTRO = 'Hi EaseBuilds, I would like a quote for automating something in my business.'
 
 // Scoping questions. These are the answers needed to price custom work, which
 // is why this page quotes rather than publishing a number.

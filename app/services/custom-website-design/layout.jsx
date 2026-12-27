@@ -1,11 +1,7 @@
-// Its own route so visitors here never download the shared template's code.
-// Titles, canonical and schema still come from the one place all services use.
-import ServiceLayout, { generateMetadata as meta } from '../[slug]/layout'
+import { ServiceSchema, serviceMetadata } from '../serviceLayout'
 
-const params = Promise.resolve({ slug: 'custom-website-design' })
-
-export const generateMetadata = () => meta({ params })
+export const metadata = serviceMetadata('custom-website-design')
 
 export default function Layout({ children }) {
-  return <ServiceLayout params={params}>{children}</ServiceLayout>
+  return <ServiceSchema slug="custom-website-design">{children}</ServiceSchema>
 }

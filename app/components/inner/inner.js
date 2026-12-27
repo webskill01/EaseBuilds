@@ -1,0 +1,64 @@
+// Behaviour shared by every inner page: reason lists, stacked panels and steps.
+import { ghost, ready } from '@/app/components/home/v2/motion'
+
+// Panels lie on top of each other, so a section never changes height.
+export const show = (box, i) =>
+  box.querySelectorAll(':scope > .pn').forEach((p, k) => {
+    p.classList.toggle('on', k == i)
+    p.inert = k != i
+  })
+
+export default function init(root) {
+  const $$ = (s, r = root) => [...r.querySelectorAll(s)]
+
+  // [data-panels="id"]: a row of buttons that switches the stack with that id
+  $$('[data-panels]').forEach((bar) => {
+    const box = root.querySelector('#' + bar.dataset.panels),
+      bs = $$('button', bar),
+      tab = bar.getAttribute('role') == 'tablist',
+      go = (i) => {
+        bs.forEach((b, k) => {
+          b.setAttribute(tab ? 'aria-selected' : 'aria-pressed', k == i)
+          if (tab) b.tabIndex = k == i ? 0 : -1
+        })
+        show(box, i)
+        bar.dispatchEvent(new CustomEvent('panel', { detail: i }))
+      }
+    bs.forEach((b, i) => {
+      b.onclick = () => go(i)
+      b.onkeydown = (e) => {
+        const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]
+        if (!k) return
+        e.preventDefault()
+        const n = (i + k + bs.length) % bs.length
+        go(n)
+        bs[n].focus()
+      }
+    })
+  })
+
+  // reason list with a picture, or a stack of drawings, beside it
+  $$('.whyg').forEach((g) => {
+    let run = 0
+    const im = g.querySelector('.shotv > img'),
+      st = g.querySelector('.shotv > .stack')
+    $$('.wi', g).forEach((w, i, all) => {
+      w.querySelector('button').onclick = async () => {
+        const r = ++run
+        all.forEach((x) => {
+          x.classList.toggle('on', x == w)
+          x.querySelector('button').setAttribute('aria-expanded', x == w)
+        })
+        if (st) return show(st, i)
+        const src = w.dataset.src
+        if (!im || im.src.endsWith(src)) return
+        await ready(src)
+        if (r != run) return
+        ghost(im)
+        im.src = src
+        im.alt = w.dataset.alt || ''
+        im.parentElement.classList.toggle('ico', !w.dataset.alt)
+      }
+    })
+  })
+}

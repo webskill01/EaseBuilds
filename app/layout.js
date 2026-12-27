@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { Anek_Latin } from 'next/font/google'
 import './globals.css'
 import { generateMetadata as genMeta } from '@/lib/seo'
@@ -76,8 +77,11 @@ export default function RootLayout({ children }) {
         <Breadcrumb />
         
         {/* Main Content */}
+        {/* The keyed Fragment is load-bearing. If the page's code arrives late, React
+            replays the parent of {children}; when that parent is a real element it
+            is claimed twice and reports a false hydration mismatch (#418). */}
         <main id="main-content">
-          {children}
+          <Fragment key="page">{children}</Fragment>
         </main>
 
         {/* Footer - ONLY IN LAYOUT */}

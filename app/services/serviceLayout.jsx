@@ -1,32 +1,11 @@
-// Dynamic Layout for All Service Pages - FULL SEO OPTIMIZED
-// Handles SEO metadata + ALL Schema types dynamically
+// Metadata and schema for the pages described in lib/servicesData.js.
 
 import { services, generateServiceSchema } from '@/lib/servicesData'
-import { notFound } from 'next/navigation'
-import JsonLd from '../../components/JsonLd'
-
-// Every slug is known at build time, so anything else is a real 404.
-export const dynamicParams = false
-
-// Generate static params for all services
-export async function generateStaticParams() {
-  // custom-website-design has its own folder next to this one
-  return Object.values(services)
-    .filter((service) => service.slug !== 'custom-website-design')
-    .map((service) => ({ slug: service.slug }))
-}
+import JsonLd from '@/app/components/JsonLd'
 
 // Generate dynamic metadata per service
-export async function generateMetadata({ params }) {
-  const { slug } = await params
-  const service = Object.values(services).find(s => s.slug === slug)
-  
-  if (!service) {
-    return {
-      title: 'Service Not Found',
-      description: 'The requested service page could not be found.'
-    }
-  }
+export function serviceMetadata(slug) {
+  const service = Object.values(services).find((s) => s.slug === slug)
 
   return {
     title: service.seo.title,
@@ -71,13 +50,8 @@ export async function generateMetadata({ params }) {
   }
 }
 
-export default async function ServiceLayout({ children, params }) {
-  const { slug } = await params
-  const service = Object.values(services).find(s => s.slug === slug)
-  
-  if (!service) {
-    notFound()
-  }
+export function ServiceSchema({ slug, children }) {
+  const service = Object.values(services).find((s) => s.slug === slug)
 
   // 1. Service Schema
   // One published floor sitewide (Task 7.10). Keep this in step with the figure
@@ -107,14 +81,14 @@ export default async function ServiceLayout({ children, params }) {
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: service.faqs.map(faq => ({
+    mainEntity: service.faqs.map((faq) => ({
       '@type': 'Question',
       name: faq.question,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: faq.answer
-      }
-    }))
+        text: faq.answer,
+      },
+    })),
   }
 
   // ponytail: no BreadcrumbList here. app/components/ui/Breadcrumb.jsx is in
@@ -126,12 +100,12 @@ export default async function ServiceLayout({ children, params }) {
     <>
       {/* Service Schema */}
       <JsonLd data={serviceSchema} />
-      
+
       {/* FAQ Schema */}
       <JsonLd data={faqSchema} />
-      
+
       {/* Breadcrumb Schema */}
-      
+
       {children}
     </>
   )

@@ -1,526 +1,429 @@
-'use client'
-
-// Lead Management (EaseBot) - service landing page
-// Built in the same visual language as the industry pages: full-bleed hero,
-// blue-600 -> cyan-500 gradient accent, glow cards, ScrollReveal sections.
-
-import Link from 'next/link'
-import { motion } from 'framer-motion'
-import {
-  FaWhatsapp,
-  FaTelegramPlane,
-  FaCheck,
-  FaPhoneAlt,
-  FaArrowRight,
-  FaPlus,
-  FaMinus,
-  FaRegClock,
-  FaRupeeSign,
-  FaTable,
-  FaUsers,
-  FaBell,
-  FaMobileAlt,
-} from 'react-icons/fa'
-import ScrollReveal from '@/app/components/animations/ScrollReveal'
-import Accordion from '@/app/components/ui/Accordion'
-import Tabs from '@/app/components/ui/Tabs'
-import EaseBotDemo from './EaseBotDemo'
+import HomeDemos from '@/app/components/home/v2/HomeDemos'
+import { Contact, Faq, Steps } from '@/app/components/home/v2/sections'
+import Demos from '@/app/components/inner/Demos'
+import { Dots, Hero, Other, Panelled, Reasons, Seg, Tick, Ticks, Wa } from '@/app/components/inner/parts'
 import QuoteForm from '@/app/components/QuoteForm'
-import { FEATURES, VERTICALS, FAQS, PRICE, WHATSAPP, STEPS, QUOTE_INTRO } from './data'
+import { BIZ, FAQS, FEATURES, PRICE, QUOTE_INTRO, STEPS, VERTICALS, WHATSAPP } from './data'
 
-const WA_HREF = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
-  'Hi EaseBuilds, I would like a price for EaseBot.'
-)}`
+const ASK = 'Hi EaseBuilds, I would like a price for EaseBot.'
 
-const HOW = [
-  {
-    icon: FaWhatsapp,
-    title: 'Someone enquires',
-    description:
-      'Your staff types their name and number into your team group — Rahul 9876543210. That is it.',
-  },
-  {
-    icon: FaTelegramPlane,
-    title: 'EaseBot saves it',
-    description:
-      'Checks if they have enquired before, saves them to your list, and shows your buttons.',
-  },
-  {
-    icon: FaArrowRight,
-    title: 'Tap one button',
-    description:
-      'WhatsApp opens with the message already written and addressed to them. Your staff just hits send.',
-  },
+const LEADS = [
+  ['Rahul', '98765 43210', 'call back?', 'Plans sent', 'Tomorrow'],
+  ['Priya', '99887 76655', 'price list', 'Booked', 'Friday'],
+  ['Amit', '98140 11223', 'who took this??', 'Follow up', 'Today'],
+  ['Sneha', '97654 32...', 'number cut off', 'Joined', 'Renews 4 May'],
 ]
 
-// ponytail: product facts, not invented metrics. This page ships with no
-// client numbers because there are no bot clients yet - see PHASES.md Phase 4.
-const FACTS = [
-  { icon: FaRupeeSign, value: '1,199', label: 'Per month, whole team' },
-  { icon: FaRegClock, value: '30 min', label: 'From signup to running' },
-  { icon: FaUsers, value: 'Flat', label: 'Never charged per person' },
-  { icon: FaTable, value: 'Yours', label: 'Live Google Sheet you own' },
-]
-
-
-export default function LeadManagementPage() {
-
+// The same four enquiries, on paper and then in EaseBot.
+function Pad() {
   return (
     <>
-      {/* ── Hero ─────────────────────────────────────────── */}
-      <section className="relative hero-viewport flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 z-0 bg-gradient-to-br from-blue-700 via-blue-600 to-cyan-600" />
-        <div className="absolute inset-0 z-0 opacity-10">
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage: 'radial-gradient(circle, white 2px, transparent 2px)',
-              backgroundSize: '50px 50px',
-            }}
-          />
+      <div className="pad" id="pad" data-s="0">
+        <Dots>Today</Dots>
+        <ul>
+          {LEADS.map(([n, num, raw, st, due]) => (
+            <li key={n}>
+              <b>{n}</b>
+              <span className="num">{num}</span>
+              <span className="raw">{raw}</span>
+              <span className="st">{st}</span>
+              <small>{due}</small>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <Seg name="psel" label="Where enquiries are kept" options={['On a pad', 'In EaseBot']} />
+    </>
+  )
+}
+
+const FACTS = [
+  ['₹1,199', 'Per month, whole team'],
+  ['30 min', 'From signup to running'],
+  ['Flat', 'Never charged per person'],
+  ['Yours', 'Live Google Sheet you own'],
+]
+
+function Problem() {
+  return (
+    <section className="prob scr">
+      <div className="wrap">
+        <h2>
+          Your staff writes it on a pad. <em>Then everyone forgets.</em>
+        </h2>
+        <p className="intro">
+          Enquiries arrive all day — a walk-in, a phone call, a DM. They get scribbled somewhere, and by evening nobody remembers
+          who still needs calling back. <b>You already paid to get those enquiries.</b>
+        </p>
+        <ul className="facts">
+          {FACTS.map(([v, l]) => (
+            <li key={l}>
+              <b>{v}</b>
+              {l}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+function Try() {
+  const g = BIZ[0]
+  return (
+    <section className="try blue scr" id="try">
+      <div className="wrap">
+        <div className="top">
+          <h2>
+            Try it <em>yourself</em>
+          </h2>
+          <p>
+            Pick your kind of business, then tap any button. <b>This is exactly what your staff sees.</b>
+          </p>
         </div>
-
-        <div className="container-custom relative z-30 py-10">
-          <div className="max-w-4xl mx-auto text-center">
-            <motion.div
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-white/20 backdrop-blur-md rounded-full mb-4 sm:mb-6 border border-white/30"
-            >
-              <FaTelegramPlane className="text-white text-lg sm:text-xl" />
-              <span className="text-sm sm:text-base font-semibold text-white">
-                EaseBot &middot; Runs inside Telegram &amp; WhatsApp
-              </span>
-            </motion.div>
-
-            {/* ponytail: H1 is plain text, not wrapped in motion with an opacity
-                start - that is what made the hero H1 the CLS/LCP problem in Phase 2. */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 leading-tight drop-shadow-lg">
-              WhatsApp Lead Management for Small Business
-            </h1>
-
-            <h2 className="text-xl sm:text-2xl md:text-3xl text-blue-100 mb-6 font-semibold">
-              Every enquiry recorded. Every follow-up remembered.
-            </h2>
-
-            <p className="text-base sm:text-lg md:text-xl text-white/90 mb-8 max-w-3xl mx-auto leading-relaxed px-4">
-              Your staff types a name and number into Telegram — EaseBot saves it, writes the
-              WhatsApp message, and reminds you to follow up. Messages go from your own number, so
-              your customers see you, not a broadcast. No WhatsApp Business API, no Meta
-              verification, no per-message charges.
-            </p>
-
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center mb-8">
-              <motion.a
-                href={WA_HREF}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.05, boxShadow: '0 20px 40px rgba(0,0,0,0.3)' }}
-                whileTap={{ scale: 0.95 }}
-                className="w-full sm:w-auto btn-whatsapp"
-              >
-                <FaWhatsapp className="text-lg sm:text-xl" />
-                Get My Price
-              </motion.a>
-
-              <motion.a
-                href="tel:+916283380110"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-white/15 backdrop-blur-md border-2 border-white/40 text-white font-bold rounded-xl transition-all text-sm sm:text-base lg:text-lg"
-              >
-                <FaPhoneAlt className="text-base sm:text-lg" />
-                Call Now
-              </motion.a>
+        <div className="chips" data-glide role="group" aria-label="Kind of business" id="bchips">
+          {BIZ.map((b, i) => (
+            <button type="button" key={b.id} aria-pressed={!i}>
+              {b.label}
+            </button>
+          ))}
+        </div>
+        <div className="tryg">
+          <div className="device tg">
+            <div className="ctop">
+              <b>
+                <span id="tbiz">{g.biz}</span>
+                <small>Team group</small>
+              </b>
             </div>
-
-            <p className="text-sm text-white/80">
-              Takes 30 seconds. No call unless you want one.
-            </p>
+            <div className="tmsg" id="tmsg" role="log" aria-live="polite" tabIndex={0} aria-label="Team chat">
+              <p className="me">
+                {g.who} {g.num}
+              </p>
+              <p>
+                <b>Saved.</b> What should I send {g.who}?
+              </p>
+            </div>
+            <div className="keys" id="keys">
+              {g.keys.map((k, i) => (
+                <button type="button" key={i}>
+                  {k.k}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="sheet">
+            <Dots>Your live Google Sheet</Dots>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Name</th>
+                  <th scope="col">Number</th>
+                  <th scope="col">Last sent</th>
+                  <th scope="col">Follow up</th>
+                </tr>
+              </thead>
+              <tbody id="rows">
+                <tr>
+                  <td>{g.who}</td>
+                  <td>{g.num}</td>
+                  <td>Nothing yet</td>
+                  <td>Today</td>
+                </tr>
+              </tbody>
+            </table>
+            <p className="hint">Names and numbers are examples. Every button updates the list.</p>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
+  )
+}
 
-      {/* ── Facts strip ──────────────────────────────────── */}
-      <section className="section-padding tone-ink">
-        <div className="container-custom">
-          <div className="grid grid-cols-2 md:grid-cols-4 max-w-5xl mx-auto">
-            {FACTS.map((fact, index) => (
-              <ScrollReveal key={fact.label} direction="up" delay={index * 0.06}>
-                <div className="h-full px-5 py-6 sm:px-7 sm:py-8 border-l border-white/10 first:border-l-0 md:border-l">
-                  <fact.icon className="text-xl text-sky-400/90 mb-4" aria-hidden="true" />
-                  <div className="text-3xl sm:text-4xl lg:text-5xl font-bold tabular-nums tracking-tight text-white">
-                    {fact.value}
-                  </div>
-                  <div className="mt-2 text-sm leading-snug tone-muted">{fact.label}</div>
-                </div>
-              </ScrollReveal>
+const HOW = [
+  [
+    'step-chat',
+    'Someone enquires',
+    'Your staff types their name and number into your team group — Rahul 9876543210. That is it.',
+  ],
+  ['ic-dash', 'EaseBot saves it', 'Checks if they have enquired before, saves them to your list, and shows your buttons.'],
+  [
+    'ic-bot',
+    'Tap one button',
+    'WhatsApp opens with the message already written and addressed to them. Your staff just hits send.',
+  ],
+]
+
+const USE = [
+  {
+    title: 'Nothing to install',
+    description:
+      'Most business software fails because nobody opens it. EaseBot runs inside Telegram, a free app your team probably already has. No training.',
+    image: '/images/home/step-chat.avif',
+  },
+  {
+    title: 'Access is the group',
+    description:
+      'Add someone to the team group and they can use it. Remove them and access is gone. That is the whole permission system.',
+    image: '/images/home/ic-gear.avif',
+  },
+  {
+    title: 'Sent from your number',
+    description:
+      'Messages go from your own WhatsApp, tapped by your own staff. Your customers see you, not a broadcast from some platform.',
+    image: '/images/home/ic-bot.avif',
+  },
+]
+
+function App() {
+  return (
+    <section className="appx blue scr">
+      <div className="wrap two">
+        <div className="head">
+          <h2>
+            And a proper app, at <em>your own web address</em>
+          </h2>
+          <p>
+            Some people live in the group chat. Others want to see the whole list. You get both, and they are the same thing —{' '}
+            <b>a customer added in the group is on the app the same second.</b>
+          </p>
+          <div className="chips" data-glide data-panels="xstack" role="group" aria-label="The app" id="xchips">
+            <button type="button" aria-pressed="true">
+              Your own app
+            </button>
+            <button type="button" aria-pressed="false">
+              It reminds you
+            </button>
+          </div>
+          <div className="stack" id="xstack">
+            <div className="pn on">
+              <h3>yourname.easebuilds.in</h3>
+              <p>
+                Your name, your colours, your logo. Open it once in Chrome, tap add to home screen, and it sits on the phone like
+                any other app. Add a customer, search the list, work through who is still waiting, open a ready WhatsApp message,
+                read your numbers.
+              </p>
+            </div>
+            <div className="pn" inert>
+              <h3>It taps you on the shoulder</h3>
+              <p>
+                A membership coming up for renewal, a package about to run out — the phone buzzes that morning, even with the app
+                closed. And there is a Today screen listing everything due, so a missed notification is never a missed renewal.
+              </p>
+            </div>
+          </div>
+          <p className="small">
+            One price covers all of it. The app is not a bigger plan — it is the same product, on a different screen.
+          </p>
+        </div>
+        <div className="vis">
+          <div className="device phn" id="ph" data-s="0" role="img" aria-label="Example Today screen with four customers due">
+            <div className="nt">
+              <b>FitZone</b>
+              Rahul&apos;s membership renews tomorrow
+            </div>
+            <div className="pt">
+              <small>FitZone</small>
+              <b>Today</b>
+            </div>
+            {[
+              ['Rahul', 'Renewal tomorrow'],
+              ['Priya', 'Asked for plans'],
+              ['Amit', 'Call back, 5 pm'],
+              ['Sneha', 'Trial finished'],
+            ].map(([n, t]) => (
+              <div className="pr" key={n}>
+                <i>{n[0]}</i>
+                <span>
+                  <b>{n}</b>
+                  {t}
+                </span>
+                <u>Message</u>
+              </div>
             ))}
           </div>
         </div>
-      </section>
+      </div>
+    </section>
+  )
+}
 
-      {/* ── Problem ──────────────────────────────────────── */}
-      <section className="section-padding tone-sand">
-        <div className="container-custom">
-          <ScrollReveal direction="up">
-            <div className="text-center max-w-3xl mx-auto">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                Your staff writes it on a pad. Then everyone forgets.
-              </h2>
-              <p className="text-base sm:text-lg text-gray-600">
-                Enquiries arrive all day — a walk-in, a phone call, a DM. They get scribbled
-                somewhere, and by evening nobody remembers who still needs calling back.{' '}
-                <strong className="text-gray-900">You already paid to get those enquiries.</strong>
-              </p>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
+const pick = (...n) => (
+  <ul className="fg">
+    {n.map((i) => (
+      <li key={i}>
+        <Tick />
+        <span>
+          <b>{FEATURES[i][0]}</b>
+          {FEATURES[i][1]}
+        </span>
+      </li>
+    ))}
+  </ul>
+)
 
-      {/* ── Demo ─────────────────────────────────────────── */}
-      <section className="section-padding tone-ink">
-        <div className="container-custom">
-          <ScrollReveal direction="up">
-            <div className="text-center mb-8 sm:mb-12">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4">
-                Try it yourself
-              </h2>
-              <p className="text-base sm:text-lg tone-muted max-w-3xl mx-auto">
-                Pick your kind of business, then tap any button. This is exactly what your staff
-                sees.
-              </p>
-            </div>
-          </ScrollReveal>
-          <ScrollReveal direction="up" delay={0.1}>
-            <EaseBotDemo />
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* ── How it works ─────────────────────────────────── */}
-      <section className="section-padding tone-sand">
-        <div className="container-custom">
-          <ScrollReveal direction="up">
-            <div className="text-center mb-8 sm:mb-12">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                Here&rsquo;s exactly what happens
-              </h2>
-              <p className="text-base sm:text-lg text-gray-600 max-w-3xl mx-auto">
-                Three steps. Your staff learns it in one try.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <div className="grid md:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto">
-            {HOW.map((step, index) => (
-              <ScrollReveal key={step.title} direction="up" delay={index * 0.1}>
-                <div className="relative group h-full">
-                  <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-300" />
-                  <div className="relative bg-white rounded-2xl shadow-xl p-6 sm:p-8 h-full">
-                    <div className="flex items-center gap-3 mb-4">
-                      <span className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white flex items-center justify-center font-bold text-lg flex-shrink-0">
-                        {index + 1}
-                      </span>
-                      <step.icon className="text-2xl text-blue-600" />
-                    </div>
-                    <h3 className="font-bold text-lg text-gray-900 mb-2">{step.title}</h3>
-                    <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-                      {step.description}
-                    </p>
-                  </div>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Why it works ─────────────────────────────────── */}
-      <section className="section-padding tone-paper">
-        <div className="container-custom">
-          <ScrollReveal direction="up">
-            <div className="text-center mb-8 sm:mb-12">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                Your staff will actually use it
-              </h2>
-            </div>
-          </ScrollReveal>
-
-          <Tabs
-            idPrefix="why"
+function Price() {
+  return (
+    <section className="cost blue scr" id="price">
+      <div className="wrap two">
+        <div className="head">
+          <h2>
+            One price for <em>your whole team</em>
+          </h2>
+          <p>
+            Most systems charge you for every single person who uses them. A team of five ends up paying five times over, every
+            month. <b>We don’t work like that.</b>
+          </p>
+          <Ticks
             items={[
-              {
-                icon: FaTelegramPlane,
-                title: 'Nothing to install',
-                body: 'Most business software fails because nobody opens it. EaseBot runs inside Telegram, a free app your team probably already has. No training.',
-              },
-              {
-                icon: FaUsers,
-                title: 'Access is the group',
-                body: 'Add someone to the team group and they can use it. Remove them and access is gone. That is the whole permission system.',
-              },
-              {
-                icon: FaWhatsapp,
-                title: 'Sent from your number',
-                body: 'Messages go from your own WhatsApp, tapped by your own staff. Your customers see you, not a broadcast from some platform.',
-              },
+              'Everyone included. Never per person, however big your team gets.',
+              'Running in 30 minutes. We write your messages and set up your team.',
+              'No contract. If it isn’t saving you time, stop.',
             ]}
           />
         </div>
-      </section>
-
-      {/* ── The app ──────────────────────────────────────── */}
-      <section className="section-padding tone-sand">
-        <div className="container-custom">
-          <ScrollReveal direction="up">
-            <div className="text-center mb-8 sm:mb-12">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                And a proper app, at your own web address
-              </h2>
-              <p className="text-base sm:text-lg text-gray-600 max-w-3xl mx-auto">
-                Some people live in the group chat. Others want to see the whole list. You get both,
-                and they are the same thing — a customer added in the group is on the app the same
-                second.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto">
-            {[
-              {
-                icon: FaMobileAlt,
-                title: 'yourname.easebuilds.in',
-                body: 'Your name, your colours, your logo. Open it once in Chrome, tap add to home screen, and it sits on the phone like any other app. Add a customer, search the list, work through who is still waiting, open a ready WhatsApp message, read your numbers.',
-              },
-              {
-                icon: FaBell,
-                title: 'It taps you on the shoulder',
-                body: 'A membership coming up for renewal, a package about to run out — the phone buzzes that morning, even with the app closed. And there is a Today screen listing everything due, so a missed notification is never a missed renewal.',
-              },
-            ].map((card, index) => (
-              <ScrollReveal key={card.title} direction={index === 0 ? 'left' : 'right'}>
-                <div className="relative group h-full">
-                  <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-300" />
-                  <div className="relative bg-white rounded-2xl shadow-xl p-6 sm:p-8 h-full">
-                    <card.icon className="text-3xl text-blue-600 mb-4" />
-                    <h3 className="font-bold text-lg text-gray-900 mb-3">{card.title}</h3>
-                    <p className="text-sm sm:text-base text-gray-600 leading-relaxed">{card.body}</p>
-                  </div>
-                </div>
-              </ScrollReveal>
-            ))}
+        <div className="vis est" id="pest">
+          <div className="row">
+            <label htmlFor="pr">People using it</label>
+            <output id="pout" htmlFor="pr">
+              5 people
+            </output>
+            <input type="range" id="pr" min="1" max="20" defaultValue="5" />
           </div>
-
-          <p className="text-center text-sm text-gray-600 max-w-2xl mx-auto mt-8">
-            One price covers all of it. The app is not a bigger plan — it is the same product, on a
-            different screen.
-          </p>
-        </div>
-      </section>
-
-      {/* ── Features ─────────────────────────────────────── */}
-      <section className="section-padding tone-paper">
-        <div className="container-custom">
-          <ScrollReveal direction="up">
-            <div className="text-center mb-8 sm:mb-12">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                Everything it does
-              </h2>
+          <div className="row">
+            <span>Pay</span>
+            <Seg name="pay" label="Pay" options={['Monthly', 'Yearly']} />
+          </div>
+          <div className="res" aria-live="polite">
+            <div>
+              <span>EaseBot, from</span>
+              <b>₹{PRICE.monthly.toLocaleString('en-IN')} a month</b>
             </div>
-          </ScrollReveal>
+            <div>
+              <span>Setup, one time</span>
+              <b id="pset">₹{PRICE.setup.toLocaleString('en-IN')}</b>
+            </div>
+            <p id="pnote">One bill for 5 people. Charged per person, it would be 5 bills.</p>
+          </div>
+          <Wa light={false} msg={ASK} id="psend">
+            Get My Price
+          </Wa>
+          <p className="small">{PRICE.note}</p>
+        </div>
+      </div>
+    </section>
+  )
+}
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-x-8 gap-y-5 max-w-5xl mx-auto">
-            {FEATURES.map(([title, body], index) => (
-              <ScrollReveal key={title} direction="up" delay={(index % 4) * 0.05}>
-                <div className="flex gap-3">
-                  <span className="w-6 h-6 rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 text-white flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <FaCheck className="w-3 h-3" />
+export default function LeadManagement() {
+  return (
+    <HomeDemos>
+      <Demos page="easebot">
+        <Hero
+          title={
+            <>
+              WhatsApp <em>Lead Management</em> for Small Business
+            </>
+          }
+          sub="Every enquiry recorded. Every follow-up remembered."
+          text={
+            <>
+              Your staff types a name and number into Telegram — EaseBot{' '}
+              <b>saves it, writes the WhatsApp message, and reminds you to follow up</b>. Messages go from your own number, so
+              your customers see you, not a broadcast. No WhatsApp Business API, no Meta verification, no per-message charges.
+            </>
+          }
+          cta="Get My Price"
+          msg={ASK}
+          more={['Try it yourself', '#try']}
+        >
+          <Pad />
+        </Hero>
+        <Problem />
+        <Try />
+        <Steps
+          steps={HOW}
+          title={
+            <>
+              Here’s exactly <em>what happens</em>
+            </>
+          }
+          intro="Three steps. Your staff learns it in one try."
+        />
+        <Reasons
+          id="u"
+          title={
+            <>
+              Your staff will <em>actually use it</em>
+            </>
+          }
+          items={USE}
+        />
+        <App />
+        <Panelled
+          id="fstack"
+          plain
+          title={
+            <>
+              Everything <em>it does</em>
+            </>
+          }
+          tabs={[
+            { label: 'Enquiries', node: pick(0, 1, 2, 5, 6, 9) },
+            { label: 'Follow-ups', node: pick(3, 4, 13, 14, 7) },
+            { label: 'Your control', node: pick(8, 10, 11, 12, 15) },
+          ]}
+        />
+        <section className="vert">
+          <div className="wrap">
+            <h2>
+              Works for businesses <em>like yours</em>
+            </h2>
+            <p className="intro">Set up around how you actually work — your buttons, your messages, your follow-ups.</p>
+            <ul>
+              {VERTICALS.map(([name, what, I]) => (
+                <li key={name}>
+                  <i>
+                    <I aria-hidden="true" />
+                  </i>
+                  <span>
+                    <b>{name}</b>
+                    {what}
                   </span>
-                  <div>
-                    <b className="block text-gray-900">{title}</b>
-                    <span className="text-sm text-gray-600">{body}</span>
-                  </div>
-                </div>
-              </ScrollReveal>
-            ))}
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
-      </section>
-
-      {/* ── Verticals ────────────────────────────────────── */}
-      <section className="section-padding tone-sand">
-        <div className="container-custom">
-          <ScrollReveal direction="up">
-            <div className="text-center mb-8 sm:mb-12">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                Works for businesses like yours
-              </h2>
-              <p className="text-base sm:text-lg text-gray-600 max-w-3xl mx-auto">
-                Set up around how you actually work — your buttons, your messages, your follow-ups.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-6xl mx-auto">
-            {VERTICALS.map(([name, what, Icon], index) => (
-              <ScrollReveal key={name} direction="up" delay={(index % 4) * 0.1}>
-                <motion.div
-                  whileHover={{ y: -5, boxShadow: '0 10px 30px rgba(59, 130, 246, 0.2)' }}
-                  className="bg-white rounded-xl border border-blue-100 p-4 sm:p-5 h-full"
-                >
-                  <span className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-600 to-cyan-500 text-white flex items-center justify-center mb-3">
-                    <Icon className="w-5 h-5" />
-                  </span>
-                  <b className="block text-sm sm:text-base text-gray-900 mb-1">{name}</b>
-                  <span className="text-xs sm:text-sm text-gray-600">{what}</span>
-                </motion.div>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Pricing ──────────────────────────────────────── */}
-      <section className="section-padding tone-paper">
-        <div className="container-custom">
-          <ScrollReveal direction="up">
-            <div className="text-center mb-8 sm:mb-12">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                One price for your whole team
-              </h2>
-              <p className="text-base sm:text-lg text-gray-600 max-w-3xl mx-auto">
-                Most systems charge you for every single person who uses them. A team of five ends up
-                paying five times over, every month. We don&rsquo;t work like that.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal direction="up" delay={0.1}>
-            <div className="relative group max-w-md mx-auto">
-              <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-2xl blur opacity-30 group-hover:opacity-60 transition duration-300" />
-              <div className="relative bg-white rounded-2xl shadow-xl p-8 text-center">
-                <div className="text-4xl sm:text-5xl font-bold tabular-nums tracking-tight text-blue-700 mb-1">
-                  &#8377;{PRICE.monthly.toLocaleString('en-IN')}
-                </div>
-                <p className="text-sm text-gray-500 mb-6">per month &middot; whole team</p>
-
-                <ul className="space-y-3 text-left mb-6">
-                  {[
-                    'Everyone included. Never per person, however big your team gets.',
-                    `Setup ₹${PRICE.setup.toLocaleString('en-IN')} one time — free if you pay yearly.`,
-                    'Running in 30 minutes. We write your messages and set up your team.',
-                    'No contract. If it isn’t saving you time, stop.',
-                  ].map((line) => (
-                    <li key={line} className="flex gap-3 text-sm text-gray-700">
-                      <span className="w-5 h-5 rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 text-white flex items-center justify-center flex-shrink-0 mt-0.5">
-                        <FaCheck className="w-2.5 h-2.5" />
-                      </span>
-                      <span>{line}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <a
-                  href={WA_HREF}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full btn-whatsapp"
-                >
-                  <FaWhatsapp className="text-lg" />
-                  Get My Price
-                </a>
-                <p className="text-xs text-gray-500 mt-4">{PRICE.note}</p>
-              </div>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* ── FAQ ──────────────────────────────────────────── */}
-      <section className="section-padding tone-sand">
-        <div className="container-custom">
-          <ScrollReveal direction="up">
-            <div className="text-center mb-8 sm:mb-12">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                Things people ask
-              </h2>
-            </div>
-          </ScrollReveal>
-
-          {/* the one accordion, Task 7.3 */}
-          <Accordion items={FAQS} className="max-w-3xl mx-auto" />
-        </div>
-      </section>
-
-      {/* ── Quote ────────────────────────────────────────── */}
-      <section className="section-padding tone-paper">
-        <div className="container-custom">
-          <ScrollReveal direction="up">
-            <div className="text-center mb-8 sm:mb-12">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                Five quick questions
-              </h2>
-              <p className="text-base sm:text-lg text-gray-600 max-w-3xl mx-auto">
-                Answer these and we&rsquo;ll open WhatsApp with everything filled in. You just hit
-                send.
-              </p>
-            </div>
-          </ScrollReveal>
-          <ScrollReveal direction="up" delay={0.1}>
+        </section>
+        <Price />
+        <Faq
+          faqs={FAQS}
+          title={
+            <>
+              Things <em>people ask</em>
+            </>
+          }
+        />
+        <section className="qsec scr" id="quote">
+          <div className="wrap">
+            <h2>
+              Five <em>quick questions</em>
+            </h2>
+            <p className="intro">Answer these and we’ll open WhatsApp with everything filled in. You just hit send.</p>
             <QuoteForm steps={STEPS} intro={QUOTE_INTRO} whatsapp={WHATSAPP} title="EaseBot" />
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* ── Closing CTA ──────────────────────────────────── */}
-      <section className="section-padding bg-gradient-to-br from-blue-700 via-blue-600 to-cyan-600 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage: 'radial-gradient(circle, white 2px, transparent 2px)',
-              backgroundSize: '50px 50px',
-            }}
-          />
-        </div>
-        <div className="container-custom relative z-10 text-center">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4">
-            Stop losing enquiries to a notepad
-          </h2>
-          <p className="text-base sm:text-lg text-white/90 max-w-2xl mx-auto mb-8">
-            Tell us how you work and we&rsquo;ll set it up around that. Running the same day.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
-            <motion.a
-              href={WA_HREF}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="w-full sm:w-auto btn-whatsapp"
-            >
-              <FaWhatsapp className="text-lg sm:text-xl" />
-              WhatsApp Us
-            </motion.a>
-            <motion.a
-              href="tel:+916283380110"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-white/15 backdrop-blur-md border-2 border-white/40 text-white font-bold rounded-xl text-sm sm:text-base"
-            >
-              <FaPhoneAlt className="text-base sm:text-lg" />
-              Call Now
-            </motion.a>
-            <Link
-              href="/services/business-automation"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-white/15 backdrop-blur-md border-2 border-white/40 text-white font-bold rounded-xl text-sm sm:text-base"
-            >
-              Need something custom?
-            </Link>
           </div>
-        </div>
-      </section>
-    </>
+        </section>
+        <Other not="/services/lead-management" />
+        <Contact
+          title={
+            <>
+              Stop losing enquiries <em>to a notepad</em>
+            </>
+          }
+          text="Tell us how you work and we’ll set it up around that. Running the same day."
+          link={['Need something custom?', '/services/business-automation']}
+        />
+      </Demos>
+    </HomeDemos>
   )
 }

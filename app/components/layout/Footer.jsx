@@ -1,8 +1,3 @@
-'use client'
-
-// Client on purpose: as a server component its Link/Image references can arrive
-// mid-hydration and trip React 19's false hydration mismatch (#418).
-
 import Link from 'next/link'
 import Image from 'next/image'
 import { FaFacebook, FaInstagram, FaLinkedin } from 'react-icons/fa'

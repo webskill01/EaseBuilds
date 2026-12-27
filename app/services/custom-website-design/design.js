@@ -1,7 +1,7 @@
 // Interactive parts of the Website design page. Shared parts (project viewer,
 // questions, message builder) come from the homepage's demos.
 import { waLink as wa } from '@/lib/wa'
-import { calm as isCalm, EASE, fade, ghost, ready, resize, travel } from '@/app/components/home/v2/motion'
+import { calm as isCalm, EASE, fade, resize, travel } from '@/app/components/home/v2/motion'
 
 export default function init(root) {
   const $ = (s) => root.querySelector(s),
@@ -16,12 +16,6 @@ export default function init(root) {
             f(i)
           }),
       ),
-    // panels lie on top of each other, so the section never changes height
-    show = (box, i) =>
-      $$(':scope > .pn', box).forEach((p, k) => {
-        p.classList.toggle('on', k == i)
-        p.inert = k != i
-      }),
     timers = [],
     later = (f, t) => timers.push(setTimeout(f, t))
 
@@ -52,25 +46,6 @@ export default function init(root) {
     later(() => cmp.classList.remove('hint'), 4300)
   }
 
-  // reasons
-  let wr = 0
-  $$('.wi').forEach((w, _, all) => {
-    w.querySelector('button').onclick = async () => {
-      const r = ++wr,
-        im = $('#wimg')
-      all.forEach((x) => {
-        x.classList.toggle('on', x == w)
-        x.querySelector('button').setAttribute('aria-expanded', x == w)
-      })
-      if (im.src.endsWith(w.dataset.src)) return
-      await ready(w.dataset.src)
-      if (r != wr) return
-      ghost(im)
-      im.src = w.dataset.src
-      im.alt = w.dataset.alt
-    }
-  })
-
   // sample site
   const lab = $('#lab'),
     fr = $('.lfr'),
@@ -98,39 +73,12 @@ export default function init(root) {
   seg('lg', (i) => google(!i))
   $('#lm').onclick = play
   // opening a feature shows what it does straight away
-  $$('#ichips button').forEach(
-    (b, i, all) =>
-      (b.onclick = () => {
-        press(all, b)
-        show($('#istack'), i)
-        google(i == 5 && $('#lg [aria-pressed=true]').dataset.i == 0)
-        screen(i == 0 && $('#ls [aria-pressed=true]').dataset.i == 0 ? 'm' : 'd')
-        if (i == 4) later(play, 200)
-      }),
-  )
-  screen('m')
-
-  // steps
-  const tr = $$('#track button')
-  const step = (i) => {
-    tr.forEach((b, k) => {
-      b.setAttribute('aria-selected', k == i)
-      b.tabIndex = k == i ? 0 : -1
-    })
-    show($('#pstack'), i)
-  }
-  tr.forEach((b, i) => {
-    b.onclick = () => step(i)
-    b.onkeydown = (e) => {
-      const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]
-      if (!k) return
-      e.preventDefault()
-      const n = (i + k + tr.length) % tr.length
-      step(n)
-      tr[n].focus()
-    }
+  $('#ichips').addEventListener('panel', ({ detail: i }) => {
+    google(i == 5 && $('#lg [aria-pressed=true]').dataset.i == 0)
+    screen(i == 0 && $('#ls [aria-pressed=true]').dataset.i == 0 ? 'm' : 'd')
+    if (i == 4) later(play, 200)
   })
-  step(0)
+  screen('m')
 
   // cost: only figures already published on the site, everything else is a quote
   const pg = $('#epages')

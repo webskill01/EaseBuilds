@@ -119,7 +119,7 @@ export function Hero() {
             </div>
           </div>
           <div className="names" data-glide>
-            {['Foreign client', 'Institution', 'Car service', 'Online store'].map((type, i) => (
+            {['Foreign client', 'Institution', 'Travel agency', 'Online store'].map((type, i) => (
               <button key={type} aria-pressed={i === 0}>
                 {type}
               </button>
@@ -338,15 +338,20 @@ const STEPS = [
   ['step-globe', 'Launch', 'We put it live and hand it over to you.'],
 ]
 
-export function Steps() {
+export function Steps({ steps = STEPS, title, intro }) {
   return (
     <section className="how scr">
       <div className="wrap">
         <h2>
-          From first message to <em>live website</em>
+          {title || (
+            <>
+              From first message to <em>live website</em>
+            </>
+          )}
         </h2>
-        <ol>
-          {STEPS.map(([icon, title, text]) => (
+        {intro && <p className="intro">{intro}</p>}
+        <ol style={{ '--n': steps.length }}>
+          {steps.map(([icon, title, text]) => (
             <li key={title}>
               <Pic name={icon} w={360} h={360} />
               <span>
@@ -576,7 +581,7 @@ const NEEDS = [
 ]
 const Arrow = () => <Icon d="m9 5 7 7-7 7" />
 
-export function Contact() {
+export function Contact({ title, text, link }) {
   const ways = [
     [
       waLink('Hi EaseBuilds, I would like to talk about a project.'),
@@ -605,10 +610,18 @@ export function Contact() {
       <div className="wrap start">
         <div>
           <h2>
-            Tell us about <em>your business</em>
+            {title || (
+              <>
+                Tell us about <em>your business</em>
+              </>
+            )}
           </h2>
           <p>
-            Pick what you need and <b>WhatsApp opens with the message ready</b>.
+            {text || (
+              <>
+                Pick what you need and <b>WhatsApp opens with the message ready</b>.
+              </>
+            )}
           </p>
           <fieldset className="need" id="need">
             <legend>I need</legend>
@@ -628,6 +641,11 @@ export function Contact() {
           >
             Start on WhatsApp
           </a>
+          {link && (
+            <a className="more" href={link[1]}>
+              {link[0]}
+            </a>
+          )}
         </div>
         <ul className="ways">
           {ways.map(([href, title, text, icon]) => (

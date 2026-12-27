@@ -1,27 +1,11 @@
-import Link from 'next/link'
 import HomeDemos from '@/app/components/home/v2/HomeDemos'
 import { Contact, Faq, Icon, Pic, Work } from '@/app/components/home/v2/sections'
+import Demos from '@/app/components/inner/Demos'
+import { Hero, Other, Process, Reasons, Seg, Ticks } from '@/app/components/inner/parts'
 import { services } from '@/lib/servicesData'
 import { waLink } from '@/lib/wa'
-import DesignDemos from './DesignDemos'
-import '@/app/components/home/v2/home.css'
-import './design.css'
 
 const S = services.customWebsiteDesign
-const Tick = () => <Icon d="m5 12.500 4.500 4.500L19 7.500" />
-
-function Seg({ name, label, options, on = 0 }) {
-  return (
-    <div className="seg" data-glide role="group" aria-label={label} id={name}>
-      {options.map((o, i) => (
-        <button type="button" key={o} aria-pressed={i === on} data-i={i}>
-          {o}
-        </button>
-      ))}
-    </div>
-  )
-}
-
 // The plan drawn over the finished site. Boxes sit exactly on the real layout.
 function Sketch() {
   return (
@@ -75,130 +59,44 @@ function Sketch() {
   )
 }
 
-function Hero() {
+function Slider() {
   return (
-    <section className="hero blue scr">
-      <div className="wrap two">
-        <div className="head">
-          <h1>
-            Custom <em>Website Design</em>
-          </h1>
-          <p className="sub">
-            <b>{S.hero.subheadline}.</b>
-          </p>
-          <p>
-            A template is fast and cheap right up to the first thing it will not do. A custom site is{' '}
-            <b>designed around what your business actually needs</b>, written in code you own, on a stack that stays fast as you
-            add to it. From ₹2,999, with <b>the final figure agreed before any work starts</b>.
-          </p>
+    <>
+      <div className="cmp" id="cmp">
+        <div className="bar">
+          <i />
+          <i />
+          <i />
+          <span>From plan to finished site</span>
         </div>
-        <div className="act">
-          <div className="go">
-            <a
-              className="b w"
-              href={waLink('Hi EaseBuilds, I want a fixed quote for a custom website.')}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {S.hero.cta}
-            </a>
-            <a className="more" href="#cost">
-              See what it costs
-            </a>
-          </div>
-        </div>
-        <div className="vis">
-          <div className="cmp" id="cmp">
-            <div className="bar">
-              <i />
-              <i />
-              <i />
-              <span>From plan to finished site</span>
-            </div>
-            <div className="cmpv">
-              <Pic
-                name="best-d"
-                w={1000}
-                h={2188}
-                eager
-                srcSet="/images/home/best-d-s.avif 640w, /images/home/best-d.avif 1000w"
-                sizes="(max-width: 799px) 213px, 1000px"
-                alt="The finished Best Cleaning & Painting website"
-              />
-              <Sketch />
-              <span className="tag l">The plan</span>
-              <span className="tag r">The site</span>
-              <span className="knob" aria-hidden="true">
-                <Icon d="m9 6-5 6 5 6M15 6l5 6-5 6" />
-              </span>
-              <input
-                type="range"
-                min="0"
-                max="100"
-                defaultValue="50"
-                id="cmpr"
-                aria-label="Slide between the plan and the finished site"
-              />
-            </div>
-          </div>
-          <p className="cap">Drag it. This is a real site we built for a client in Melbourne.</p>
+        <div className="cmpv">
+          <Pic
+            name="best-d"
+            w={1000}
+            h={2188}
+            eager
+            srcSet="/images/home/best-d-s.avif 640w, /images/home/best-d.avif 1000w"
+            sizes="(max-width: 799px) 213px, 1000px"
+            alt="The finished Best Cleaning & Painting website"
+          />
+          <Sketch />
+          <span className="tag l">The plan</span>
+          <span className="tag r">The site</span>
+          <span className="knob" aria-hidden="true">
+            <Icon d="m9 6-5 6 5 6M15 6l5 6-5 6" />
+          </span>
+          <input
+            type="range"
+            min="0"
+            max="100"
+            defaultValue="50"
+            id="cmpr"
+            aria-label="Slide between the plan and the finished site"
+          />
         </div>
       </div>
-    </section>
-  )
-}
-
-function Why() {
-  return (
-    <section className="why scr">
-      <div className="wrap">
-        <h2>
-          Why Choose <em>Custom Website Design?</em>
-        </h2>
-        <div className="whyg">
-          <div className="wl" id="wl">
-            {S.valueProps.map((p, i) => (
-              <div className={`wi${i ? '' : ' on'}`} key={p.title} data-src={p.image} data-alt={p.imageAlt}>
-                <h3>
-                  <button type="button" aria-expanded={!i} aria-controls={`w${i}`}>
-                    {p.title}
-                    <i />
-                  </button>
-                </h3>
-                <div className="wd" id={`w${i}`}>
-                  <div>
-                    <p>{p.description}</p>
-                    <p className="ben">
-                      <Tick />
-                      {p.benefit}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="shot">
-            <div className="bar">
-              <i />
-              <i />
-              <i />
-            </div>
-            <div className="shotv">
-              {/* eslint-disable-next-line @next/next/no-img-element -- already a sized AVIF */}
-              <img
-                id="wimg"
-                src={S.valueProps[0].image}
-                alt={S.valueProps[0].imageAlt}
-                width={1000}
-                height={2188}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+      <p className="cap">Drag it. This is a real site we built for a client in Melbourne.</p>
+    </>
   )
 }
 
@@ -232,7 +130,7 @@ function Included() {
           <h2>
             What&apos;s <em>included</em>
           </h2>
-          <div className="chips" data-glide role="group" aria-label="What is included" id="ichips">
+          <div className="chips" data-glide data-panels="istack" role="group" aria-label="What is included" id="ichips">
             {LAB.map(([name], i) => (
               <button type="button" key={name} aria-pressed={!i}>
                 {name}
@@ -244,14 +142,7 @@ function Included() {
               <div className={`pn${i ? '' : ' on'}`} key={f.title} inert={i > 0}>
                 <h3>{f.title}</h3>
                 <p>{f.description}</p>
-                <ul className="ticks">
-                  {f.included.map((x) => (
-                    <li key={x}>
-                      <Tick />
-                      {x}
-                    </li>
-                  ))}
-                </ul>
+                <Ticks items={f.included} />
                 <div className="ctl">
                   <span>Try it</span>
                   {LAB[i][1]}
@@ -321,69 +212,6 @@ function Included() {
   )
 }
 
-const DAYS = [1.5, 2.5, 4.5, 7, 1.5]
-
-function Process() {
-  return (
-    <section className="proc scr">
-      <div className="wrap">
-        <div className="top">
-          <h2>
-            How the <em>work runs</em>
-          </h2>
-          <p>
-            Step-by-step journey from start to finish. <b>A wider step takes longer.</b>
-          </p>
-        </div>
-        <div className="pbox">
-          <div className="track" data-glide role="tablist" aria-label="Steps" id="track">
-            {S.process.map((p, i) => (
-              <button
-                type="button"
-                role="tab"
-                key={p.title}
-                aria-selected={!i}
-                aria-controls={`p${i}`}
-                id={`pt${i}`}
-                style={{ flexGrow: DAYS[i] }}
-              >
-                <b>{p.step}</b>
-                <span>{p.duration}</span>
-              </button>
-            ))}
-          </div>
-          <div className="stack" id="pstack">
-            {S.process.map((p, i) => (
-              <div
-                className={`pn${i ? '' : ' on'}`}
-                key={p.title}
-                role="tabpanel"
-                aria-labelledby={`pt${i}`}
-                id={`p${i}`}
-                inert={i > 0}
-              >
-                <div>
-                  <h3>{p.title}</h3>
-                  <p className="dur">{p.duration}</p>
-                  <p>{p.description}</p>
-                </div>
-                <ul className="ticks">
-                  {p.deliverables.map((x) => (
-                    <li key={x}>
-                      <Tick />
-                      {x}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 function Cost() {
   return (
     <section className="cost blue scr" id="cost">
@@ -400,9 +228,9 @@ function Cost() {
         </div>
         <div className="act">
           <div className="go">
-            <Link className="more" href="/pricing">
+            <a className="more" href="/pricing">
               How pricing works
-            </Link>
+            </a>
           </div>
         </div>
         <form className="vis est" id="est">
@@ -447,61 +275,68 @@ function Cost() {
   )
 }
 
-const OTHER = [
-  ['ic-search', 'SEO Services', '/services/seo-services', 'Get found on Google and Maps when people nearby search.'],
-  ['ic-gear', 'Business Automation', '/services/business-automation', 'Reminders, follow-ups and reports that run themselves.'],
-  ['ic-bot', 'Lead Management (EaseBot)', '/services/lead-management', 'Every enquiry recorded, every follow-up remembered.'],
-]
-
-function Other() {
-  return (
-    <section className="oth">
-      <div className="wrap">
-        <h2>
-          Other <em>Services</em>
-        </h2>
-        <ul>
-          {OTHER.map(([icon, name, href, text]) => (
-            <li key={href}>
-              <Link href={href}>
-                <Pic name={icon} w={360} h={360} />
-                <span>
-                  <b>{name}</b>
-                  {text}
-                </span>
-                <Icon d="m9 5 7 7-7 7" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )
-}
+const DAYS = [1.5, 2.5, 4.5, 7, 1.5]
 
 export default function WebsiteDesign() {
   return (
     <HomeDemos>
-      <DesignDemos>
-        <div className="inner">
-          <Hero />
-          <Why />
-          <Included />
-          <Work />
-          <Process />
-          <Cost />
-          <Faq
-            faqs={S.faqs}
-            title={
-              <>
-                Frequently Asked <em>Questions</em>
-              </>
-            }
-          />
-          <Other />
-          <Contact />
-        </div>
-      </DesignDemos>
+      <Demos page="design">
+        <Hero
+          title={
+            <>
+              Custom <em>Website Design</em>
+            </>
+          }
+          sub={`${S.hero.subheadline}.`}
+          text={
+            <>
+              A template is fast and cheap right up to the first thing it will not do. A custom site is{' '}
+              <b>designed around what your business actually needs</b>, written in code you own, on a stack that stays fast as you
+              add to it. From ₹2,999, with <b>the final figure agreed before any work starts</b>.
+            </>
+          }
+          cta={S.hero.cta}
+          msg="Hi EaseBuilds, I want a fixed quote for a custom website."
+          more={['See what it costs', '#cost']}
+        >
+          <Slider />
+        </Hero>
+        <Reasons
+          id="w"
+          title={
+            <>
+              Why Choose <em>Custom Website Design?</em>
+            </>
+          }
+          items={S.valueProps}
+        />
+        <Included />
+        <Work />
+        <Process
+          title={
+            <>
+              How the <em>work runs</em>
+            </>
+          }
+          intro={
+            <>
+              Step-by-step journey from start to finish. <b>A wider step takes longer.</b>
+            </>
+          }
+          steps={S.process.map((p, i) => ({ ...p, grow: DAYS[i] }))}
+        />
+        <Cost />
+        <Faq
+          faqs={S.faqs}
+          title={
+            <>
+              Frequently Asked <em>Questions</em>
+            </>
+          }
+        />
+        <Other not="/services/custom-website-design" />
+        <Contact />
+      </Demos>
     </HomeDemos>
   )
 }

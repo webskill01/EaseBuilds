@@ -7,11 +7,14 @@ import Link from 'next/link'
 import { FaHome, FaChevronRight } from 'react-icons/fa'
 import JsonLd from '../../components/JsonLd'
 
+const SECTIONS = ['about', 'blog', 'contact', 'portfolio', 'pricing', 'privacy', 'services', 'terms']
+
 export default function Breadcrumb() {
   const pathname = usePathname()
 
-  // Don't show breadcrumb on homepage
-  if (pathname === '/') {
+  // None on the homepage, and none on an address that does not exist: the 404
+  // page is built once, so it cannot know the address the visitor typed.
+  if (!SECTIONS.includes(pathname.split('/')[1])) {
     return null
   }
 
