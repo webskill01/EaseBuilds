@@ -876,9 +876,6 @@
   .hm .inner .hero h1 {
     font-size: clamp(2.3rem, 10.6vw, 3rem);
   }
-  .hm .inner .hero .head p:last-child {
-    font-size: 1.08rem;
-  }
   .hm .tag {
     bottom: 8px;
     font-size: 0.82rem;
@@ -941,9 +938,6 @@
   .hm .lgo {
     inset: 28px 0 0;
     padding-top: 14px;
-  }
-  .hm .lab[data-s='d'] .lfr {
-    height: 290px;
   }
   .hm .lsite {
     height: calc(100% - 28px);
@@ -1524,7 +1518,6 @@
 /* Automation: hours and seats */
 .hm .days {
   display: grid;
-  grid-template-columns: repeat(26, 1fr);
   gap: 3px;
 }
 .hm .days i {
@@ -1552,7 +1545,6 @@
 }
 .hm .cmpb div {
   display: grid;
-  grid-template-columns: repeat(10, 1fr);
   gap: 6px;
   margin-top: 12px;
 }
@@ -1991,7 +1983,6 @@
   .hm .tg {
     width: min(100%, 420px);
     margin: 0 auto;
-    height: 400px;
   }
   .hm .sheet tbody {
     min-height: 0;
@@ -2078,7 +2069,6 @@
     gap: 4px;
   }
   .hm .flow li {
-    min-height: 56px;
     padding: 5px 10px 5px 8px;
     gap: 12px;
   }
@@ -2100,7 +2090,6 @@
   }
   .hm .pad li {
     grid-template-columns: 3.9em 1fr auto;
-    min-height: 60px;
     padding: 6px 10px;
     gap: 0 8px;
   }
@@ -2249,11 +2238,9 @@
     margin-left: 0;
   }
   .hm .inner .hero .head p:last-child {
-    font-size: 1.04rem;
     line-height: 1.4;
   }
   .hm .inner .hero .sub {
-    font-size: 1.14rem;
     line-height: 1.3;
     margin-top: 10px;
   }
@@ -2313,7 +2300,6 @@
   gap: 14px;
 }
 .hm .slip .seg button {
-  flex: 1;
   padding-inline: 6px;
 }
 .hm .slip .amt {
@@ -2985,9 +2971,7 @@
   align-items: center;
   height: 100%;
   padding: clamp(18px, 2.2vw, 30px);
-  border-radius: 28px;
   color: #fff;
-  background: var(--grad);
 }
 .hm .prj > * {
   min-width: 0;
@@ -3029,7 +3013,6 @@
   background-color: #fff;
 }
 .hm .tech {
-  padding: 0 0 var(--gap);
   text-align: center;
 }
 .hm .tech ul {
@@ -3675,12 +3658,10 @@
     gap: 12px;
   }
   .hm .tvl {
-    grid-template-columns: 1fr 1fr;
     gap: 6px;
   }
   .hm .tvl button {
     min-height: 44px;
-    padding: 6px 10px;
     text-align: center;
     place-content: center;
     border-radius: 13px;
@@ -3734,7 +3715,6 @@
   }
   .hm .mkf .chips button {
     min-height: 44px;
-    padding: 0 13px;
   }
   .hm .mk2 {
     flex-wrap: nowrap;
