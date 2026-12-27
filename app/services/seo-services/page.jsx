@@ -2,16 +2,11 @@ import HomeDemos from '@/app/components/home/v2/HomeDemos'
 import { map } from '@/app/components/home/v2/map'
 import { Contact, Faq, Google, Icon } from '@/app/components/home/v2/sections'
 import Demos from '@/app/components/inner/Demos'
-import { Band, Dots, Hero, Other, Process, Reasons, Seg, Tick, Wa } from '@/app/components/inner/parts'
+import { Band, Dots, Glass, Hero, Other, Process, Reasons, Seg, Tick, Wa } from '@/app/components/inner/parts'
 import { services } from '@/lib/servicesData'
 
 const S = services.seoServices
 const Cross = () => <Icon d="M6 6l12 12M18 6 6 18" />
-const Glass = () => (
-  <Icon d="m16.5 16.5 4.5 4.5">
-    <circle cx="11" cy="11" r="7" />
-  </Icon>
-)
 
 const Row = ({ k, name, you }) => (
   <div className={`rs${you ? ' you' : ''}`} data-k={k}>

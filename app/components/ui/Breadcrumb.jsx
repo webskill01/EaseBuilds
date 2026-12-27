@@ -105,13 +105,13 @@ export default function Breadcrumb() {
         className="bg-[#2a63f0] pt-[66px] lg:pt-[84px] text-white"
       >
         <div className="container-custom py-2.5 sm:py-3">
-          <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-base">
+          <ol className="flex items-center gap-x-2 gap-y-1 text-base">
             {breadcrumbItems.map((item, index) => (
-              <li key={item.href} className="flex items-center gap-2">
+              <li key={item.href} className={`flex items-center gap-2 ${isLastItem(index) ? 'min-w-0' : 'flex-none'}`}>
                 {/* Breadcrumb Link/Text */}
                 {isLastItem(index) ? (
                   <span
-                    className="flex items-center gap-1.5 font-semibold text-white"
+                    className="truncate font-semibold text-white"
                     aria-current="page"
                   >
                     {item.isHome && <FaHome className="text-sm sm:text-base" aria-hidden="true" />}

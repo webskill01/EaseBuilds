@@ -1,5 +1,5 @@
 // Behaviour shared by every inner page: reason lists, stacked panels and steps.
-import { EASE, calm, ghost, ready } from '@/app/components/home/v2/motion'
+import { EASE, calm, ghost, ready, resize } from '@/app/components/home/v2/motion'
 
 // Panels lie on top of each other, so a section never changes height.
 export const show = (box, i) =>
@@ -35,6 +35,33 @@ export default function init(root) {
         bs[n].focus()
       }
     })
+  })
+
+  // website frame: computer or phone
+  $$('.sitev').forEach((v) => {
+    const im = v.querySelector('img'),
+      fr = v.querySelector('.frame'),
+      box = v.querySelector('.scroll')
+    let run = 0
+    $$('.seg button', v).forEach(
+      (b, i, all) =>
+        (b.onclick = async () => {
+          const r = ++run,
+            src = `/images/home/${v.dataset.img}-${i ? 'm' : 'd'}.avif`
+          all.forEach((x) => x.setAttribute('aria-pressed', x == b))
+          await ready(src)
+          if (r != run || im.src.endsWith(src)) return
+          ghost(im, box.scrollTop)
+          resize(fr, () => {
+            fr.classList.toggle('m', !!i)
+            im.removeAttribute('srcset')
+            im.src = src
+            im.width = i ? 480 : 1000
+            im.height = i ? 2830 : 2188
+          })
+          box.scrollTop = 0
+        }),
+    )
   })
 
   // reason list with a picture, or a stack of drawings, beside it

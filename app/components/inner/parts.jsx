@@ -5,6 +5,11 @@ import './inner.css'
 
 // Server-rendered building blocks for every page after the homepage.
 export const Tick = () => <Icon d="m5 12.500 4.500 4.500L19 7.500" />
+export const Glass = () => (
+  <Icon d="m16.5 16.5 4.5 4.5">
+    <circle cx="11" cy="11" r="7" />
+  </Icon>
+)
 export const Dots = ({ children }) => (
   <div className="bar">
     <i />
@@ -40,6 +45,31 @@ export function Seg({ name, label, options, on = 0, ...rest }) {
           {o}
         </button>
       ))}
+    </div>
+  )
+}
+
+// A real website in a frame you can scroll. phone: there is a phone picture too.
+export function Site({ img, url, name, phone = true, h = 2188, eager }) {
+  return (
+    <div className="sitev" data-img={img}>
+      {phone && <Seg label="Screen size" options={['Computer', 'Phone']} data-view="" />}
+      <div className="frame">
+        <div className="bar">{url}</div>
+        <div className="scroll" tabIndex={0} role="region" aria-label={`${name} website, scrollable`} data-lenis-prevent="">
+          <Pic
+            name={`${img}-d`}
+            w={1000}
+            h={h}
+            alt={`${name} website`}
+            {...(eager && {
+              eager: true,
+              srcSet: `/images/home/${img}-d-s.avif 640w, /images/home/${img}-d.avif 1000w`,
+              sizes: '(max-width: 799px) 213px, 1000px',
+            })}
+          />
+        </div>
+      </div>
     </div>
   )
 }

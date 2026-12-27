@@ -22,7 +22,7 @@ export function serviceMetadata(slug) {
       url: service.seo.canonical,
       images: [
         {
-          url: `https://easebuilds.in/images/services/${slug}-og.jpg`,
+          url: 'https://easebuilds.in/opengraph-image.png',
           width: 1200,
           height: 630,
           alt: `${service.name} in Patiala Punjab - EaseBuilds`,
