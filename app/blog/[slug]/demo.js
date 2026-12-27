@@ -3,6 +3,15 @@ import copy from '../copy'
 
 export default function init(root) {
   copy(root)
+  // fill in once: textContent only, so typed text can never become markup
+  root.querySelectorAll('.fillb input').forEach((f) => {
+    const spots = [...root.querySelectorAll(`.tpx [data-k="${f.dataset.f}"]`)].map((x) => [x, x.textContent])
+    f.oninput = () =>
+      spots.forEach(([x, blank]) => {
+        x.textContent = f.value.trim() || blank
+        x.classList.toggle('done', !!f.value.trim())
+      })
+  })
   const links = [...root.querySelectorAll('.toc a')]
   const io = new IntersectionObserver(
     (es) =>

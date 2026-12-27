@@ -589,3 +589,41 @@
 .hm .bc .law {
   margin-top: 24px;
 }
+
+/* fill in once */
+.hm .fillb > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 14px 0;
+}
+.hm .fillb label {
+  display: grid;
+  gap: 6px;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.hm .fillb input {
+  width: 100%;
+  height: 50px;
+  padding: 0 14px;
+  border: 1.5px solid #8fa9e0;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--navy);
+  font: inherit;
+  font-weight: 400;
+}
+.hm .tpx .done {
+  background: #dbe7ff;
+  border-radius: 4px;
+}
+@media (max-width: 799px) {
+  .hm .bc .fillb {
+    padding: 18px;
+  }
+  .hm .fillb > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}

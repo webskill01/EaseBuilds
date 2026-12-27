@@ -9,8 +9,8 @@ import './blog.css'
 
 // button, article, which template, link under it
 const READY = [
-  ['Fees due', 'fee-reminder-message-for-parents-templates', 'TEMPLATE 1', 'All 10 fee reminders'],
-  ['Payment', 'payment-reminder-message-templates-how-to-ask-politely', 'TEMPLATE 1', 'All 10 payment reminders'],
+  ['Fees due', 'fee-reminder-message-for-parents-templates', 'TEMPLATE 1', 'All 18 fee notices and reminders'],
+  ['Payment', 'payment-reminder-message-templates-how-to-ask-politely', 'TEMPLATE 1', 'All 16 payment reminders'],
   ['Shop closed', 'whatsapp-message-templates-for-business', 'TEMPLATE 7', 'All 19 WhatsApp messages'],
 ]
 
