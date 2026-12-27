@@ -55,7 +55,6 @@ export default function BlogPage() {
           src="/images/blog-hero.webp" 
           alt="EaseBuilds Blog - Web Development Insights"
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-gray-600/40 via-gray-500/30 to-gray-700/40" />
             <div className="absolute inset-0 opacity-5">
               <div className="absolute inset-0" style={{
                 backgroundImage: 'radial-gradient(circle, white 2px, transparent 2px)',
@@ -83,7 +82,7 @@ export default function BlogPage() {
 
             <h1 className="text-5xl md:text-6xl font-bold mb-6">
               Expert Insights for
-              <span className="block bg-gradient-to-r from-yellow-300 to-orange-300 bg-clip-text text-transparent">
+              <span className="hl hl-light mt-2 inline-block">
                 Patiala Businesses
               </span>
             </h1>
@@ -149,7 +148,7 @@ export default function BlogPage() {
                     sizes="(max-width: 768px) 100vw, 50vw"
                   />
                   <div className="absolute top-4 left-4">
-                    <span className="px-4 py-2 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-full text-sm font-bold shadow-lg">
+                    <span className="px-4 py-2 bg-gradient-to-r from-orange-500 to-blue-500 text-white rounded-full text-sm font-bold shadow-lg">
                       🔥 Featured
                     </span>
                   </div>

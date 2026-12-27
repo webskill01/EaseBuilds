@@ -4,7 +4,6 @@
 // Proper H1/H2/H3 hierarchy, Semantic HTML, Better alt text, Breadcrumbs, More keywords
 
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
-import Image from 'next/image'
 import { useRef, useState } from 'react'
 import { 
   FaPhone, FaWhatsapp, FaCheck, FaRocket, FaArrowRight, FaCrown, 
@@ -45,6 +44,23 @@ const AUTOMATION_SERVICES = [
   },
 ]
 
+// Project screenshots fill the panel; the 3D icons sit in the middle of it.
+function PropVisual({ src, alt = '' }) {
+  const shot = Boolean(alt)
+  return (
+    <div className="flex h-[260px] items-end justify-center overflow-hidden rounded-3xl bg-[linear-gradient(160deg,#2a63f0,#0d36a8)] sm:h-[340px]">
+      {/* eslint-disable-next-line @next/next/no-img-element -- already a sized AVIF */}
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        className={shot ? 'mt-10 h-[calc(100%-40px)] w-[86%] rounded-t-2xl object-cover object-top shadow-2xl' : 'm-auto h-1/2 w-auto object-contain'}
+      />
+    </div>
+  )
+}
+
 export default function DynamicServicePage() {
   const params = useParams()
   const { slug } = params
@@ -75,15 +91,6 @@ export default function DynamicServicePage() {
 
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '50%'])
 
-  const getImagePath = (index) => {
-    // Check if valueProps has image property
-    if (serviceData.valueProps[index]?.image) {
-      return serviceData.valueProps[index].image
-    }
-    // Fallback to placeholder or hero image
-    return serviceData.hero.image || '/images/main-hero.webp'
-  }
-
   return (
     <>
 
@@ -101,7 +108,6 @@ export default function DynamicServicePage() {
               src={serviceData.hero.image}
               alt={`${serviceData.name} by EaseBuilds`}
             />
-             <div className="absolute inset-0 bg-gradient-to-br from-gray-800/60 via-gray-700/50 to-gray-900/60" />
             <div className="absolute inset-0 opacity-5" style={{ maxWidth: '100%' }}>
               <div className="absolute inset-0" style={{
                 backgroundImage: 'radial-gradient(circle, white 2px, transparent 2px)',
@@ -183,15 +189,15 @@ export default function DynamicServicePage() {
                 className="flex flex-wrap justify-center gap-6 text-white"
               >
                 <div className="flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-lg">
-                  <FaMapMarkerAlt className="text-cyan-400" />
+                  <FaMapMarkerAlt className="text-white" />
                   <span className="text-sm font-medium">{isLocal ? 'Serving Patiala Punjab' : 'Working across India'}</span>
                 </div>
                 <div className="flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-lg">
-                  <FaStar className="text-yellow-400" />
+                  <FaStar className="text-white" />
                   <span className="text-sm font-medium">4.9 Rating</span>
                 </div>
                 <div className="flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-lg">
-                  <FaRocket className="text-cyan-400" />
+                  <FaRocket className="text-white" />
                   <span className="text-sm font-medium">Fast Delivery</span>
                 </div>
               </motion.div>
@@ -252,20 +258,7 @@ export default function DynamicServicePage() {
 
                       <ScrollReveal direction="right" delay={0.2}>
                         <div>
-                          <motion.div
-                            whileHover={{ scale: 1.03 }}
-                            className="relative h-[400px] rounded-3xl overflow-hidden shadow-2xl"
-                          >
-                            <div className="absolute inset-0 bg-gradient-to-br from-gray-900/10 to-gray-600/10 z-10" />
-                            {/* ✅ SEO: Better alt text with location */}
-                            <Image
-                               src={getImagePath(index)}
-                              alt={`${prop.title} - ${serviceData.name} benefit ${index + 1}`}
-                              fill
-                              className="object-cover"
-                              sizes="(max-width: 1024px) 100vw, 50vw"
-                            />
-                          </motion.div>
+                          <PropVisual src={prop.image} alt={prop.imageAlt} />
                         </div>
                       </ScrollReveal>
                     </>
@@ -273,19 +266,7 @@ export default function DynamicServicePage() {
                     <>
                       <ScrollReveal direction="left" delay={0.2}>
                         <div>
-                          <motion.div
-                            whileHover={{ scale: 1.03 }}
-                            className="relative h-[400px] rounded-3xl overflow-hidden shadow-2xl"
-                          >
-                            <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-cyan-500/10 z-10" />
-                            <Image
-                             src={getImagePath(index)}
-                              alt={`${prop.title} - ${serviceData.name} benefit ${index + 1}`}
-                              fill
-                              className="object-cover"
-                              sizes="(max-width: 1024px) 100vw, 50vw"
-                            />
-                          </motion.div>
+                          <PropVisual src={prop.image} alt={prop.imageAlt} />
                         </div>
                       </ScrollReveal>
 
@@ -357,7 +338,7 @@ export default function DynamicServicePage() {
           'from-blue-500/10 to-cyan-500/10',      // Card 1
           'from-purple-500/10 to-pink-500/10',    // Card 2
           'from-green-500/10 to-emerald-500/10',  // Card 3
-          'from-orange-500/10 to-red-500/10',     // Card 4
+          'from-orange-500/10 to-blue-500/10',     // Card 4
           'from-indigo-500/10 to-blue-500/10',    // Card 5
           'from-teal-500/10 to-cyan-500/10',      // Card 6
         ]
@@ -366,7 +347,7 @@ export default function DynamicServicePage() {
           'from-blue-600 to-cyan-500',
           'from-purple-600 to-pink-500',
           'from-green-600 to-emerald-500',
-          'from-orange-600 to-red-500',
+          'from-orange-600 to-blue-500',
           'from-indigo-600 to-blue-500',
           'from-teal-600 to-cyan-500',
         ]

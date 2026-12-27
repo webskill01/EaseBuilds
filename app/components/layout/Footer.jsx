@@ -1,274 +1,89 @@
 'use client'
 
-import Image from 'next/image'
-// Compact Footer - Restructured with 2-col mobile grid
-// Industries/Areas integrated into link sections
+// Client on purpose: as a server component its Link/Image references can arrive
+// mid-hydration and trip React 19's false hydration mismatch (#418).
 
 import Link from 'next/link'
-import { 
-  FaFacebook, 
-  FaLinkedin, 
-  FaInstagram, 
-  FaEnvelope, 
-  FaPhone, 
-  FaWhatsapp,
-  FaMapMarkerAlt,
-  FaArrowRight,
-  FaStar,
-  FaClock,
-  FaPhoneAlt,
-} from 'react-icons/fa'
+import Image from 'next/image'
+import { FaFacebook, FaInstagram, FaLinkedin } from 'react-icons/fa'
 import { FaXTwitter } from 'react-icons/fa6'
+import { waLink } from '@/lib/wa'
+
+const COLUMNS = [
+  ['Services', [
+    ['Website design', '/services/custom-website-design'],
+    ['SEO services', '/services/seo-services'],
+    ['Business automation', '/services/business-automation'],
+    ['Lead management (EaseBot)', '/services/lead-management'],
+  ]],
+  ['Studio', [
+    ['Our work', '/portfolio'],
+    ['Pricing', '/pricing'],
+    ['About', '/about'],
+    ['Blog', '/blog'],
+    ['Contact', '/contact'],
+  ]],
+]
+const SOCIAL = [
+  ['Facebook', 'https://www.facebook.com/profile.php?id=100014537138957', FaFacebook],
+  ['X', 'https://x.com/NitinKumar22655', FaXTwitter],
+  ['LinkedIn', 'https://www.linkedin.com/in/nitin-kumar-1110mn/', FaLinkedin],
+  ['Instagram', 'https://www.instagram.com/nitin.kumar.01', FaInstagram],
+]
+const link = 'inline-flex min-h-[40px] items-center text-blue-50 underline-offset-4 hover:text-white hover:underline'
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear()
-
-  const footerData = {
-    company: [
-      { name: 'Home', href: '/' },
-      { name: 'About Us', href: '/about' },
-      { name: 'Portfolio', href: '/portfolio' },
-      { name: 'Pricing', href: '/pricing' },
-      { name: 'Blog', href: '/blog' },
-      { name: 'Contact', href: '/contact' },
-    ],
-    services: [
-      { name: 'Custom Website Design', href: '/services/custom-website-design' },
-      { name: 'SEO Services', href: '/services/seo-services' },
-    ],
-    // Task 3.6: kept apart from web services on purpose. The two lines have
-    // opposite economics - web queries sit behind a local pack we cannot win
-    // with content, automation queries have no pack at all.
-    automation: [
-      { name: 'Business Automation', href: '/services/business-automation' },
-      { name: 'Lead Management (EaseBot)', href: '/services/lead-management' },
-    ],
-    socialLinks: [
-      { 
-        icon: FaFacebook, 
-        href: 'https://www.facebook.com/profile.php?id=100014537138957', 
-        label: 'Facebook',
-        color: 'hover:bg-blue-600'
-      },
-      { 
-        icon: FaXTwitter, 
-        href: 'https://x.com/NitinKumar22655', 
-        label: 'Twitter',
-        color: 'hover:bg-gray-700'
-      },
-      { 
-        icon: FaLinkedin, 
-        href: 'https://www.linkedin.com/in/nitin-kumar-1110mn/', 
-        label: 'LinkedIn',
-        color: 'hover:bg-blue-700'
-      },
-      { 
-        icon: FaInstagram, 
-        href: 'https://www.instagram.com/nitin.kumar.01', 
-        label: 'Instagram',
-        color: 'hover:bg-gradient-to-r hover:from-purple-600 hover:to-pink-600'
-      },
-    ]
-  }
-
   return (
-    <footer className="bg-gradient-to-b from-gray-900 to-black text-gray-300">
-      
-      {/* Main Footer - Compact 2-col mobile grid */}
-      <div className="container-custom pt-12 sm:pt-14 lg:pt-16 pb-8">
-        {/* Mobile: 2 cols, Tablet: 3 cols, Desktop: 5 cols */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-6">
-          
-          {/* Column 1 - Brand (spans 2 cols on mobile) */}
-          <div className="col-span-2 md:col-span-3 lg:col-span-1">
-            <Link 
-  href="/" 
-  className="inline-flex items-center gap-2.5 mb-4 group"
->
-  {/* Custom JPG Logo */}
-  <div className="relative w-10 h-10 rounded-lg overflow-hidden shadow-lg group-hover:scale-110 transition-transform duration-300">
-    <Image
-      src="/images/tlogo.png"  // Your logo path
-      alt="EaseBuilds Logo"
-      width={40}
-      height={40}
-      className="w-full h-full object-contain"
-    />
-  </div>
-
-  <div>
-    <div className="text-lg font-bold text-white">EaseBuilds</div>
-    <div className="text-[10px] text-blue-400 font-medium">Web Developer Patiala</div>
-  </div>
-</Link>
-
-            
-            <p className="text-sm leading-relaxed mb-4 text-gray-400 max-w-xs">
-              <strong className="text-white">Websites and automation</strong> built
-              in Patiala, Punjab. One developer, fixed prices, live in 2-3 weeks.
-            </p>
-
-            {/* Rating */}
-            <div className="inline-flex items-center gap-2 px-3 py-2 bg-white/5 rounded-lg border border-white/10 mb-4">
-              <div className="flex gap-0.5">
-                {[...Array(5)].map((_, i) => (
-                  <FaStar key={i} className="text-yellow-400 text-xs" />
-                ))}
-              </div>
-              <span className="text-xs font-bold text-white">4.9</span>
-              <span className="text-xs text-gray-400">• on Google</span>
-            </div>
-
-            {/* Social */}
-            <div className="flex gap-2">
-              {footerData.socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`w-9 h-9 flex items-center justify-center bg-white/5 ${social.color} rounded-lg transition-all duration-300 hover:scale-110 border border-white/10`}
-                  aria-label={social.label}
-                >
-                  <social.icon className="text-base" />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Column 2 - Company */}
-          <div>
-            <h3 className="text-base font-bold text-white mb-3 pb-2 border-b border-white/10">
-              Company
-            </h3>
-            <ul className="space-y-2">
-              {footerData.company.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-gray-400 hover:text-blue-400 transition-colors inline-flex items-center gap-1.5 group"
-                  >
-                    <FaArrowRight className="text-[10px] opacity-0 -ml-2 group-hover:opacity-100 group-hover:ml-0 transition-all" />
-                    {link.name}
-                  </Link>
+    <footer className="bg-[#0d36a8] text-lg text-blue-50">
+      <div className="mx-auto w-[calc(100%-40px)] max-w-[1220px] py-12 sm:py-14">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
+          <div className="col-span-2 lg:col-span-1">
+            <Link href="/" className="flex items-center gap-2.5 text-2xl font-semibold text-white">
+              <Image src="/images/logo-mark.webp" alt="" width={44} height={44} />
+              EaseBuilds
+            </Link>
+            <p className="mt-3 max-w-xs">Websites, bots, software and videos for local businesses, from Patiala.</p>
+            <ul className="mt-4 flex gap-1">
+              {SOCIAL.map(([name, href, Icon]) => (
+                <li key={name}>
+                  <a href={href} target="_blank" rel="noopener noreferrer" aria-label={name} className="flex h-11 w-11 items-center justify-center rounded-xl text-xl text-white hover:bg-white/15">
+                    <Icon aria-hidden="true" />
+                  </a>
                 </li>
               ))}
             </ul>
           </div>
-
-          {/* Column 3 - both service lines stacked in ONE column. Two links each
-              did not justify a column apiece, but the headings stay separate:
-              Task 3.6 keeps web and automation apart because their queries have
-              opposite economics, and collapsing them to one label hides that. */}
-          <div>
-            {[
-              { title: 'Web Services', links: footerData.services },
-              { title: 'Automation', links: footerData.automation },
-            ].map((group, gi) => (
-              <div key={group.title} className={gi ? 'mt-6' : ''}>
-                <h3 className="text-base font-bold text-white mb-3 pb-2 border-b border-white/10">
-                  {group.title}
-                </h3>
-                <ul className="space-y-2">
-                  {group.links.map((item) => (
-                    <li key={item.name}>
-                      <Link
-                        href={item.href}
-                        className="text-sm text-gray-400 hover:text-blue-400 transition-colors inline-flex items-center gap-1.5 group"
-                      >
-                        <FaArrowRight className="text-[10px] opacity-0 -ml-2 group-hover:opacity-100 group-hover:ml-0 transition-all" />
-                        {item.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-
-          {/* Column 5 - Contact */}
-          <div>
-            <h3 className="text-base font-bold text-white mb-3 pb-2 border-b border-white/10">
-              Contact
-            </h3>
-            <ul className="space-y-2.5">
-              <li className='text-sm'>
-                <a
-                  href="tel:+916283380110"
-                  className="flex items-center gap-2 text-sm text-gray-400 hover:text-blue-400 transition-colors group"
-                >
-                  <FaPhoneAlt className="text-blue-400 text-sm group-hover:scale-110 transition-transform" />
-                  <span>Call Us</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://wa.me/916283380110"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-sm text-gray-400 hover:text-green-400 transition-colors group"
-                >
-                  <FaWhatsapp className="text-green-400 text-sm group-hover:scale-110 transition-transform" />
-                  <span>WhatsApp</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="mailto:easebuilds.in@gmail.com"
-                  className="flex items-center gap-2 text-sm text-gray-400 hover:text-blue-400 transition-colors group"
-                >
-                  <FaEnvelope className="text-blue-400 text-sm group-hover:scale-110 transition-transform" />
-                  <span>Email Us</span>
-                </a>
-              </li>
-              <li className="flex items-start gap-2 text-sm text-gray-400">
-                <FaMapMarkerAlt className="text-blue-400 text-sm mt-0.5" />
-                <span>Balbir Colony, Near Balson Palace,<br />Opp. Urban Estate,<br />Patiala, Punjab 147001</span>
-              </li>
+          {COLUMNS.map(([title, links]) => (
+            <nav key={title} aria-label={title}>
+              <p className="mb-1.5 font-semibold text-white">{title}</p>
+              <ul>
+                {links.map(([name, href]) => (
+                  <li key={href}>
+                    <Link href={href} className={link}>{name}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+          <div className="col-span-2 lg:col-span-1">
+            <p className="mb-1.5 font-semibold text-white">Talk to us</p>
+            <ul>
+              <li><a className={link} href={waLink('Hi EaseBuilds, I would like to talk about a project.')} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+              <li><a className={link} href="tel:+916283380110">Call Nitin</a></li>
+              <li><a className={link} href="mailto:easebuilds.in@gmail.com">easebuilds.in@gmail.com</a></li>
             </ul>
-          </div>
-
-          {/* Column 5 - Hours */}
-          <div>
-            <h3 className="text-base font-bold text-white mb-3 pb-2 border-b border-white/10">
-              Hours
-            </h3>
-            <div className="flex items-start gap-2">
-              <FaClock className="text-blue-400 text-sm mt-1 flex-shrink-0" />
-              <div className="space-y-1 text-sm text-gray-400">
-                {/* ponytail: source of truth is siteConfig.business.hoursAvailable in
-                    lib/seo.js and GBP-PLAYBOOK.md section 3. Five copies of these
-                    hours disagreed before Phase 8; change them together or not at all. */}
-                <p>Mon &ndash; Sat</p>
-                <p className="text-white font-semibold">9:00 AM &ndash; 6:00 PM</p>
-                <p className="pt-1">Sunday <span className="text-red-400">Closed</span></p>
-              </div>
-            </div>
+            <address className="mt-2 not-italic leading-snug">
+              Balbir Colony, Near Balson Palace, Opp. Urban Estate, Patiala, Punjab 147001
+            </address>
           </div>
         </div>
-      </div>
-
-      {/* Bottom Bar */}
-      <div className="border-t border-white/10 bg-black/30">
-        <div className="container-custom py-5">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-            <div className="text-center sm:text-left text-gray-400">
-              <p>© {currentYear} <strong className="text-white">EaseBuilds</strong>. All rights reserved.</p>
-              <p className="mt-0.5 text-[11px]">Web development in Patiala, Punjab</p>
-            </div>
-            
-            <div className="flex flex-wrap justify-center gap-4 text-gray-400">
-              <Link href="/privacy" className="hover:text-blue-400 transition-colors">
-                Privacy
-              </Link>
-              <Link href="/terms" className="hover:text-blue-400 transition-colors">
-                Terms
-              </Link>
-              <Link href="/sitemap.xml" className="hover:text-blue-400 transition-colors">
-                Sitemap
-              </Link>
-            </div>
-          </div>
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-x-8 gap-y-1 border-t border-white/25 pt-4">
+          <p>© {new Date().getFullYear()} EaseBuilds</p>
+          <p className="flex gap-6">
+            <Link href="/privacy" className={link}>Privacy</Link>
+            <Link href="/terms" className={link}>Terms</Link>
+            <Link href="/sitemap.xml" className={link}>Sitemap</Link>
+          </p>
         </div>
       </div>
     </footer>

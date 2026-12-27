@@ -40,7 +40,6 @@ export default function PrivacyPage() {
             alt="Privacy and Security"
           />
         </div>
-          <div className="absolute inset-0 bg-gradient-to-br from-gray-800/60 via-gray-700/50 to-gray-900/60" />
             <div className="absolute inset-0 opacity-5">
               <div className="absolute inset-0" style={{
                 backgroundImage: 'radial-gradient(circle, white 2px, transparent 2px)',
@@ -345,7 +344,7 @@ export default function PrivacyPage() {
             <div className="max-w-5xl mx-auto">
               <ScrollReveal direction="up">
                 <div className="flex items-center gap-3 mb-8">
-                  <div className="w-12 h-12 bg-gradient-to-br from-orange-600 to-red-500 rounded-xl flex items-center justify-center shadow-lg">
+                  <div className="w-12 h-12 bg-gradient-to-br from-orange-600 to-blue-500 rounded-xl flex items-center justify-center shadow-lg">
                     <FaCookieBite className="text-white text-xl" />
                   </div>
                   <h2 className="text-3xl font-bold text-gray-900">3. Cookies & Tracking</h2>

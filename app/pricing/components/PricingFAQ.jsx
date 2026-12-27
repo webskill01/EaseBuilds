@@ -22,7 +22,7 @@ export default function PricingFAQ({ faqs }) {
           
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-3 sm:mb-4">
             Website Development Pricing{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">
+            <span className="hl">
               Questions Answered
             </span>
           </h2>

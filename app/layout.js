@@ -1,23 +1,22 @@
-import { Inter } from 'next/font/google'
+import { Anek_Latin } from 'next/font/google'
 import './globals.css'
 import { generateMetadata as genMeta } from '@/lib/seo'
-import FloatingWhatsApp from '@/app/components/FloatingWhatsapp'
 import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
 import Breadcrumb from './components/ui/Breadcrumb'
-import { 
-  organizationSchema, 
-  localBusinessSchema, 
-  websiteSchema, 
-  faqSchema 
+import {
+  organizationSchema,
+  localBusinessSchema,
+  websiteSchema,
 } from '@/lib/seo'
 import Script from 'next/script'
 import JsonLd from './components/JsonLd'
 
-const inter = Inter({ 
-  subsets: ['latin'], 
-  display: 'swap', 
-  variable: '--font-inter',
+const anek = Anek_Latin({
+  // latin-ext carries the rupee sign
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  variable: '--font-anek',
 })
 
 // Generate metadata from seo.js configuration
@@ -36,9 +35,9 @@ export default function RootLayout({ children }) {
   const GA_ID = 'G-LHQTTB0B0Q'
 
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={anek.variable}>
       <head>
-        {/* ponytail: no font preconnects — next/font self-hosts Inter, so
+        {/* ponytail: no font preconnects — next/font self-hosts Anek, so
             fonts.googleapis.com and fonts.gstatic.com are never contacted. */}
         {/* Favicon and App Icons */}
         <link rel="icon" href="/favicon.png" />
@@ -46,7 +45,7 @@ export default function RootLayout({ children }) {
         <link rel="apple-touch-icon" href="/favicon.png" />
         
         {/* Theme Color */}
-        <meta name="theme-color" content="#2563eb" />
+        <meta name="theme-color" content="#2a63f0" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
       </head>
@@ -83,9 +82,6 @@ export default function RootLayout({ children }) {
 
         {/* Footer - ONLY IN LAYOUT */}
         <Footer />
-        
-        {/* Floating WhatsApp Button */}
-        <FloatingWhatsApp />
 
         {/* Structured Data for SEO */}
         <JsonLd id="organization-schema" data={organizationSchema} />

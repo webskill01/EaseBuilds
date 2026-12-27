@@ -78,7 +78,7 @@ export default function AboutPage() {
       title: "Passion & Excellence",
       description:
         "I take on few projects at a time, so yours is not queued behind a dozen others waiting for attention.",
-      gradient: "from-rose-400 via-pink-400 to-red-500",
+      gradient: "from-rose-400 via-pink-400 to-blue-500",
       shadowColor: "shadow-rose-500/20",
       iconBg: "bg-gradient-to-br from-rose-100 to-pink-100",
       borderColor: "border-rose-200/50",
@@ -152,7 +152,7 @@ export default function AboutPage() {
 
   return (
     <>
-      <main className="py-10 bg-gradient-to-b from-slate-50 via-white to-slate-50">
+      <main className="pb-10 bg-gradient-to-b from-slate-50 via-white to-slate-50">
         {/* Hero Section with Custom Background Image */}
         <section
           ref={heroRef}
@@ -163,8 +163,6 @@ export default function AboutPage() {
          src="/images/about-hero.webp"
         alt="Web development workspace at EaseBuilds, Patiala"
       />
-
-           <div className="absolute inset-0 bg-gradient-to-br from-gray-800/60 via-gray-700/50 to-gray-900/60" />
             <div className="absolute inset-0 opacity-5">
               <div className="absolute inset-0" style={{
                 backgroundImage: 'radial-gradient(circle, white 2px, transparent 2px)',
@@ -193,7 +191,7 @@ export default function AboutPage() {
               <ScrollReveal direction="up" delay={0.1}>
                 <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white mb-6 leading-tight">
                   <span className="block">You talk to the person</span>
-                  <span className="block mt-2 bg-gradient-to-r from-blue-400 via-cyan-300 to-blue-400 bg-clip-text text-transparent">
+                  <span className="hl hl-light mt-2 inline-block">
                     who builds your site
                   </span>
                 </h1>
@@ -399,11 +397,7 @@ export default function AboutPage() {
                   Four commitments, on every project
                 </p>
                 <p>
-                  These values have made EaseBuilds the{" "}
-                  <strong>
-                    most trusted web developer in Patiala Punjab India
-                  </strong>
-                  , with 15 projects shipped — 5 client websites and 10
+                  EaseBuilds is a <strong>web developer in Patiala, Punjab</strong>, with 15 projects shipped — 5 client websites and 10
                   automation systems running in production.
                 </p>
               </div>
@@ -555,17 +549,7 @@ export default function AboutPage() {
             <ScrollReveal direction="up">
               <div className="max-w-5xl mx-auto relative">
                 {/* Background with gradient */}
-                <div className="absolute inset-0 bg-gradient-to-br from-gray-900/80 to-gray-900/95 rounded-3xl" />
-                <div
-                  className="absolute inset-0 rounded-3xl opacity-80"
-                  style={{
-                    backgroundImage:
-                      'url("/images/services/custom4.webp")',
-                       backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
-                  }}
-                />
+                <div className="absolute inset-0 rounded-3xl bg-[linear-gradient(160deg,#2a63f0,#0d36a8)]" />
 
                 <div className="relative  rounded-3xl p-8 border border-white/30 shadow-2xl text-center">
                   <motion.div

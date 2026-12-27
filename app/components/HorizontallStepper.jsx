@@ -13,7 +13,7 @@ export default function HorizontalStepper({ steps }) {
     { gradient: "from-blue-600 to-cyan-500" },
     { gradient: "from-purple-600 to-pink-500" },
     { gradient: "from-green-600 to-emerald-500" },
-    { gradient: "from-orange-600 to-red-500" },
+    { gradient: "from-orange-600 to-blue-500" },
   ]
 
   const currentColor = colorVariants[currentStep % colorVariants.length]

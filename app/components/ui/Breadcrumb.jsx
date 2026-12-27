@@ -99,16 +99,16 @@ export default function Breadcrumb() {
       */}
       <nav
         aria-label="Breadcrumb"
-        className="mt-14 sm:mt-16 bg-gray-50 border-b border-gray-200"
+        className="bg-[#2a63f0] pt-[84px] text-white"
       >
         <div className="container-custom py-2.5 sm:py-3">
-          <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm">
+          <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-base">
             {breadcrumbItems.map((item, index) => (
               <li key={item.href} className="flex items-center gap-2">
                 {/* Breadcrumb Link/Text */}
                 {isLastItem(index) ? (
                   <span
-                    className="flex items-center gap-1.5 font-semibold text-gray-900"
+                    className="flex items-center gap-1.5 font-semibold text-white"
                     aria-current="page"
                   >
                     {item.isHome && <FaHome className="text-sm sm:text-base" aria-hidden="true" />}
@@ -117,14 +117,14 @@ export default function Breadcrumb() {
                 ) : item.isClickable ? (
                   <Link
                     href={item.href}
-                    className="flex items-center gap-1.5 py-1 text-gray-600 hover:text-blue-600 hover:underline transition-colors duration-200"
+                    className="flex items-center gap-1.5 py-1 text-white hover:text-white hover:underline transition-colors duration-200"
                   >
                     {item.isHome && <FaHome className="text-sm sm:text-base" aria-hidden="true" />}
                     {item.label}
                   </Link>
                 ) : (
                   <span
-                    className="flex items-center gap-1.5 text-gray-500 cursor-default"
+                    className="flex items-center gap-1.5 text-white cursor-default"
                     title="This section only contains sub-pages"
                   >
                     {item.isHome && <FaHome className="text-sm sm:text-base" aria-hidden="true" />}
@@ -135,7 +135,7 @@ export default function Breadcrumb() {
                 {/* Separator */}
                 {!isLastItem(index) && (
                   <FaChevronRight
-                    className="text-gray-400 text-[10px] sm:text-xs"
+                    className="text-white text-[10px] sm:text-xs"
                     aria-hidden="true"
                   />
                 )}

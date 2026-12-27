@@ -108,8 +108,6 @@ const technologies = [
           style={{ y }}
           className="absolute inset-0 z-0"
         >
-          {/* Light overlay for readability */}
-          <div className="absolute inset-0 bg-gradient-to-br from-gray-900/10 to-gray-600/10 z-10" />
           <HeroImage
   src="/images/portfolio-hero.webp"
   alt="Web Development Portfolio Patiala Punjab"
@@ -137,10 +135,10 @@ const technologies = [
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-4 sm:mb-6 leading-tight"
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 sm:mb-6 leading-tight"
             >
               Web Development{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">
+              <span className="hl hl-light">
                 Portfolio
               </span>
               <br />
@@ -152,10 +150,10 @@ const technologies = [
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="text-base sm:text-lg md:text-xl text-gray-900 mb-8 sm:mb-10 max-w-3xl mx-auto leading-relaxed px-4"
+              className="text-base sm:text-lg md:text-xl text-white mb-8 sm:mb-10 max-w-3xl mx-auto leading-relaxed px-4"
             >
               Explore our collection of custom websites, e-commerce platforms, and digital solutions 
-              built for businesses in <strong className="text-blue-600">Patiala</strong>. Modern designs, 
+              built for businesses in <strong>Patiala</strong>. Modern designs, 
               fast performance, and measurable results.
             </motion.p>
 
@@ -164,7 +162,7 @@ const technologies = [
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.6 }}
-              className="flex flex-wrap justify-center gap-6 sm:gap-8 text-gray-900"
+              className="flex flex-wrap justify-center gap-6 sm:gap-8 text-white"
             >
               {[
                 { number: '15', label: 'Projects Shipped' },
@@ -172,10 +170,10 @@ const technologies = [
                 { number: '4.9', label: 'Google Rating' },
               ].map((stat, idx) => (
                 <div key={idx} className="text-center">
-                  <div className="text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500 mb-1">
+                  <div className="text-3xl sm:text-4xl font-bold text-white mb-1">
                     {stat.number}
                   </div>
-                  <div className="text-sm sm:text-base text-gray-900">
+                  <div className="text-sm sm:text-base text-white">
                     {stat.label}
                   </div>
                 </div>

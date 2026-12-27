@@ -224,7 +224,6 @@ const handleSubmit = async (e) => {
             alt="Contact Us - EaseBuilds Patiala"
           />
           {/* LIGHT Gradient Overlay - 40% opacity */}
-           <div className="absolute inset-0 bg-gradient-to-br from-gray-800/60 via-gray-700/50 to-gray-900/60" />
             <div className="absolute inset-0 opacity-5">
               <div className="absolute inset-0" style={{
                 backgroundImage: 'radial-gradient(circle, white 2px, transparent 2px)',
@@ -352,7 +351,7 @@ const handleSubmit = async (e) => {
                 title: 'Visit Office',
                 value: 'Balbir Colony, Near Balson Palace',
                 link: 'https://maps.google.com/?q=8CQQ%2BQXF+Balbir+Colony+Patiala+Punjab+147001',
-                color: 'from-orange-500 to-red-600',
+                color: 'from-orange-500 to-blue-600',
                 description: 'Free consultation'
               }
             ].map((method, index) => (

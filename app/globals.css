@@ -3,6 +3,15 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --blue: #1b50dc;
+    --deep: #0f3494;
+    --navy: #081c56;
+    --pale: #edf3ff;
+    --line: #cfdcfa;
+    --grad: linear-gradient(160deg, #2a63f0, #0d36a8);
+    --gap: clamp(84px, 10vw, 150px);
+  }
   * {
     box-sizing: border-box;
     margin: 0;
@@ -22,7 +31,8 @@
 
   body {
     @apply bg-white text-gray-900;
-    font-family: var(--font-inter), system-ui, sans-serif;
+    font-family: var(--font-anek), 'Segoe UI', sans-serif;
+    font-size: 1.0625rem;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
     width: 100%;
@@ -163,15 +173,14 @@
   /* Primary Button - the WhatsApp/contact CTA */
   .btn-primary {
     @apply btn;
-    @apply bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg;
-    @apply hover:shadow-xl hover:scale-105;
+    @apply bg-blue-600 text-white hover:bg-gray-900;
   }
 
   /* Secondary Button - phone, and any second-choice action */
   .btn-secondary {
     @apply btn;
     @apply bg-white text-blue-600 border-2 border-blue-600;
-    @apply hover:bg-blue-50 hover:scale-105;
+    @apply hover:bg-blue-50;
   }
 
   /* WhatsApp Button - the primary CTA sitewide (Task 7.4).
@@ -180,8 +189,8 @@
   .btn-whatsapp {
     @apply btn;
     /* green-700: white text on green-500 is 2.3:1, WCAG AA needs 4.5:1 */
-    @apply bg-green-700 text-white shadow-lg;
-    @apply hover:bg-green-800 hover:shadow-xl;
+    /* navy, so it stands out on white and on the blue sections alike */
+    @apply bg-gray-900 text-white hover:bg-gray-950;
   }
 
   /* Ghost Button - tertiary, in-page navigation */
@@ -199,7 +208,21 @@
 
   /* Gradient Text */
   .gradient-text {
-    @apply text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500;
+    @apply text-blue-600;
+  }
+
+  /* The highlight behind a key phrase. White block on blue, blue block on white. */
+  .hl {
+    padding: 0 0.16em 0.03em;
+    border-radius: 0.16em;
+    background: var(--blue);
+    color: #fff;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .hl-light {
+    background: #fff;
+    color: var(--deep);
   }
 
   /* Section rhythm - the one vertical gap. 40 of 82 sections already use it. */
@@ -218,23 +241,23 @@
   }
 
   .tone-sand {
-    background-color: #f6f4ef;
+    background-color: #edf3ff;
     @apply text-gray-900;
   }
 
   .tone-ink {
-    background-color: #0b1220;
+    background-image: var(--grad);
     @apply text-slate-100;
   }
 
   /* On ink, secondary text is tinted from the surface hue, never gray-500 -
      gray on near-black falls under 4.5:1 and reads as a rendering fault. */
   .tone-ink .tone-muted {
-    color: #94a7c4;
+    color: #dbe7ff;
   }
 
   .tone-sand .tone-muted {
-    color: #6b6459;
+    color: #43568a;
   }
 
   .tone-paper .tone-muted {
@@ -243,13 +266,13 @@
 
   /* A card that belongs to the surface it sits on. */
   .tone-ink .tone-card {
-    background-color: #131c2e;
-    border-color: #24304a;
+    background-color: rgb(255 255 255 / 0.1);
+    border-color: rgb(255 255 255 / 0.28);
   }
 
   .tone-sand .tone-card {
-    background-color: #fffdf8;
-    border-color: #e4ded1;
+    background-color: #ffffff;
+    border-color: #cfdcfa;
   }
 
   .tone-paper .tone-card {
@@ -372,6 +395,13 @@
 
      The rem floor stops the hero collapsing in landscape, where 72svh on a
      phone is about 160px. */
+  /* Hero text shows at once. framer-motion server-renders its fade-ins as
+     opacity:0, which hid the headline until every script had loaded. */
+  .hero-viewport [style*='opacity'] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   .hero-viewport {
     min-height: 72vh;
     min-height: max(72svh, 26rem);
@@ -456,6 +486,29 @@
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
     }
+  }
+}
+
+/* Shared glass for the header */
+.site-glass {
+  background: rgb(255 255 255 / 0.82);
+  border: 1px solid rgb(255 255 255 / 0.85);
+  box-shadow: 0 18px 44px -24px rgb(3 14 60 / 0.55);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  backdrop-filter: blur(18px) saturate(1.35);
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .site-glass {
+    background: #fff;
+  }
+}
+.menu-in {
+  animation: menuIn 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
   }
 }
 

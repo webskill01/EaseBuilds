@@ -63,7 +63,7 @@ export default function Error({ error, reset }) {
                   repeat: Infinity,
                   ease: "easeInOut"
                 }}
-                className="w-24 h-24 sm:w-32 sm:h-32 bg-gradient-to-br from-red-500 to-orange-500 rounded-full flex items-center justify-center shadow-xl"
+                className="w-24 h-24 sm:w-32 sm:h-32 bg-gradient-to-br from-blue-500 to-orange-500 rounded-full flex items-center justify-center shadow-xl"
               >
                 <FaExclamationTriangle className="text-white text-4xl sm:text-5xl" />
               </motion.div>
@@ -77,7 +77,7 @@ export default function Error({ error, reset }) {
                   repeat: Infinity,
                   ease: "easeInOut"
                 }}
-                className="absolute inset-0 bg-gradient-to-br from-red-500 to-orange-500 rounded-full blur-xl opacity-50"
+                className="absolute inset-0 bg-gradient-to-br from-blue-500 to-orange-500 rounded-full blur-xl opacity-50"
               />
             </div>
           </motion.div>

@@ -1,4 +1,11 @@
 /** @type {import('tailwindcss').Config} */
+// One hue on every page. The other colour names stay mapped to the same blue
+// scale because ~600 utilities across the site still use them.
+const blue = { 50: '#edf3ff', 100: '#dbe7ff', 200: '#bcd2ff', 300: '#8fb3ff', 400: '#5c8cfa', 500: '#2f69f1', 600: '#1b50dc', 700: '#1541b8', 800: '#0f3494', 900: '#0a2a74', 950: '#081c56' }
+const ink = { 50: '#f5f8ff', 100: '#edf2fd', 200: '#d9e3f8', 300: '#bccbea', 400: '#8ea1cb', 500: '#55689a', 600: '#43568a', 700: '#2c3f74', 800: '#1a2c5f', 900: '#081c56', 950: '#06143f' }
+const toBlue = ['blue', 'cyan', 'sky', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose', 'orange', 'amber', 'yellow', 'lime', 'green', 'emerald', 'teal', 'primary', 'accent', 'success', 'warning']
+const toInk = ['gray', 'slate', 'zinc', 'neutral', 'stone']
+
 module.exports = {
   content: [
     './app/**/*.{js,ts,jsx,tsx,mdx}',
@@ -7,40 +14,12 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: {
-          50: '#eff6ff',
-          100: '#dbeafe',
-          200: '#bfdbfe',
-          300: '#93c5fd',
-          400: '#60a5fa',
-          500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
-          800: '#1e40af',
-          900: '#1e3a8a',
-          950: '#172554',
-        },
-        accent: {
-          300: '#67e8f9',
-          400: '#22d3ee',
-          500: '#06b6d4',
-          600: '#0891b2',
-          700: '#0e7490',
-        },
-        success: {
-          400: '#4ade80',
-          500: '#22c55e',
-          600: '#16a34a',
-        },
-        warning: {
-          400: '#fbbf24',
-          500: '#f59e0b',
-          600: '#d97706',
-        },
+        ...Object.fromEntries(toBlue.map((name) => [name, blue])),
+        ...Object.fromEntries(toInk.map((name) => [name, ink])),
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Poppins', 'Inter', 'sans-serif'],
+        sans: ['var(--font-anek)', 'Segoe UI', 'sans-serif'],
+        display: ['var(--font-anek)', 'Segoe UI', 'sans-serif'],
       },
       animation: {
         'fade-in-up': 'fadeInUp 0.6s ease-out',

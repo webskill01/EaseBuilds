@@ -46,22 +46,8 @@ export default function PricingPage() {
       {/* This page had no hero at all - it opened straight into a padded
           section, which is why it read as a different site from every other
           page. Same hero-viewport height as the rest. */}
-      <section className="relative hero-viewport flex items-center tone-sand py-14 overflow-hidden">
-        {/* the pricing hero image, restored. HeroImage carries the inlined blur
-            placeholder, so it paints with the text instead of a beat behind it. */}
-        <div className="absolute inset-0 opacity-50">
-          <HeroImage
-            src="/images/blog2.webp"
-            alt="Website development pricing background - EaseBuilds office in Patiala Punjab India"
-          />
-        </div>
-
-        {/* Fades to the sand surface, not to white: a white fade would leave a
-            seam where the hero meets the rest of the section. */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#f6f4ef]/20 via-[#f6f4ef]/70 to-[#f6f4ef] pointer-events-none"
-        />
+      <section className="relative hero-viewport flex items-center py-14 overflow-hidden">
+        <HeroImage />
 
         <div className="container-custom relative z-10">
           <ScrollReveal direction="up">
@@ -77,13 +63,13 @@ export default function PricingPage() {
               </div>
 
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-5">
-                <span className="text-gray-900">What a website </span>
-                <span className="text-blue-600">actually costs</span>
+                <span className="text-white">What a website </span>
+                <span className="hl hl-light">actually costs</span>
               </h1>
 
-              <p className="text-base sm:text-lg text-gray-600 mb-8">
+              <p className="text-base sm:text-lg text-blue-100 mb-8">
                 Builds start at{' '}
-                <strong className="text-gray-900">{rupees(ENTRY_PRICE)}</strong>. There is no
+                <strong className="text-white">{rupees(ENTRY_PRICE)}</strong>. There is no
                 package ladder above that, because the real number depends on what you
                 are building. Tell us what you need and you get one fixed figure for
                 your actual scope &mdash; agreed before any work starts.
@@ -111,8 +97,8 @@ export default function PricingPage() {
                   { icon: <FaBoltLightning />, text: '2-3 week delivery' },
                   { icon: <FaLock />, text: 'You own the code' },
                 ].map((item, i) => (
-                  <div key={i} className="flex items-center gap-2 text-gray-600">
-                    <span className="text-base sm:text-lg text-blue-600">{item.icon}</span>
+                  <div key={i} className="flex items-center gap-2 text-blue-50">
+                    <span className="text-base sm:text-lg text-white">{item.icon}</span>
                     <span className="font-medium">{item.text}</span>
                   </div>
                 ))}
