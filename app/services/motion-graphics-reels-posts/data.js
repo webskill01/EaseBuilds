@@ -13,12 +13,12 @@ export const VIDEOS = [
   ['Text effects', 'Words that move with the beat', 'v-text', 'v-text'],
 ]
 
-// Poster maker: button, small line, big line, line under it
+// Poster maker: button, small line, big line, line under it, photo, is the photo light
 export const OCCASIONS = [
-  ['Diwali', 'Festive special', 'Happy Diwali', 'Light up your evenings with us'],
-  ['Sale', 'This week only', 'Big Sale', 'Come early for the best pieces'],
-  ['Now open', 'We are here', 'Now Open', 'Come in and say hello'],
-  ['New arrivals', 'Just in', 'New Arrivals', 'See them in the shop today'],
+  ['Diwali', 'Festive special', 'Happy Diwali', 'Light up your evenings with us', 'post2-raw', 0],
+  ['Sale', 'This week only', 'Big Sale', 'Come early for the best pieces', 'post1-raw', 1],
+  ['Now open', 'We are here', 'Now Open', 'Come in and say hello', 'post1-raw', 1],
+  ['New arrivals', 'Just in', 'New Arrivals', 'See them in the shop today', 'post1-raw', 1],
 ]
 
 export const FAQS = [

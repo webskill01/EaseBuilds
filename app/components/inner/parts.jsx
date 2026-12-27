@@ -255,16 +255,22 @@ const ALL = [
   ['ic-play', 'Videos and Posts', '/services/motion-graphics-reels-posts', 'Motion graphics, reels and posters that show what you sell.'],
 ]
 
-export function Other({ not }) {
+// items: same shape as ALL. Without it, every service except the current one.
+export function Other({ not, title, intro, items = ALL.filter((s) => s[2] !== not) }) {
   return (
     <section className="oth">
       <div className="wrap">
         <h2>
-          Other <em>Services</em>
+          {title || (
+            <>
+              Other <em>Services</em>
+            </>
+          )}
         </h2>
+        {intro && <p className="intro">{intro}</p>}
         <ul>
-          {ALL.filter((s) => s[2] !== not).map(([icon, name, href, text]) => (
-            <li key={href}>
+          {items.map(([icon, name, href, text]) => (
+            <li key={name}>
               <a href={href}>
                 <Pic name={icon} w={360} h={360} />
                 <span>

@@ -3899,3 +3899,579 @@
     padding-block: 6px;
   }
 }
+
+/* about: who you talk to */
+.hm .chn {
+  padding: clamp(18px, 2.4vw, 34px);
+  border-radius: 26px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.08));
+  border: 1px solid rgb(255 255 255 / 0.32);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.36);
+}
+.hm .chn ol {
+  align-content: center;
+  display: grid;
+  gap: clamp(14px, 2.6svh, 26px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hm .chn li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: clamp(48px, 7svh, 62px);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.hm .chn li + li:before {
+  content: '';
+  position: absolute;
+  left: 25px;
+  bottom: 100%;
+  width: 3px;
+  height: clamp(14px, 2.6svh, 26px);
+  background: rgb(255 255 255 / 0.55);
+}
+.hm .chn i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px dashed rgb(255 255 255 / 0.6);
+}
+.hm .chn .you i {
+  color: var(--blue);
+  border: 0;
+  background: #fff;
+}
+.hm .chn i svg {
+  width: 28px;
+}
+.hm .chn .end1 {
+  justify-content: center;
+  border-radius: 16px;
+  color: var(--deep);
+  background: #fff;
+}
+/* about: the story */
+.hm .sty {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(28px, 4vw, 60px);
+  align-items: center;
+  margin-top: 26px;
+}
+.hm .sty > div:first-child p {
+  margin-bottom: 14px;
+  font-size: clamp(1.1rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.5;
+}
+.hm .sty a {
+  font-weight: 600;
+  color: var(--blue);
+  text-underline-offset: 4px;
+}
+.hm .aft {
+  padding: clamp(18px, 2.4vw, 32px);
+  border-radius: 26px;
+  color: #fff;
+  background: var(--grad);
+}
+.hm .aft > p {
+  margin-top: 8px;
+  line-height: 1.45;
+}
+.hm .aft .chips {
+  margin: 18px 0 14px;
+}
+.hm .say {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 18px;
+  color: var(--navy);
+  background: #fff;
+}
+.hm .say p {
+  max-width: 88%;
+  padding: 9px 14px;
+  border-radius: 4px 15px 15px;
+  line-height: 1.35;
+  background: var(--pale);
+}
+.hm .say .me {
+  justify-self: end;
+  border-radius: 15px 4px 15px 15px;
+  color: #fff;
+  background: var(--blue);
+}
+.hm .aft small {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.95rem;
+  color: #dbe7ff;
+}
+/* about: numbers you can check */
+.hm .stt {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hm .stt a {
+  display: grid;
+  height: 100%;
+  padding: clamp(16px, 2.2vw, 30px);
+  border-radius: 24px;
+  text-decoration: none;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.08));
+  border: 1px solid rgb(255 255 255 / 0.32);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.36);
+}
+.hm .stt a:hover {
+  translate: 0 -4px;
+  background-color: rgb(255 255 255 / 0.1);
+}
+.hm .stt b {
+  font-size: clamp(2.4rem, 1.6rem + 2.8vw, 4.4rem);
+  line-height: 1.05;
+}
+.hm .stt strong {
+  font-size: 1.2rem;
+}
+.hm .stt span {
+  color: #dbe7ff;
+}
+.hm .stt u {
+  margin-top: 14px;
+  font-weight: 600;
+  text-underline-offset: 5px;
+}
+
+/* contact */
+.hm .cform {
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 14px;
+  padding: clamp(16px, 2vw, 26px);
+}
+.hm .cform > :is(h2, fieldset, .f-email, .f-message, .b, .small, .all) {
+  grid-column: 1/-1;
+}
+.hm .cform h2 {
+  font-size: 1.5rem;
+  color: var(--navy);
+}
+.hm .cform .hp {
+  position: absolute;
+  left: -9999px;
+}
+.hm .cform fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.hm .cform legend,
+.hm .fld label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.hm .cform fieldset label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 99px;
+  font-size: 1.02rem;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: var(--pale);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.hm .cform fieldset label:hover {
+  background-color: #dce7ff;
+}
+.hm .cform fieldset label:has(:checked) {
+  color: #fff;
+  background-color: var(--blue);
+}
+.hm .cform fieldset label:has(:focus-visible) {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
+.hm .cform fieldset input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.hm .fld {
+  min-width: 0;
+}
+.hm .fld :is(input, textarea) {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 14px;
+  border: 1.5px solid #9db8f5;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 1.08rem;
+  color: var(--navy);
+  background: #fff;
+}
+.hm .fld textarea {
+  height: 84px;
+  resize: vertical;
+}
+.hm .fld ::placeholder {
+  color: #5a6a99;
+  opacity: 1;
+}
+.hm .fld [aria-invalid='true'] {
+  border-color: var(--navy);
+  border-width: 2px;
+}
+.hm .cform .err {
+  flex-basis: 100%;
+  margin-top: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--deep);
+}
+.hm .cform .err:before {
+  content: '! ';
+}
+.hm .cform .b {
+  width: 100%;
+  min-height: 52px;
+}
+.hm .cform .b:disabled {
+  opacity: 0.7;
+}
+.hm .cform .small {
+  margin: 0;
+  text-align: center;
+}
+.hm .cform.done {
+  justify-items: center;
+  align-content: center;
+  min-height: 420px;
+  text-align: center;
+}
+.hm .cform.done > * {
+  grid-column: 1/-1;
+}
+.hm .cform.done svg {
+  width: 72px;
+  padding: 16px;
+  border-radius: 50%;
+  stroke-width: 3;
+  color: #fff;
+  background: var(--blue);
+}
+.hm .now {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+.hm .now i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #9db8f5;
+}
+.hm .now[data-o='1'] i {
+  background: var(--blue);
+  box-shadow: 0 0 0 5px rgb(27 80 220 / 0.2);
+}
+.hm .rch {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 20px;
+  margin-top: 10px;
+}
+.hm .rch ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hm .rch li a {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 100%;
+  padding: 14px 20px;
+  border-radius: 20px;
+  text-decoration: none;
+  line-height: 1.35;
+  background-color: var(--pale);
+  border: 1px solid var(--line);
+}
+.hm .rch li a:hover {
+  border-color: var(--blue);
+  background-color: #e3ecff;
+}
+.hm .rch li i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  color: #fff;
+  background: linear-gradient(180deg, #2f66ee, #1746c4);
+}
+.hm .rch li svg {
+  width: 28px;
+}
+.hm .rch li b {
+  display: block;
+  font-size: 1.25rem;
+}
+.hm .rch small {
+  display: block;
+  font-size: 1rem;
+  color: #44568c;
+}
+.hm .mapb {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 24px;
+  color: #fff;
+  background: var(--grad);
+}
+.hm .mpv {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 260px;
+  background: #dfe9ff;
+}
+.hm .mpv > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: #fff;
+  stroke-width: 12;
+}
+.hm .mpv .wide {
+  stroke: #b9cdfb;
+  stroke-width: 20;
+}
+.hm .mpv circle {
+  stroke: none;
+  fill: rgb(27 80 220 / 0.22);
+}
+.hm .mpv circle + circle {
+  fill: var(--blue);
+}
+.hm .mpv .b {
+  position: absolute;
+  bottom: 18px;
+}
+.hm .mpv iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.hm .adr {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 14px 28px;
+  padding: 18px 24px 20px;
+  line-height: 1.4;
+}
+.hm .adr b {
+  display: block;
+}
+@media (max-width: 1099px) {
+  .hm .sty,
+  .hm .rch {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hm .stt {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 1100px) and (max-height: 760px) {
+  .hm .cform {
+    gap: 6px 14px;
+    padding: 14px 20px;
+  }
+  .hm .cform h2,
+  .hm .cform .small {
+    display: none;
+  }
+  .hm .fld textarea {
+    height: 58px;
+    min-height: 0;
+  }
+  .hm .fld :is(input) {
+    min-height: 42px;
+  }
+  .hm .cform fieldset label {
+    min-height: 36px;
+    padding: 0 12px;
+  }
+}
+@media (max-width: 799px) {
+  .hm .chn {
+    padding: 14px;
+  }
+  .hm .chn ol {
+    gap: 12px;
+  }
+  .hm .chn li {
+    min-height: 42px;
+    font-size: 1.12rem;
+    gap: 12px;
+  }
+  .hm .chn li + li:before {
+    left: 19px;
+    height: 12px;
+  }
+  .hm .chn i {
+    width: 40px;
+    height: 40px;
+  }
+  .hm .sty {
+    gap: 16px;
+    margin-top: 14px;
+  }
+  .hm .sty > div:first-child p {
+    margin-bottom: 10px;
+    font-size: 1.06rem;
+    line-height: 1.42;
+  }
+  .hm .aft .chips {
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin: 12px 0 10px;
+  }
+  .hm .aft .chips button {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 0 6px;
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+  .hm .stt {
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .hm .stt span {
+    line-height: 1.3;
+  }
+  .hm .rch ul {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .hm .rch li a {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px 14px;
+  }
+  .hm .rch li i {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+  }
+  .hm .mpv {
+    min-height: 190px;
+  }
+  .hm .adr {
+    grid-template-columns: 1fr;
+    padding: 14px 18px 16px;
+  }
+  .hm .cform fieldset label {
+    min-height: 44px;
+  }
+}
+
+/* poster maker on a real photo */
+.hm .pst[data-k='3'] {
+  --bg: var(--ph) center bottom / cover no-repeat;
+  --tag: rgb(255 255 255 / 0.94);
+  --on: #0f3494;
+  justify-content: flex-start;
+  gap: 3cqh;
+}
+.hm .pst[data-k='3'][data-l='1'] {
+  --ink: #081c56;
+  --bg: var(--ph) right bottom / cover no-repeat;
+  --tag: #1b50dc;
+  --on: #fff;
+}
+.hm .pst[data-k='3'] .art {
+  display: none;
+}
+.hm .pst[data-k='3'] #pbig {
+  font-size: 17cqw;
+}
+.hm .pst[data-k='3'] .pn2 {
+  margin-top: auto;
+}
+@media (min-width: 1100px) and (max-height: 760px) {
+  .hm .sty {
+    margin-top: 12px;
+  }
+  .hm .sty > div:first-child p {
+    margin-bottom: 8px;
+    font-size: 1.06rem;
+    line-height: 1.42;
+  }
+}
+
+/* Drawings beside the reasons: the card grows to fit them, nothing is cut. */
+.hm .dw.gr svg {
+  max-height: min(220px, 100svh - 440px);
+}
+@media (max-width: 1099px) {
+  .hm .shotv.dr {
+    height: auto;
+    max-height: none;
+  }
+  .hm .dw > div {
+    min-height: 38px;
+  }
+  .hm .dw.gr svg {
+    max-height: 170px;
+  }
+}
+@media (max-width: 799px) {
+  .hm .dw {
+    gap: 6px;
+    padding: 12px;
+  }
+  .hm .dw > div {
+    min-height: 34px;
+    padding-block: 3px;
+  }
+}
+
+/* same backdrop under photos and icons, so it does not blink when they swap */
+.hm .whyg .shotv:not(.dr) {
+  background: radial-gradient(circle at 50% 42%, #fff, #d9e5ff);
+}

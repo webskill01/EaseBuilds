@@ -1,621 +1,208 @@
-"use client";
+import HomeDemos from '@/app/components/home/v2/HomeDemos'
+import { Contact, Icon, Reviews } from '@/app/components/home/v2/sections'
+import Demos from '@/app/components/inner/Demos'
+import { Hero, Other, Reasons, Seg } from '@/app/components/inner/parts'
+import { CHAT } from './data'
 
-// Professional Design with Custom Background, Glassmorphism & Interactive Elements
+const VALUES = [
+  {
+    title: 'Innovation & Simplicity',
+    description:
+      'You get a site your customers can use without thinking about it, and that I can explain to you without jargon.',
+    image: '/images/home/ic-web.avif',
+  },
+  {
+    title: 'Speed & Performance',
+    description:
+      'Your site is live in two to three weeks, and it loads fast on the mid-range Android phone most of your customers are actually using.',
+    image: '/images/home/ic-dash.avif',
+  },
+  {
+    title: 'Partnership & Trust',
+    description:
+      'You reach me directly after launch, in Hindi, Punjabi or English, and I am in Patiala if it is easier to meet.',
+    image: '/images/home/step-chat.avif',
+  },
+  {
+    title: 'Passion & Excellence',
+    description:
+      'I take on few projects at a time, so yours is not queued behind a dozen others waiting for attention.',
+    image: '/images/home/ic-gear.avif',
+  },
+]
 
-import { motion, useInView, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
-import Image from "next/image";
-import {
-  FaRocket,
-  FaUsers,
-  FaHeart,
-  FaLightbulb,
-  FaBolt,
-  FaHandshake,
-  FaStar,
-  FaPhone,
-  FaWhatsapp,
-  FaCheckCircle,
-  FaAward,
-  FaShieldAlt,
-  FaCode,
-  FaPalette,
-  FaMobile,
-  FaChartLine,
-  FaPhoneAlt,
-} from "react-icons/fa";
-import ScrollReveal from "../components/animations/ScrollReveal";
-import CountUp from "../components/animations/CountUp";
-import Link from "next/link";
-import HeroImage from "../components/HeroImage";
+// value, label, small line, where to check it
+const STATS = [
+  ['15', 'Projects Shipped', 'client sites and systems', '/portfolio', 'See the work'],
+  ['10', 'Systems Live', 'running in production', '/services/business-automation', 'What they do'],
+  ['2-3', 'Weeks Delivery', 'for a normal website', '/pricing', 'How it is priced'],
+  ['4.9', 'Google Rating', 'from real clients', 'https://www.google.com/maps?cid=15831582202991408922', 'Read the reviews'],
+]
 
-export default function AboutPage() {
-  const heroRef = useRef(null);
-  const statsRef = useRef(null);
-  const isStatsInView = useInView(statsRef, { once: true, margin: "-50px" });
+const BUILT = [
+  ['step-code', 'Modern Development', '/services/custom-website-design', 'React, Next.js, & latest technologies'],
+  ['ic-web', 'Creative Design', '/portfolio', 'Clear layouts, designed around your customer'],
+  ['ic-dash', 'Mobile First', '/services/custom-website-design', '100% responsive across all devices'],
+  ['ic-search', 'SEO Focused', '/services/seo-services', 'Built to rank & drive traffic'],
+]
 
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
+const Person = ({ label, you }) => (
+  <li className={you ? 'you' : ''}>
+    <i>
+      <Icon d="M5 20a7 7 0 0 1 14 0">
+        <circle cx="12" cy="8" r="4" />
+      </Icon>
+    </i>
+    {label}
+  </li>
+)
 
-  const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
-
-  const values = [
-    {
-      icon: FaLightbulb,
-      title: "Innovation & Simplicity",
-      description:
-        "You get a site your customers can use without thinking about it, and that I can explain to you without jargon.",
-      gradient: "from-amber-400 via-orange-400 to-yellow-500",
-      shadowColor: "shadow-amber-500/20",
-      iconBg: "bg-gradient-to-br from-amber-100 to-orange-100",
-      borderColor: "border-amber-200/50",
-    },
-    {
-      icon: FaBolt,
-      title: "Speed & Performance",
-      description:
-        "Your site is live in two to three weeks, and it loads fast on the mid-range Android phone most of your customers are actually using.",
-      gradient: "from-blue-400 via-cyan-400 to-blue-500",
-      shadowColor: "shadow-blue-500/20",
-      iconBg: "bg-gradient-to-br from-blue-100 to-cyan-100",
-      borderColor: "border-blue-200/50",
-    },
-    {
-      icon: FaHandshake,
-      title: "Partnership & Trust",
-      description:
-        "You reach me directly after launch, in Hindi, Punjabi or English, and I am in Patiala if it is easier to meet.",
-      gradient: "from-purple-400 via-pink-400 to-purple-500",
-      shadowColor: "shadow-purple-500/20",
-      iconBg: "bg-gradient-to-br from-purple-100 to-pink-100",
-      borderColor: "border-purple-200/50",
-    },
-    {
-      icon: FaHeart,
-      title: "Passion & Excellence",
-      description:
-        "I take on few projects at a time, so yours is not queued behind a dozen others waiting for attention.",
-      gradient: "from-rose-400 via-pink-400 to-blue-500",
-      shadowColor: "shadow-rose-500/20",
-      iconBg: "bg-gradient-to-br from-rose-100 to-pink-100",
-      borderColor: "border-rose-200/50",
-    },
-  ];
-
-  const expertise = [
-    {
-      icon: FaCode,
-      title: "Modern Development",
-      description: "React, Next.js, & latest technologies",
-      color: "from-blue-500 to-cyan-500",
-    },
-    {
-      icon: FaPalette,
-      title: "Creative Design",
-      description: "Beautiful, user-centric interfaces",
-      color: "from-purple-500 to-pink-500",
-    },
-    {
-      icon: FaMobile,
-      title: "Mobile First",
-      description: "100% responsive across all devices",
-      color: "from-green-500 to-emerald-500",
-    },
-    {
-      icon: FaChartLine,
-      title: "SEO Focused",
-      description: "Built to rank & drive traffic",
-      color: "from-orange-500 to-amber-500",
-    },
-  ];
-
-  const stats = [
-    {
-      value: 15,
-      suffix: "",
-      label: "Projects Shipped",
-      sublabel: "client sites and systems",
-      icon: FaUsers,
-      gradient: "from-blue-500 to-blue-600",
-    },
-    {
-      value: 10,
-      suffix: "",
-      label: "Systems Live",
-      sublabel: "running in production",
-      icon: FaStar,
-      gradient: "from-emerald-500 to-green-600",
-      delay: true,
-    },
-    {
-      value: 4,
-      prefix: "2-",
-      suffix: "",
-      label: "Weeks Delivery",
-      sublabel: "Average Timeline",
-      icon: FaRocket,
-      gradient: "from-purple-500 to-violet-600",
-    },
-    {
-      value: 5,
-      suffix: ".0",
-      label: "Google Rating",
-      sublabel: "from real clients",
-      icon: FaWhatsapp,
-      gradient: "from-orange-500 to-amber-600",
-      delay: true,
-    },
-  ];
-
+function Chain() {
   return (
     <>
-      <main className="pb-10 bg-gradient-to-b from-slate-50 via-white to-slate-50">
-        {/* Hero Section with Custom Background Image */}
-        <section
-          ref={heroRef}
-          className="relative hero-viewport flex items-center overflow-hidden"
+      <div className="chn" id="chn" data-s="1">
+        <div className="stack">
+          <ol className="pn">
+            <Person label="You" you />
+            <Person label="Sales person" />
+            <Person label="Account manager" />
+            <Person label="A team you never meet" />
+            <li className="end1">Your website</li>
+          </ol>
+          <ol className="pn on">
+            <Person label="You" you />
+            <Person label="Nitin, who builds it" you />
+            <li className="end1">Your website</li>
+          </ol>
+        </div>
+      </div>
+      <Seg name="csel" label="Who you talk to" options={['Many agencies', 'EaseBuilds']} on={1} />
+    </>
+  )
+}
+
+export default function AboutPage() {
+  return (
+    <HomeDemos>
+      <Demos page="about">
+        <Hero
+          title={
+            <>
+              You talk to the person <em>who builds your site</em>
+            </>
+          }
+          sub="No account manager, no handover, no team you never meet."
+          text="EaseBuilds is one developer in Patiala — I scope your project, write the code and stay on the other end of the phone after it ships."
+          cta="Message Nitin"
+          msg="Hi Nitin, I would like to talk about my project."
+          more={['Our story', '#our-story']}
         >
-          {/* Background Image Layer */}
-          <HeroImage
-         src="/images/about-hero.webp"
-        alt="Web development workspace at EaseBuilds, Patiala"
-      />
-            <div className="absolute inset-0 opacity-5">
-              <div className="absolute inset-0" style={{
-                backgroundImage: 'radial-gradient(circle, white 2px, transparent 2px)',
-                backgroundSize: '50px 50px'
-              }} />
-          </div>
+          <Chain />
+        </Hero>
 
-          {/* Content */}
-          <motion.div
-            style={{ y: heroY, opacity: heroOpacity }}
-            className="container-custom relative z-10 py-10"
-          >
-            <div className="max-w-5xl mx-auto text-center">
-              <ScrollReveal direction="up">
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-full mb-6"
-                >
-                  <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-                  <span className="text-sm sm:text-base font-semibold text-white">
-                    About EaseBuilds
-                  </span>
-                </motion.div>
-              </ScrollReveal>
-
-              <ScrollReveal direction="up" delay={0.1}>
-                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white mb-6 leading-tight">
-                  <span className="block">You talk to the person</span>
-                  <span className="hl hl-light mt-2 inline-block">
-                    who builds your site
-                  </span>
-                </h1>
-              </ScrollReveal>
-
-              <ScrollReveal direction="up" delay={0.2}>
-                <p className="text-lg sm:text-xl lg:text-2xl text-blue-100 leading-relaxed max-w-3xl mx-auto mb-6">
-                  No account manager, no handover, no team you never meet.
-                  EaseBuilds is one developer in Patiala — I scope your project,
-                  write the code and stay on the other end of the phone after it
-                  ships.
-                </p>
-              </ScrollReveal>
-
-              <ScrollReveal direction="up" delay={0.3}>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <motion.a
-                    href="#our-story"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-white text-slate-900 font-bold rounded-xl shadow-2xl hover:shadow-blue-500/50 transition-all text-base sm:text-lg"
-                    whileHover={{ scale: 1.05, y: -2 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    Our Story
-                    <motion.span
-                      animate={{ y: [0, 5, 0] }}
-                      transition={{ duration: 1.5, repeat: Infinity }}
-                    >
-                      ↓
-                    </motion.span>
-                  </motion.a>
-                  <motion.a
-                    href="tel:+916283380110"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-bold rounded-xl shadow-2xl hover:shadow-cyan-500/50 transition-all text-base sm:text-lg"
-                    whileHover={{ scale: 1.05, y: -2 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <FaPhoneAlt />
-                    Get Started
-                  </motion.a>
-                </div>
-              </ScrollReveal>
-            </div>
-          </motion.div>
-        </section>
-
-        {/* Our Story Section - Glassmorphism Card */}
-        <section id="our-story" className="section-padding relative">
-          <div className="container-custom">
-            <ScrollReveal direction="up">
-              <div className="max-w-5xl mx-auto">
-                {/* Glass Card */}
-                <motion.div
-                  whileHover={{ y: -5 }}
-                  className="relative bg-white/70 backdrop-blur-xl rounded-3xl p-8 sm:p-10 lg:p-14 shadow-2xl border border-white/50 overflow-hidden"
-                >
-                  {/* Gradient Border Effect */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-transparent to-purple-500/10 pointer-events-none" />
-
-                  <div className="relative z-10">
-                    <div className="flex items-center gap-3 mb-6">
-                      <div className="w-1 h-12 bg-gradient-to-b from-blue-600 to-cyan-500 rounded-full" />
-                      <h2>
-                        Why EaseBuilds is one person, and why that suits you
-                      </h2>
-                    </div>
-
-                    <div className="prose prose-lg max-w-none">
-                      <p className="text-base sm:text-lg text-slate-700 leading-relaxed mb-6">
-                        If you run a business in{" "}
-                        <strong className="text-slate-900">
-                          Patiala
-                        </strong>
-                        , you have probably been quoted a lot of money for a
-                        website by someone who then handed you to a team you
-                        never met. I started{" "}
-                        <strong className="text-blue-600 font-bold">
-                          EaseBuilds
-                        </strong>{" "}
-                        to do the opposite: one developer, one price agreed
-                        before the work starts, and a site you can actually get
-                        changed later.
-                      </p>
-
-                      <p className="text-base sm:text-lg text-slate-700 leading-relaxed mb-6">
-                        So far that is{" "}
-                        <strong className="text-blue-600 font-bold">
-                          15 projects shipped
-                        </strong>{" "}
-                        — 5 client websites, one of them for a business in
-                        Melbourne, and 10 automation systems running in
-                        production right now. It is a short list, and I would
-                        rather show you it than round it up.
-                      </p>
-                      <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
-                        Being in Patiala means we can meet in person when
-                        that is easier, and talk in Hindi, Punjabi or English —
-                        whichever you would rather explain your business in.
-                        That, plus the work itself:{" "}
-                        <Link
-                          href="/services/custom-website-design"
-                          className="text-blue-600 hover:text-blue-700 font-semibold underline"
-                        >
-                          custom website design
-                        </Link>
-                        ,{" "}
-                        <Link
-                          href="/services/custom-website-design"
-                          className="text-blue-600 hover:text-blue-700 font-semibold underline"
-                        >
-                          e-commerce development
-                        </Link>
-                        , and{" "}
-                        <Link
-                          href="/services/seo-services"
-                          className="text-blue-600 hover:text-blue-700 font-semibold underline"
-                        >
-                          SEO services
-                        </Link>{" "}
-                        — all built on React and Next.js rather than a page
-                        builder, so the site stays fast and stays yours.
-                      </p>
-
-                      <motion.div
-                        whileHover={{ scale: 1.02 }}
-                        className="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl p-6 sm:p-8 border-l-4 border-blue-600 my-8"
-                      >
-                        <div className="flex items-start gap-4">
-                          <FaHeart className="text-3xl text-blue-600 mt-1 flex-shrink-0" />
-                          <div>
-                            <p className="text-lg sm:text-xl font-bold text-slate-900 mb-2">
-                              The site does not end at handover
-                            </p>
-                            <p className="text-base text-slate-700">
-                              When you need a price changed, a page added or
-                              something fixed six months from now, you message
-                              the same number and reach the same developer. No
-                              ticket queue, and nobody has to be brought up to
-                              speed on your project first.
-                            </p>
-                          </div>
-                        </div>
-                      </motion.div>
-                    </div>
-                  </div>
-                </motion.div>
-              </div>
-            </ScrollReveal>
-          </div>
-        </section>
-
-        {/* Expertise Section - Icon Grid */}
-        <section className="section-padding bg-gradient-to-br from-slate-50 to-blue-50/30">
-          <div className="container-custom">
-            <ScrollReveal direction="up">
-              <div className="text-center mb-12">
-                <h2>What you get built</h2>
-                <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-                  The stack behind every EaseBuilds site
-                </p>
-              </div>
-            </ScrollReveal>
-
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-              {expertise.map((item, index) => (
-                <ScrollReveal key={index} direction="up" delay={index * 0.1}>
-                  <motion.div
-                    whileHover={{ y: -8, scale: 1.02 }}
-                    className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 border border-slate-100 h-full"
-                  >
-                    <motion.div
-                      whileHover={{ rotate: 360 }}
-                      transition={{ duration: 0.6 }}
-                      className={`w-14 h-14 bg-gradient-to-br ${item.color} rounded-xl flex items-center justify-center mb-4 shadow-lg`}
-                    >
-                      <item.icon className="text-2xl text-white" />
-                    </motion.div>
-                    <h3 className="text-lg font-bold text-slate-900 mb-2">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-slate-600">{item.description}</p>
-                  </motion.div>
-                </ScrollReveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Values Section - FIXED: Removed text color change on hover */}
-        <section className="section-padding">
-          <div className="container-custom">
-            <ScrollReveal direction="up">
-              <div className="text-center mb-12">
-                <div className="inline-flex items-center gap-2 px-4 py-2 bg-purple-100 rounded-full mb-4">
-                  <FaStar className="text-purple-600" />
-                  <span className="text-sm font-bold text-purple-700">
-                    How I work
-                  </span>
-                </div>
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
-                  What you can hold me to
-                </h2>
-                <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-                  Four commitments, on every project
+        <section className="story scr" id="our-story">
+          <div className="wrap">
+            <h2>
+              Why EaseBuilds is one person, <em>and why that suits you</em>
+            </h2>
+            <div className="sty">
+              <div>
+                <p>
+                  If you run a business in <strong>Patiala</strong>, you have probably been quoted a lot of money for a website
+                  by someone who then handed you to a team you never met. I started <strong>EaseBuilds</strong> to do the
+                  opposite: one developer, one price agreed before the work starts, and a site you can actually get changed
+                  later.
                 </p>
                 <p>
-                  EaseBuilds is a <strong>web developer in Patiala, Punjab</strong>, with 15 projects shipped — 5 client websites and 10
-                  automation systems running in production.
+                  So far that is <strong>15 projects shipped</strong> — 5 client websites, one of them for a business in
+                  Melbourne, and 10 automation systems running in production right now. It is a short list, and I would rather
+                  show you it than round it up.
+                </p>
+                <p>
+                  Being in Patiala means we can meet in person when that is easier, and talk in Hindi, Punjabi or English —
+                  whichever you would rather explain your business in. That, plus the work itself:{' '}
+                  <a href="/services/custom-website-design">custom website design</a>,{' '}
+                  <a href="/services/custom-website-design">e-commerce development</a>, and{' '}
+                  <a href="/services/seo-services">SEO services</a>.
                 </p>
               </div>
-            </ScrollReveal>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-              {values.map((value, index) => (
-                <ScrollReveal
-                  key={index}
-                  direction={index % 2 === 0 ? "left" : "right"}
-                  delay={index * 0.1}
-                >
-                  <motion.div
-                    whileHover={{ scale: 1.02, y: -5 }}
-                    className={`h-full group relative bg-white rounded-3xl p-8 sm:p-10 shadow-xl hover:${value.shadowColor} hover:shadow-2xl transition-all duration-500 border ${value.borderColor} overflow-hidden`}
-                  >
-                    {/* Animated Gradient Overlay */}
-                    <motion.div
-                      className={`absolute inset-0 bg-gradient-to-br ${value.gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-500`}
-                      whileHover={{ scale: 1.1 }}
-                    />
-
-                    <div className="relative z-10">
-                      <motion.div
-                        whileHover={{ rotate: [0, -10, 10, 0], scale: 1.1 }}
-                        transition={{ duration: 0.5 }}
-                        className={`w-20 h-20 ${value.iconBg} rounded-2xl flex items-center justify-center mb-6 shadow-lg`}
-                      >
-                        <div
-                          className={`w-16 h-16 bg-gradient-to-br ${value.gradient} rounded-xl flex items-center justify-center`}
-                        >
-                          <value.icon className="text-3xl text-white" />
-                        </div>
-                      </motion.div>
-
-                      {/* FIXED: Removed hover text color change - keeps slate-900 always */}
-                      <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-4">
-                        {value.title}
-                      </h3>
-                      <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-                        {value.description}
-                      </p>
-                    </div>
-
-                    {/* Decorative Corner */}
-                    <div
-                      className={`absolute -bottom-10 -right-10 w-32 h-32 bg-gradient-to-br ${value.gradient} opacity-0 group-hover:opacity-10 rounded-full blur-2xl transition-opacity duration-500`}
-                    />
-                  </motion.div>
-                </ScrollReveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Stats Section - Dark Theme */}
-        <section
-          ref={statsRef}
-          className="section-padding relative bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 overflow-hidden"
-        >
-          {/* Animated Background */}
-          <div className="absolute inset-0 opacity-20">
-            <div
-              className="absolute inset-0"
-              style={{
-                backgroundImage:
-                  "radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0)",
-                backgroundSize: "40px 40px",
-              }}
-            />
-          </div>
-
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
-            className="absolute top-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"
-          />
-
-          <div className="container-custom relative z-10">
-            <ScrollReveal direction="up">
-              <div className="text-center mb-16">
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
-                  The work so far
-                </h2>
-                <p className="text-lg text-blue-200">
-                  Every number here is one you can ask me to show you
+              <div className="aft">
+                <h3>The site does not end at handover</h3>
+                <p>
+                  When you need a price changed, a page added or something fixed six months from now, you message the same
+                  number and reach the same developer. No ticket queue, and nobody has to be brought up to speed on your
+                  project first.
                 </p>
-              </div>
-            </ScrollReveal>
-
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-              {stats.map((stat, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, scale: 0.8, y: 20 }}
-                  animate={
-                    isStatsInView
-                      ? { opacity: 1, scale: 1, y: 0 }
-                      : { opacity: 0, scale: 0.8, y: 20 }
-                  }
-                  transition={{
-                    duration: 0.6,
-                    delay: index * 0.1,
-                    type: "spring",
-                  }}
-                  whileHover={{ scale: 1.05, y: -10 }}
-                  className={`h-full relative bg-white/10 backdrop-blur-lg rounded-3xl p-6 sm:p-8 border border-white/20 ${
-                    stat.delay ? "lg:mt-12" : ""
-                  }`}
-                >
-                  <div className="text-center">
-                    <stat.icon className="text-4xl sm:text-5xl text-white/80 mx-auto mb-4" />
-                    <motion.div
-                      className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-2"
-                      whileHover={{ scale: 1.1 }}
-                    >
-                      {isStatsInView && (
-                        <>
-                          {stat.prefix}
-                          <CountUp
-                            value={stat.value}
-                            suffix={stat.suffix || ""}
-                            duration={2.5}
-                          />
-                        </>
-                      )}
-                    </motion.div>
-                    <div className="text-base sm:text-lg font-bold text-white mb-1">
-                      {stat.label}
-                    </div>
-                    <div className="text-xs sm:text-sm text-blue-200">
-                      {stat.sublabel}
-                    </div>
-                  </div>
-
-                  {/* Glow Effect */}
-                  <div
-                    className={`absolute inset-0 bg-gradient-to-br ${stat.gradient} opacity-0 hover:opacity-20 rounded-3xl blur-xl transition-opacity duration-500`}
-                  />
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CTA Section - Premium Glass Card */}
-        <section className="section-padding bg-gradient-to-b from-slate-50 to-white">
-          <div className="container-custom">
-            <ScrollReveal direction="up">
-              <div className="max-w-5xl mx-auto relative">
-                {/* Background with gradient */}
-                <div className="absolute inset-0 rounded-3xl bg-[linear-gradient(160deg,#2a63f0,#0d36a8)]" />
-
-                <div className="relative  rounded-3xl p-8 border border-white/30 shadow-2xl text-center">
-                  <motion.div
-                    initial={{ scale: 0 }}
-                    whileInView={{ scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ type: "spring", delay: 0.2 }}
-                    className="inline-block mb-6"
-                  >
-                    <div className="w-20 h-20 bg-white rounded-2xl flex items-center justify-center mx-auto shadow-2xl">
-                      <FaRocket className="text-4xl text-blue-600" />
-                    </div>
-                  </motion.div>
-
-                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6">
-                    Let's Build Something Amazing Together
-                  </h2>
-                  <p className="text-lg sm:text-xl text-white/90 mb-10 max-w-2xl mx-auto">
-                    Ready to transform your business with a professional
-                    website? Tell me what you need and get a fixed price from the
-                    development team in Patiala.
-                  </p>
-
-                  <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                    <motion.a
-                      href="tel:+916283380110"
-                      className="inline-flex items-center justify-center gap-3 px-8 py-5 bg-white text-slate-900 font-bold rounded-xl shadow-2xl hover:shadow-white/50 transition-all text-lg"
-                      whileHover={{ scale: 1.05, y: -3 }}
-                      whileTap={{ scale: 0.95 }}
-                    >
-                      <FaPhoneAlt className="text-xl" />
-                      <span>Call Now</span>
-                    </motion.a>
-                    <motion.a
-                      href="https://wa.me/916283380110?text=Hi%20EaseBuilds,%20I'd%20like%20to%20discuss%20my%20project"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-whatsapp"
-                      whileHover={{ scale: 1.05, y: -3 }}
-                      whileTap={{ scale: 0.95 }}
-                    >
-                      <FaWhatsapp className="text-2xl" />
-                      <span>WhatsApp Us</span>
-                    </motion.a>
-                  </div>
-
-                  <div className="mt-8 flex flex-wrap justify-center gap-6 text-sm text-white/80">
-                    <div className="flex items-center gap-2">
-                      <FaCheckCircle className="text-green-300" />
-                      <span>Free Consultation</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <FaCheckCircle className="text-green-300" />
-                      <span>Response in 2-4 Hours</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <FaCheckCircle className="text-green-300" />
-                      <span>No Hidden Costs</span>
-                    </div>
-                  </div>
+                <div className="chips" data-glide role="group" aria-label="Six months later" id="aq">
+                  {CHAT.map(([name], i) => (
+                    <button type="button" key={name} aria-pressed={!i}>
+                      {name}
+                    </button>
+                  ))}
                 </div>
+                <div className="say" id="say" aria-live="polite">
+                  <p className="me">{CHAT[0][1]}</p>
+                  <p>{CHAT[0][2]}</p>
+                </div>
+                <small>Example messages</small>
               </div>
-            </ScrollReveal>
+            </div>
           </div>
         </section>
-      </main>
-    </>
-  );
+
+        <section className="sofar blue scr">
+          <div className="wrap">
+            <div className="top">
+              <h2>
+                The work <em>so far</em>
+              </h2>
+              <p>Every number here is one you can ask me to show you. Or check it yourself.</p>
+            </div>
+            <ul className="stt">
+              {STATS.map(([value, label, small, href, link]) => (
+                <li key={label}>
+                  <a href={href} {...(href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}>
+                    <b>{value}</b>
+                    <strong>{label}</strong>
+                    <span>{small}</span>
+                    <u>{link}</u>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <Reviews />
+        <Reasons
+          id="v"
+          title={
+            <>
+              What you can <em>hold me to</em>
+            </>
+          }
+          intro="Four commitments, on every project. EaseBuilds is a web developer in Patiala, Punjab, and this is how I work."
+          items={VALUES}
+        />
+        <Other
+          title={
+            <>
+              What you <em>get built</em>
+            </>
+          }
+          intro="The stack behind every EaseBuilds site"
+          items={BUILT}
+        />
+        <Contact
+          title={
+            <>
+              Let&apos;s Build Something <em>Amazing Together</em>
+            </>
+          }
+          text="Tell me what you need and get a fixed price from the person who builds it. Free consultation, no hidden costs."
+          link={['Use the contact form', '/contact']}
+        />
+      </Demos>
+    </HomeDemos>
+  )
 }

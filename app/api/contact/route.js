@@ -16,7 +16,8 @@ const contactSchema = z.object({
     .optional()
     .or(z.literal('')),
   service: z.string()
-    .min(1, 'Please select a service'),
+    .min(1, 'Please select a service')
+    .max(60, 'Please select a service'),
   message: z.string()
     .min(10, 'Message must be at least 10 characters')
     .max(1000, 'Message is too long'),
@@ -46,8 +47,9 @@ const contactSchema = z.object({
 // Until step 2 is done this behaves exactly as it did before.
 const FROM_ADDRESS = process.env.RESEND_FROM || 'EaseBuilds <onboarding@resend.dev>'
 
+const esc = (s) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
+
 export async function POST(request) {
-  console.log('✅ Contact API route hit!')
 
   try {
     const body = await request.json()
@@ -64,16 +66,22 @@ export async function POST(request) {
     // Validate with Zod
     const validatedData = contactSchema.parse(body)
     
-    const { name, email, phone, service, message, withinFomoOffer, submittedAt } = validatedData
-
-    console.log('📧 Form data received:', { name, email, service, withinFomoOffer })
+    const { email, phone, submittedAt, withinFomoOffer } = validatedData
+    // Everything a visitor typed is escaped before it goes into the email's HTML
+    const [name, service, message, safeEmail, safePhone] = [
+      validatedData.name,
+      validatedData.service,
+      validatedData.message,
+      email,
+      phone || '',
+    ].map(esc)
 
     // Send notification email to you (business owner)
     const { data, error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
       from: FROM_ADDRESS,
       to: ['nitinemailss@gmail.com'],
       replyTo: email,
-      subject: `${withinFomoOffer ? '🔥 FOMO OFFER!' : '📬'} New Contact: ${service} - ${name}`,
+      subject: `📬 New Contact: ${validatedData.service} - ${validatedData.name}`.replace(/[\r\n]+/g, ' '),
       html: `
         <!DOCTYPE html>
         <html>
@@ -120,12 +128,12 @@ export async function POST(request) {
 
               <div class="field">
                 <span class="label">📧 Email Address</span>
-                <div class="value"><a href="mailto:${email}" style="color: #0ea5e9; text-decoration: none;">${email}</a></div>
+                <div class="value"><a href="mailto:${safeEmail}" style="color: #0ea5e9; text-decoration: none;">${safeEmail}</a></div>
               </div>
 
               <div class="field">
                 <span class="label">📱 WhatsApp Number</span>
-                <div class="value">${phone || 'Not provided'}</div>
+                <div class="value">${safePhone || 'Not provided'}</div>
                 ${phone ? `<a href="https://wa.me/${phone.replace(/[^0-9]/g, '')}" class="whatsapp-btn">💬 Contact on WhatsApp</a>` : ''}
               </div>
 
@@ -153,7 +161,7 @@ export async function POST(request) {
                 <strong>Click "Reply" to respond directly to ${name}</strong>
               </p>
               <p style="margin: 5px 0;">
-                📧 Replying to this email will send your message to: <strong>${email}</strong>
+                📧 Replying to this email will send your message to: <strong>${safeEmail}</strong>
               </p>
               ${withinFomoOffer ? `
                 <p style="color: #f59e0b; font-weight: bold; margin-top: 12px;">
@@ -192,18 +200,12 @@ export async function POST(request) {
     )
 
   } catch (error) {
-    // Zod validation error
+    // Zod 4 lists problems in .issues; .errors no longer exists and reading it crashed this handler
     if (error instanceof z.ZodError) {
-      const firstError = error.errors[0]
-      console.error('❌ Validation error:', firstError.message)
-      return NextResponse.json(
-        {
-          success: false,
-          error: firstError.message,
-          errors: error.errors
-        },
-        { status: 400 }
-      )
+      return NextResponse.json({ success: false, error: error.issues[0].message }, { status: 400 })
+    }
+    if (error instanceof SyntaxError) {
+      return NextResponse.json({ success: false, error: 'Invalid submission' }, { status: 400 })
     }
 
     // Generic error
@@ -212,7 +214,6 @@ export async function POST(request) {
       {
         success: false,
         error: 'Internal server error',
-        details: error.message
       },
       { status: 500 }
     )

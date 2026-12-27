@@ -1,5 +1,5 @@
 // Behaviour shared by every inner page: reason lists, stacked panels and steps.
-import { EASE, calm, ghost, ready, resize } from '@/app/components/home/v2/motion'
+import { calm, ghost, ready, resize } from '@/app/components/home/v2/motion'
 
 // Panels lie on top of each other, so a section never changes height.
 export const show = (box, i) =>
@@ -86,18 +86,23 @@ export default function init(root) {
           im.alt = w.dataset.alt || ''
           im.parentElement.classList.toggle('ico', !w.dataset.alt)
         }
-        if (w.dataset.alt || calm()) {
-          if (w.dataset.alt) ghost(im)
+        const photo = !!w.dataset.alt
+        if (calm()) return put()
+        if (photo && !im.parentElement.classList.contains('ico')) {
+          ghost(im)
           return put()
         }
-        // Icons are see-through, so two at once look like a glitch: one leaves, then the next arrives.
-        const out = im.animate([{}, { opacity: 0, scale: 0.86 }], { duration: 110, easing: 'ease-in', fill: 'forwards' })
+        // Anything with an icon in it takes turns: one leaves, then the next arrives.
+        // Two at once overlap, or stretch the icon to the size of the photo.
+        const gone = im.parentElement.classList.contains('ico') ? { opacity: 0, scale: 0.86 } : { opacity: 0 }
+        const out = im.animate([{}, gone], { duration: 130, easing: 'ease-in', fill: 'forwards' })
         await out.finished.catch(() => {})
         if (r != run) return out.cancel()
         put()
         await im.decode().catch(() => {})
         out.cancel()
-        if (r == run) im.animate([{ opacity: 0, scale: 0.86 }, {}], { duration: 260, easing: EASE })
+        if (r == run)
+          im.animate([photo ? { opacity: 0 } : { opacity: 0, scale: 0.86 }, {}], { duration: 300, easing: 'ease-out' })
       }
     })
   })

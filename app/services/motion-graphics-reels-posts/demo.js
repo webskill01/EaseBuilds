@@ -16,6 +16,8 @@ export default function init(root) {
     held = calm() || !!navigator.connection?.saveData,
     seen = false
   vids.forEach((v) => (v.poster = v.dataset.poster))
+  // start fetching a clip as soon as someone points at its button
+  $$('.tvl button').forEach((b, i) => (b.onpointerenter = () => (vids[i].preload = 'auto')))
   const play = () => {
     vids.forEach((v, i) => {
       if (i == at && seen && !held) v.play().catch(() => {})
@@ -113,6 +115,8 @@ export default function init(root) {
         press(all, i)
         oc = i
         send()
+        p.style.setProperty('--ph', `url(/images/home/${OCCASIONS[i][4]}.avif)`)
+        p.dataset.l = OCCASIONS[i][5]
         fade($('#pmid'), () => {
           $('#psm').textContent = OCCASIONS[i][1]
           $('#pbig').textContent = OCCASIONS[i][2]
@@ -124,7 +128,7 @@ export default function init(root) {
     (b, i, all) =>
       (b.onclick = () => {
         press(all, i)
-        p.dataset.k = i
+        p.dataset.k = i ? i - 1 : 3
       }),
   )
   $$('#mkz button').forEach(

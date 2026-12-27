@@ -1,3 +1,4 @@
+import { REVIEWS } from '@/lib/reviews'
 import { waLink } from '@/lib/wa'
 
 // Server-rendered homepage sections. Everything that moves is wired up later by
@@ -66,7 +67,7 @@ export function Hero() {
             <em>Website design</em> in Patiala for local businesses
           </h1>
           <p>
-            Websites, WhatsApp bots, business software and videos. <b>Designed and built by Nitin</b> and the EaseBuilds studio.
+            Websites, WhatsApp and Telegram bots, business software and videos. <b>Designed and built by Nitin</b> and the EaseBuilds studio.
           </p>
         </div>
         <div className="act">
@@ -282,7 +283,7 @@ export function Bot() {
             WhatsApp replies <em>while you are busy</em>
           </h2>
           <p>
-            A bot answers questions, <b>takes the booking and sends the reminder</b>. Tap a reply or type your own.
+            A bot answers questions, <b>takes the booking and sends the reminder</b>, on WhatsApp or Telegram. Tap a reply or type your own.
           </p>
         </div>
         <Act
@@ -290,7 +291,7 @@ export function Bot() {
           price="Custom quote"
           note="based on what it needs to do"
           cta="Ask about a bot"
-          msg="Hi EaseBuilds, I would like a WhatsApp bot for my business."
+          msg="Hi EaseBuilds, I would like a WhatsApp or Telegram bot for my business."
           href="/services/business-automation"
           link="See automation"
         />
@@ -425,7 +426,7 @@ const PRICES = [
     'web',
     [['Landing page, first-year domain and hosting', 2999], ['Multi-page website'], ['Online store'], ['Mobile app']],
   ],
-  ['Software', 'dash', [['CRM'], ['Management system'], ['Dashboard'], ['WhatsApp bot or automation']]],
+  ['Software', 'dash', [['CRM'], ['Management system'], ['Dashboard'], ['WhatsApp or Telegram bot, automation']]],
   ['Google and care', 'search', [['Google Business Profile setup', 500], ['SEO'], ['Website maintenance', 999, '', 'm']]],
   [
     'Videos and posts',
@@ -531,6 +532,45 @@ export function Quote() {
   )
 }
 
+// A slow belt of real review lines. CSS moves it; hover, focus or the button stops it.
+// demos.js adds the second copy that closes the loop, so the text is in the page once.
+export function Reviews() {
+  const cards = (
+    <ul>
+      {REVIEWS.map(([text, name, from]) => (
+        <li key={name}>
+          <blockquote>{text}</blockquote>
+          <p>
+            <b>{name}</b>
+            {from}
+          </p>
+        </li>
+      ))}
+    </ul>
+  )
+  return (
+    <section className="revs">
+      <div className="wrap top">
+        <h2>
+          What our <em>clients say</em>
+        </h2>
+        <div>
+          <label className="hold">
+            <input type="checkbox" />
+            Pause
+          </label>
+          <a className="more" href="https://www.google.com/maps?cid=15831582202991408922" target="_blank" rel="noopener noreferrer">
+            Read them on Google
+          </a>
+        </div>
+      </div>
+      <div className="belt" role="region" aria-label="Client reviews" tabIndex={0}>
+        <div>{cards}</div>
+      </div>
+    </section>
+  )
+}
+
 export function Faq({ faqs, title, intro }) {
   return (
     <section className="faq scr" id="questions">
@@ -579,7 +619,7 @@ export function Faq({ faqs, title, intro }) {
 
 const NEEDS = [
   ['a website', 'Website'],
-  ['a WhatsApp bot', 'WhatsApp bot'],
+  ['a WhatsApp or Telegram bot', 'WhatsApp or Telegram bot'],
   ['business software', 'Software'],
   ['help with Google', 'Google'],
   ['videos or posts', 'Videos and posts'],

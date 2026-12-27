@@ -38,7 +38,7 @@ export default function Footer() {
               <Image src="/images/logo-mark.webp" alt="" width={44} height={44} />
               EaseBuilds
             </Link>
-            <p className="mt-3 max-w-xs">Websites, bots, software and videos for local businesses, from Patiala.</p>
+            <p className="mt-3 max-w-xs">Websites, WhatsApp and Telegram bots, software and videos for local businesses, from Patiala.</p>
             <ul className="mt-4 flex gap-1">
               {SOCIAL.map(([name, href, Icon]) => (
                 <li key={name}>

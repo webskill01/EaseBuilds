@@ -28,7 +28,7 @@ import {
   SiWordpress,
 } from 'react-icons/si'
 import HomeDemos from '@/app/components/home/v2/HomeDemos'
-import { Contact, Pic, Quote, Steps } from '@/app/components/home/v2/sections'
+import { Contact, Pic, Quote, Reviews, Steps } from '@/app/components/home/v2/sections'
 import Demos from '@/app/components/inner/Demos'
 import { Dots, Hero, Seg, Site } from '@/app/components/inner/parts'
 import projects from '@/lib/portfolioData'
@@ -269,6 +269,7 @@ export default function PortfolioPage() {
         </section>
 
         <Quote />
+        <Reviews />
         <Steps
           title={
             <>

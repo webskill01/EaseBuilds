@@ -818,6 +818,14 @@ export default function init(root) {
     dlg.onclick = (e) => e.target == dlg && shut()
     dlg.onclose = () => ($('#dbody').textContent = '')
   }
+  // review belt: a second copy closes the loop
+  const belt = $('.belt')
+  if (belt && !calm && !belt.classList.contains('on')) {
+    const ul = belt.querySelector('ul').cloneNode(true)
+    ul.setAttribute('aria-hidden', 'true')
+    belt.firstElementChild.append(ul)
+    belt.classList.add('on')
+  }
   // price helper
   $$('#ctabs button').forEach(
     (b, i) =>

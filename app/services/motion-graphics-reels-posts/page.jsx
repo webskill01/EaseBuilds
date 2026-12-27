@@ -96,7 +96,7 @@ function Posters() {
 }
 
 function Maker() {
-  const [, small, big, line] = OCCASIONS[0]
+  const [, small, big, line, photo] = OCCASIONS[0]
   return (
     <section className="mkr blue scr" id="try">
       <div className="wrap two">
@@ -116,7 +116,7 @@ function Maker() {
               ))}
             </div>
             <div className="mk2">
-              <Seg name="mks" label="Style" options={['Blue', 'White', 'Dark']} />
+              <Seg name="mks" label="Style" options={['Photo', 'Blue', 'White', 'Dark']} />
               <Seg name="mkz" label="Size" options={['Post', 'Story']} />
             </div>
           </div>
@@ -130,7 +130,15 @@ function Maker() {
           <p className="cap l">A quick sample. Yours is designed around your own photos and brand.</p>
         </div>
         <div className="vis mkv">
-          <div className="pst" id="pst" data-k="0" data-o="0" aria-live="polite">
+          <div
+            className="pst"
+            id="pst"
+            data-k="3"
+            data-o="0"
+            data-l="0"
+            style={{ '--ph': `url(/images/home/${photo}.avif)` }}
+            aria-live="polite"
+          >
             <svg className="art" viewBox="0 0 400 400" aria-hidden="true">
               <circle cx="200" cy="200" r="196" />
               <circle cx="200" cy="200" r="150" />

@@ -2,7 +2,7 @@ import { faqSchema } from '@/lib/seo'
 import { faqs } from '@/lib/faqData'
 import JsonLd from './components/JsonLd'
 import HomeDemos from './components/home/v2/HomeDemos'
-import { Bot, Contact, Faq, Google, Hero, Prices, Quote, Software, Steps, Videos, Work } from './components/home/v2/sections'
+import { Bot, Contact, Faq, Google, Hero, Prices, Quote, Reviews, Software, Steps, Videos, Work } from './components/home/v2/sections'
 import { map } from './components/home/v2/map'
 import './components/home/v2/home.css'
 
@@ -20,6 +20,7 @@ export default function Home() {
         <Videos />
         <Prices />
         <Quote />
+        <Reviews />
         <Faq faqs={faqs} />
         <Contact />
       </HomeDemos>
