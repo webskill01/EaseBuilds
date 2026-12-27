@@ -119,9 +119,9 @@ export function Hero() {
             </div>
           </div>
           <div className="names">
-            {PROJECTS.map((p, i) => (
-              <button key={p[0]} aria-pressed={i === 0}>
-                {p[2]}
+            {['Foreign client', 'Institution', 'Car service', 'Online store'].map((type, i) => (
+              <button key={type} aria-pressed={i === 0}>
+                {type}
               </button>
             ))}
             <button id="pause" aria-label="Pause the slideshow">
