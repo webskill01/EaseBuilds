@@ -70,7 +70,7 @@ export default function PrivacyLayout({ children }) {
         '@type': 'ContactPoint',
         telephone: '+91-6283380110',
         contactType: 'Customer Service',
-        email: 'privacy@easebuilds.in',
+        email: 'nitin@easebuilds.in',
         areaServed: 'IN',
         availableLanguage: ['English', 'Hindi']
       }
@@ -91,7 +91,7 @@ export default function PrivacyLayout({ children }) {
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: '+91-6283380110',
-      email: 'privacy@easebuilds.in',
+      email: 'nitin@easebuilds.in',
       contactType: 'Privacy Officer',
       areaServed: 'IN'
     },

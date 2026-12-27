@@ -118,7 +118,7 @@ export function Hero() {
               <Pic id="sm" name="best-m" w={480} h={2830} alt="The same website on a phone" />
             </div>
           </div>
-          <div className="names">
+          <div className="names" data-glide>
             {['Foreign client', 'Institution', 'Car service', 'Online store'].map((type, i) => (
               <button key={type} aria-pressed={i === 0}>
                 {type}
@@ -148,7 +148,7 @@ export function Work() {
         </div>
         <div className="viewer">
           <div className="side">
-            <div className="tabs" role="tablist" aria-label="Projects" id="ptabs">
+            <div className="tabs" role="tablist" aria-label="Projects" id="ptabs" data-glide>
               {PROJECTS.map((p) => (
                 <button role="tab" key={p[0]}>
                   <Pic name={`t-${p[0]}`} w={480} h={300} />
@@ -159,7 +159,7 @@ export function Work() {
             <div className="info" id="pinfo" aria-live="polite" />
           </div>
           <div className="stage">
-            <div className="seg" role="group" aria-label="Screen size">
+            <div className="seg" data-glide role="group" aria-label="Screen size">
               <button aria-pressed="true" data-v="d">
                 Computer
               </button>
@@ -200,7 +200,7 @@ export function Google({ map }) {
           <p>
             Most people <b>check Google before they visit</b>. We set up your business profile and your local search.
           </p>
-          <div className="chips" role="group" aria-label="Type of business" id="gchips">
+          <div className="chips" role="group" aria-label="Type of business" id="gchips" data-glide>
             {['Dentist', 'Salon', 'Coaching'].map((t, i) => (
               <button key={t} aria-pressed={i === 0}>
                 {t}
@@ -261,7 +261,7 @@ export function Software() {
           />
         </div>
         <div className="app">
-          <div className="tabs" role="tablist" aria-label="Example systems" id="stabs">
+          <div className="tabs" role="tablist" aria-label="Example systems" id="stabs" data-glide>
             <button role="tab">Library</button>
             <button role="tab">Clinic</button>
             <button role="tab">Shop</button>
@@ -443,7 +443,7 @@ export function Prices() {
             Full pricing details
           </a>
         </div>
-        <div className="tabs ctabs" role="group" aria-label="Service group" id="ctabs">
+        <div className="tabs ctabs" role="group" aria-label="Service group" id="ctabs" data-glide>
           {PRICES.map((g, i) => (
             <button type="button" key={g[0]} aria-pressed={i === 0}>
               {g[0]}
@@ -522,13 +522,17 @@ export function Quote() {
   )
 }
 
-export function Faq({ faqs }) {
+export function Faq({ faqs, title }) {
   return (
     <section className="faq scr" id="questions">
       <div className="wrap">
         <div>
           <h2>
-            Questions <em>people ask us</em>
+            {title || (
+              <>
+                Questions <em>people ask us</em>
+              </>
+            )}
           </h2>
           <form className="askme" id="askme">
             <label htmlFor="myq">Yours is not here? Ask it.</label>
@@ -538,23 +542,25 @@ export function Faq({ faqs }) {
         </div>
         <div className="qas" id="qas">
           {faqs.map((q, i) => (
-            <div className={`qa${i === 0 ? ' on' : ''}${i > 5 ? ' extra' : ''}`} key={q.id}>
+            <div className={`qa${i === 0 ? ' on' : ''}${i > 5 ? ' extra' : ''}`} key={q.question}>
               <h3>
-                <button aria-expanded={i === 0} aria-controls={`q${q.id}`}>
+                <button aria-expanded={i === 0} aria-controls={`q${i}`}>
                   {q.question}
                   <i />
                 </button>
               </h3>
-              <div className="ans" id={`q${q.id}`}>
+              <div className="ans" id={`q${i}`}>
                 <div>
                   <p>{q.answer}</p>
                 </div>
               </div>
             </div>
           ))}
-          <button className="moreq" id="moreq">
-            Show {faqs.length - 6} more questions
-          </button>
+          {faqs.length > 6 && (
+            <button className="moreq" id="moreq">
+              Show {faqs.length - 6} more questions
+            </button>
+          )}
         </div>
       </div>
     </section>
@@ -584,7 +590,7 @@ export function Contact() {
       'Talk to Nitin',
       <Icon key="i" d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z" />,
     ],
-    ['mailto:easebuilds.in@gmail.com', 'Email', 'Send files and details', <Icon key="i" d="M3 6h18v12H3zM3 7l9 7 9-7" />],
+    ['mailto:nitin@easebuilds.in', 'Email', 'Send files and details', <Icon key="i" d="M3 6h18v12H3zM3 7l9 7 9-7" />],
     [
       'https://www.google.com/maps?cid=15831582202991408922',
       'Google Maps',

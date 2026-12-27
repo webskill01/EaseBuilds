@@ -3602,3 +3602,165 @@
     background: none;
   }
 }
+
+/* ---- smooth states. This file is edited by hand from here on. ---- */
+.hm {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hm :where(button, a, label, summary, input) {
+  transition:
+    background-color 0.32s var(--ease),
+    color 0.32s var(--ease),
+    border-color 0.32s var(--ease),
+    box-shadow 0.32s var(--ease),
+    opacity 0.32s var(--ease),
+    scale 0.2s var(--ease),
+    translate 0.32s var(--ease);
+}
+.hm :where([data-glide]) {
+  position: relative;
+}
+.hm .pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 8px 18px -10px rgb(4 18 74 / 0.6);
+  pointer-events: none;
+  transition:
+    transform 0.46s var(--ease),
+    width 0.46s var(--ease),
+    height 0.46s var(--ease);
+}
+.hm .gl > button {
+  position: relative;
+  z-index: 1;
+  transition: color 0.3s var(--ease);
+}
+.hm .gl > button[aria-pressed='true'],
+.hm .gl > button[aria-pressed='true']:hover,
+.hm .gl > button[aria-selected='true'],
+.hm .gl > button[aria-selected='true']:hover {
+  background: none;
+  box-shadow: none;
+}
+.hm .names .pill,
+.hm .chips .pill {
+  border-radius: 99px;
+}
+.hm .side .pill {
+  border-radius: 14px;
+}
+.hm .rng .pill,
+.hm .ctabs .pill {
+  background: var(--blue);
+}
+.hm .rng .pill {
+  border-radius: 9px;
+}
+.hm .ghost {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  animation: none !important;
+  pointer-events: none;
+}
+.hm .pan,
+.hm .scroll {
+  position: relative;
+}
+.hm .frame {
+  transition:
+    border-radius 0.5s var(--ease),
+    border-width 0.5s var(--ease);
+}
+.hm .plot.mo .ln {
+  animation: none;
+  stroke-dasharray: none;
+}
+.hm .plot.mo text,
+.hm .plot.mo circle {
+  animation: soft 0.4s 0.18s var(--ease) backwards;
+}
+@keyframes soft {
+  from {
+    opacity: 0;
+  }
+}
+.hm dialog[open] {
+  animation: dlgin 0.34s var(--ease);
+}
+.hm dialog[open]::backdrop {
+  animation: soft 0.3s ease-out;
+}
+@keyframes dlgin {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+
+/* text and buttons always sit above a neighbour's shadow */
+.hm .two > .act,
+.hm .two > .head,
+.hm .top {
+  position: relative;
+  z-index: 5;
+}
+@media (max-width: 1099px) {
+  .hm .map,
+  .hm .device,
+  .hm .browser,
+  .hm .viewer,
+  .hm .frame,
+  .hm .app {
+    box-shadow: 0 10px 18px -12px rgb(2 12 60 / 0.45);
+  }
+}
+
+/* phone screens a little shorter */
+.hm .frame.m {
+  --h: clamp(470px, 100svh - 300px, 560px);
+  width: calc(var(--h) * 0.5);
+}
+@media (min-width: 1100px) {
+  .hm .hero .mob {
+    height: calc(var(--s) * 0.63);
+  }
+}
+@media (max-width: 799px) {
+  .hm .frame.m {
+    width: min(74%, 256px);
+    height: auto;
+    aspect-ratio: 9 / 16.8;
+  }
+  .hm .hero .show {
+    --p: clamp(190px, 100svh - 580px, 250px);
+  }
+  .hm .hero .mob {
+    width: calc(var(--p) * 0.5);
+  }
+  .hm .hero .browser {
+    right: calc(var(--p) * 0.5 + 12px);
+  }
+  .hm .talk {
+    --c: clamp(410px, 100svh - 400px, 500px);
+  }
+  .hm .scr {
+    padding-top: 74px;
+  }
+}
+.hm .phone.device,
+.hm .phone {
+  border-width: 5px;
+}
+@media (max-width: 799px) {
+  .hm .phone.device,
+  .hm .phone {
+    border-width: 4px;
+  }
+}

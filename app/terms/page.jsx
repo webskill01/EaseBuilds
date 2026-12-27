@@ -574,7 +574,7 @@ export default function TermsPage() {
                 
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Link
-                    href="mailto:easebuilds.in@gmail.com"
+                    href="mailto:nitin@easebuilds.in"
                     className="inline-flex items-center gap-2 px-8 py-4 bg-white text-blue-600 font-bold rounded-xl hover:bg-gray-100 transition-colors"
                   >
                     <FaEnvelope />

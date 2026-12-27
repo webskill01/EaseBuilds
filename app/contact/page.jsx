@@ -342,7 +342,7 @@ const handleSubmit = async (e) => {
                 icon: FaEnvelope,
                 title: 'Email',
                 value: 'Email Us',
-                link: 'mailto:easebuilds.in@gmail.com',
+                link: 'mailto:nitin@easebuilds.in',
                 color: 'from-purple-600 to-pink-600',
                 description: 'Response in 2 hours'
               },

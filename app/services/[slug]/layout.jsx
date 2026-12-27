@@ -10,9 +10,10 @@ export const dynamicParams = false
 
 // Generate static params for all services
 export async function generateStaticParams() {
-  return Object.values(services).map((service) => ({
-    slug: service.slug,
-  }))
+  // custom-website-design has its own folder next to this one
+  return Object.values(services)
+    .filter((service) => service.slug !== 'custom-website-design')
+    .map((service) => ({ slug: service.slug }))
 }
 
 // Generate dynamic metadata per service

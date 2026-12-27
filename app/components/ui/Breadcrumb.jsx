@@ -99,7 +99,7 @@ export default function Breadcrumb() {
       */}
       <nav
         aria-label="Breadcrumb"
-        className="bg-[#2a63f0] pt-[84px] text-white"
+        className="bg-[#2a63f0] pt-[66px] lg:pt-[84px] text-white"
       >
         <div className="container-custom py-2.5 sm:py-3">
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-base">

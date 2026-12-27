@@ -2,6 +2,7 @@
 // ponytail: plain DOM on server-rendered markup. No library, about 9 KB gzipped,
 // loaded after first paint. Every number and business in here is an example.
 import { waLink as wa } from '@/lib/wa'
+import { calm as isCalm, fade, ghost, glide, ready, resize } from './motion'
 
 export default function init(root) {
   // Runs once the page is idle: fetch the small 3D icons (about 50 KB in all) so none appears late on scroll.
@@ -16,9 +17,10 @@ export default function init(root) {
   }
   const $ = (s) => root.querySelector(s),
     $$ = (s, r = root) => [...r.querySelectorAll(s)],
-    calm = matchMedia('(prefers-reduced-motion:reduce)').matches,
+    calm = isCalm(),
     wait = (t) => new Promise((r) => setTimeout(r, calm ? 0 : t)),
     inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN')
+  const stopGlide = glide(root)
   const seen = (el, f, m = '200px') =>
     watch(
       (e, o) => {
@@ -64,32 +66,43 @@ export default function init(root) {
     ['tape', 'Tape India', 'tapeindia.shop', 'Product website for an industrial tape manufacturer.'],
   ]
   let pi = 0,
-    pv = 'd'
-  const showP = (i) => {
-    pi = i
-    const p = P[i]
+    pv = 'd',
+    pr = 0
+  const showP = async (i, v = pv) => {
+    const r = ++pr,
+      p = P[i],
+      src = `/images/home/${p[0]}-${v}.avif`,
+      m = $('#pimg'),
+      box = $('#pscroll')
     pick($('#ptabs'), i)
-    $('#pinfo').innerHTML = `<p>${p[3]}</p><a href="https://${p[2]}" target="_blank" rel="noopener">Open the live site</a>`
-    $('#purl').textContent = p[2]
-    const m = $('#pimg')
-    m.src = `/images/home/${p[0]}-${pv}.avif`
-    m.width = pv == 'd' ? 1000 : 480
-    m.height = pv == 'd' ? 2188 : 2830
+    $$('.viewer .seg button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.v == v))
+    if (i != pi || !$('#pinfo').firstChild)
+      fade($('#pinfo'), () => {
+        $('#pinfo').innerHTML = `<p>${p[3]}</p><a href="https://${p[2]}" target="_blank" rel="noopener">Open the live site</a>`
+      })
+    pi = i
+    await ready(src)
+    if (r != pr) return
+    if (!m.src.endsWith(src)) ghost(m, box.scrollTop)
+    const set = () => {
+      $('#frame').classList.toggle('m', v == 'm')
+      m.src = src
+      m.width = v == 'd' ? 1000 : 480
+      m.height = v == 'd' ? 2188 : 2830
+    }
+    if (v != pv) resize($('#frame'), set)
+    else set()
+    pv = v
     m.alt = p[1] + ' website'
-    $('#pscroll').scrollTop = 0
+    $('#purl').textContent = p[2]
+    box.scrollTop = 0
   }
-  $$('#ptabs button').forEach((b, i) => (b.onclick = () => showP(i)))
-  tabs($('#ptabs'))
-  showP(0)
-  $$('.seg button').forEach(
-    (b) =>
-      (b.onclick = () => {
-        pv = b.dataset.v
-        $$('.seg button').forEach((x) => x.setAttribute('aria-pressed', x == b))
-        $('#frame').classList.toggle('m', pv == 'm')
-        showP(pi)
-      }),
-  )
+  if ($('#ptabs')) {
+    $$('#ptabs button').forEach((b, i) => (b.onclick = () => showP(i)))
+    tabs($('#ptabs'))
+    seen($('#ptabs'), () => showP(0), '600px')
+    $$('.viewer .seg button').forEach((b) => (b.onclick = () => showP(pi, b.dataset.v)))
+  }
 
   // google
   const G = [
@@ -120,18 +133,20 @@ export default function init(root) {
         if (r != run) return
       }
     q.textContent = t
-    cardG()
+    fade($('#gcard'), cardG)
     m.classList.remove('drop')
     void m.offsetWidth
     m.classList.add('drop')
   }
-  $$('#gchips button').forEach((b, i) => {
-    b.onclick = () => showG(i)
-    b.setAttribute('aria-pressed', i == 0)
-  })
-  $('#gsw').onchange = cardG
-  cardG()
-  seen($('.map'), () => showG(0), '-120px')
+  if ($('#gchips')) {
+    $$('#gchips button').forEach((b, i) => {
+      b.onclick = () => showG(i)
+      b.setAttribute('aria-pressed', i == 0)
+    })
+    $('#gsw').onchange = () => fade($('#gcard'), cardG)
+    cardG()
+    seen($('.map'), () => showG(0), '-120px')
+  }
   function roll(el, a, b, f, D0) {
     const id = (el._r = (el._r || 0) + 1),
       t0 = performance.now(),
@@ -149,26 +164,33 @@ export default function init(root) {
     stimer,
     held = calm,
     hover = 0
-  const showS0 = (i, user) => {
-    si = (i + P.length) % P.length
-    const p = P[si],
+  let sr = 0
+  const showS0 = async (i) => {
+    const r = ++sr,
+      p = P[(i + P.length) % P.length],
       b = $('#show'),
-      L = P[(si + P.length - 1) % P.length],
-      R = P[(si + 1) % P.length]
-    const d = $('#sd'),
+      d = $('#sd'),
       m = $('#sm')
+    si = P.indexOf(p)
+    clearTimeout(stimer)
+    $$('.names button:not(#pause)').forEach((x, k) => x.setAttribute('aria-pressed', k == si))
+    const L = P[(si + P.length - 1) % P.length],
+      R = P[(si + 1) % P.length],
+      next = [
+        [d, `/images/home/${p[0]}-d.avif`],
+        [m, `/images/home/${p[0]}-m.avif`],
+        [$('#pl img'), `/images/home/t-${L[0]}.avif`],
+        [$('#pr img'), `/images/home/t-${R[0]}.avif`],
+      ]
+    await Promise.all(next.map((x) => ready(x[1])))
+    if (r != sr) return
+    next.forEach(([el]) => ghost(el))
     b.classList.remove('go')
-    ;[d, m].forEach((x) => x.classList.remove('swap'))
     void b.offsetWidth
     d.removeAttribute('srcset') // only the first project has a phone-size copy
-    d.src = `/images/home/${p[0]}-d.avif`
+    next.forEach(([el, src]) => (el.src = src))
     d.alt = p[1] + ' website on a computer'
-    m.src = `/images/home/${p[0]}-m.avif`
-    $('#surl').textContent = p[2]
-    $('#pl img').src = `/images/home/t-${L[0]}.avif`
-    $('#pr img').src = `/images/home/t-${R[0]}.avif`
-    $$('.names button:not(#pause)').forEach((x, k) => x.setAttribute('aria-pressed', k == si))
-    ;[d, m].forEach((x) => x.classList.add('swap'))
+    fade($('#surl'), () => ($('#surl').textContent = p[2]))
     b.classList.add('go')
     loop()
   }
@@ -180,30 +202,32 @@ export default function init(root) {
     $('#pause path').setAttribute('d', held ? 'M8 5v14l11-7z' : 'M7 5h4v14H7zM13 5h4v14h-4z')
     $('#pause').setAttribute('aria-label', held ? 'Play the slideshow' : 'Pause the slideshow')
   }
-  $$('.names button:not(#pause)').forEach((b, i) => (b.onclick = () => showS0(i)))
-  $('#pl').onclick = () => showS0(si - 1)
-  $('#pr').onclick = () => showS0(si + 1)
-  $('#pause').onclick = () => {
-    held = !held
-    pauseIcon()
-    loop()
-  }
-  pauseIcon()
-  $('#show').onpointerenter = (e) => {
-    if (e.pointerType == 'mouse') {
-      hover = 1
+  if ($('#show')) {
+    $$('.names button:not(#pause)').forEach((b, i) => (b.onclick = () => showS0(i)))
+    $('#pl').onclick = () => showS0(si - 1)
+    $('#pr').onclick = () => showS0(si + 1)
+    $('#pause').onclick = () => {
+      held = !held
+      pauseIcon()
       loop()
     }
+    pauseIcon()
+    $('#show').onpointerenter = (e) => {
+      if (e.pointerType == 'mouse') {
+        hover = 1
+        loop()
+      }
+    }
+    $('#show').onpointerleave = () => {
+      hover = 0
+      loop()
+    }
+    document.addEventListener('visibilitychange', loop, { signal })
+    watch((e) => {
+      hover = e[0].isIntersecting ? 0 : 1
+      loop()
+    }).observe($('#show'))
   }
-  $('#show').onpointerleave = () => {
-    hover = 0
-    loop()
-  }
-  document.addEventListener('visibilitychange', loop, { signal })
-  watch((e) => {
-    hover = e[0].isIntersecting ? 0 : 1
-    loop()
-  }).observe($('#show'))
   // dashboards: example data only
   const wave = (b, t, w, n) =>
     Array.from({ length: 30 }, (_, i) => {
@@ -223,10 +247,12 @@ export default function init(root) {
       roll(b, 0, v, fm(b.dataset.m), 1100)
     })
   const chart = (title, data, money) =>
-    `<div class="view" role="group" aria-label="View"><button aria-pressed="true" data-w="g">Graph</button><button aria-pressed="false" data-w="w">Today</button></div><div class="w1"><div class="ct"><h3>${title}</h3><button class="lk">Table</button><div class="rng" role="group" aria-label="Range"><button aria-pressed="false" data-r="7">7 days</button><button aria-pressed="true" data-r="30">30 days</button></div></div><div class="plot" tabindex="0" role="img"></div></div>`
+    `<div class="view" data-glide role="group" aria-label="View"><button aria-pressed="true" data-w="g">Graph</button><button aria-pressed="false" data-w="w">Today</button></div><div class="w1"><div class="ct"><h3>${title}</h3><button class="lk">Table</button><div class="rng" data-glide role="group" aria-label="Range"><button aria-pressed="false" data-r="7">7 days</button><button aria-pressed="true" data-r="30">30 days</button></div></div><div class="plot" tabindex="0" role="img"></div></div>`
   const f = (v) => (v >= 1000 ? (v / 1000).toFixed(v % 1000 ? 1 : 0) + 'k' : v)
-  let CH = null
-  const draw = () => {
+  let CH = null,
+    was = null,
+    mr = 0
+  const draw = (morph) => {
     if (!CH) return
     const el = $('.plot'),
       D = CH.data.slice(-CH.r),
@@ -266,6 +292,40 @@ export default function init(root) {
       `${CH.title}. Latest ${CH.money ? inr(D[n]) : D[n]} on ${X[n]}, highest ${CH.money ? inr(mx) : mx}. Use left and right arrows to read each day.`,
     )
     el.innerHTML = `<svg viewBox="0 0 ${w} ${h}">${g}${ti.map((i) => `<text x="${x(i)}" y="${h - 6}" text-anchor="${i == 0 ? 'start' : i == n ? 'end' : 'middle'}">${X[i]}</text>`).join('')}<path class="ar" d="${ln}L${x(n)} ${y(0)}L${x(0)} ${y(0)}Z"/><path class="ln" pathLength="1" d="${ln}"/><circle cx="${x(n)}" cy="${y(D[n])}" r="5" fill="#1b50dc" stroke="#fff" stroke-width="2"/><text class="ev" x="${x(n) + 10}" y="${y(D[n]) + 5}">${pre + f(D[n])}</text><g class="cr" opacity="0"><path stroke="#7d9ae0" d="M0 ${t}V${h - b}"/><circle r="6" fill="#1b50dc" stroke="#fff" stroke-width="2.500"/></g></svg><div class="tip"></div>`
+    // graph morph: read the old and new lines at the same 90 points and blend between them
+    const now = (u) => {
+        const q = u * n,
+          i = Math.floor(q)
+        return (D[i] + ((D[i + 1] ?? D[i]) - D[i]) * (q - i)) / top
+      },
+      old = was,
+      id = ++mr
+    was = now
+    if (morph && old && !calm) {
+      const li = $('.ln'),
+        ar = $('.ar'),
+        t0 = performance.now()
+      el.classList.add('mo')
+      const step = (tm) => {
+        if (id != mr || !li.isConnected) return
+        const k = Math.min(1, Math.max(0, (tm - t0) / 520)),
+          e = 1 - (1 - k) ** 3
+        if (k == 1) {
+          li.setAttribute('d', ln)
+          ar.setAttribute('d', `${ln}L${x(n)} ${y(0)}L${x(0)} ${y(0)}Z`)
+          return
+        }
+        const ps = Array.from({ length: 91 }, (_, j) => {
+          const u = j / 90,
+            v = old(u) * (1 - e) + now(u) * e
+          return `${(l + u * (w - l - r)).toFixed(1)} ${(t + (1 - v) * (h - t - b)).toFixed(1)}`
+        }).join('L')
+        li.setAttribute('d', 'M' + ps)
+        ar.setAttribute('d', `M${ps}L${x(n)} ${y(0)}L${x(0)} ${y(0)}Z`)
+        requestAnimationFrame(step)
+      }
+      step(t0)
+    } else el.classList.remove('mo')
     let cur = n
     const c = $('.cr'),
       tp = $('.tip'),
@@ -303,24 +363,35 @@ export default function init(root) {
     $$('.view button').forEach(
       (b) =>
         (b.onclick = () => {
-          pn.dataset.v = b.dataset.w
           $$('.view button').forEach((x) => x.setAttribute('aria-pressed', x == b))
-          if (b.dataset.w == 'g') draw()
+          const box = b.dataset.w == 'g' ? $('.w2') : $('.w1')
+          fade(box, () => {
+            pn.dataset.v = b.dataset.w
+            if (b.dataset.w == 'g') draw()
+            if (!calm)
+              (b.dataset.w == 'g' ? $('.w1') : $('.w2')).animate(
+                [
+                  { opacity: 0, translate: '0 6px' },
+                  { opacity: 1, translate: '0 0' },
+                ],
+                { duration: 380, easing: 'cubic-bezier(.22,1,.36,1)' },
+              )
+          })
         }),
     )
-    draw()
+    draw(1)
     $$('.rng button').forEach(
       (b) =>
         (b.onclick = () => {
           CH.r = +b.dataset.r
           $$('.rng button').forEach((x) => x.setAttribute('aria-pressed', x == b))
-          draw()
+          draw(1)
         }),
     )
     $('.lk').onclick = (e) => {
       CH.table = !CH.table
       e.target.textContent = CH.table ? 'Graph' : 'Table'
-      draw()
+      fade($('.plot'), () => draw())
     }
   }
   let rw = innerWidth
@@ -441,20 +512,37 @@ export default function init(root) {
   ]
   const showS = (i) => {
     pick($('#stabs'), i)
+    if (!$('#spanel').firstChild) {
+      S[i][1]()
+      return count()
+    }
+    // the graph, tabs and totals stay put and change shape; only the words fade
     S[i][1]()
     count()
+    if (!calm)
+      $$('.kp div,.w2 > *,.ct h3', $('#spanel')).forEach((e, k) =>
+        e.animate(
+          [
+            { opacity: 0, translate: '0 8px' },
+            { opacity: 1, translate: '0 0' },
+          ],
+          { duration: 420, delay: Math.min(k, 5) * 35, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' },
+        ),
+      )
   }
-  $$('#stabs button').forEach((b, i) => (b.onclick = () => showS(i)))
-  tabs($('#stabs'))
-  showS(0)
-  seen(
-    $('#spanel'),
-    () => {
-      draw()
-      count()
-    },
-    '-140px',
-  )
+  if ($('#stabs')) {
+    $$('#stabs button').forEach((b, i) => (b.onclick = () => showS(i)))
+    tabs($('#stabs'))
+    showS(0)
+    seen(
+      $('#spanel'),
+      () => {
+        draw()
+        count()
+      },
+      '-140px',
+    )
+  }
   // chat bot
   const DAY = [
     ['10:00 am', 'Check-up'],
@@ -595,33 +683,35 @@ export default function init(root) {
     if (had) $('#opts button').focus({ preventScroll: true })
     $('#msgs').scrollTop = 1e6
   }
-  day()
-  go('start', '', 1)
-  $('#ask').onsubmit = (e) => {
-    e.preventDefault()
-    const v = $('#askin').value.trim()
-    if (!v) return
-    $('#askin').value = ''
-    const t = v.toLowerCase(),
-      slot = DAY.find((x) => !x[1] && t.includes(x[0].split(' ')[0].replace(':00', '')))
-    go(
-      /cancel/.test(t)
-        ? 'no'
-        : /price|cost|much|charge|fee|kitn/.test(t)
-          ? 'price'
-          : /time|timing|open|close|when|kab/.test(t)
-            ? 'time'
-            : /person|human|call|doctor|talk/.test(t)
-              ? 'human'
-              : /book|visit|appoint|pain|clean|check/.test(t)
-                ? 'book'
-                : /thank|ok|bye/.test(t)
-                  ? 'bye'
-                  : /^(hi|hello|hey|namaste|sat sri akal)/.test(t)
-                    ? 'lost'
-                    : 'lost',
-      v,
-    )
+  if ($('#ask')) {
+    day()
+    go('start', '', 1)
+    $('#ask').onsubmit = (e) => {
+      e.preventDefault()
+      const v = $('#askin').value.trim()
+      if (!v) return
+      $('#askin').value = ''
+      const t = v.toLowerCase(),
+        slot = DAY.find((x) => !x[1] && t.includes(x[0].split(' ')[0].replace(':00', '')))
+      go(
+        /cancel/.test(t)
+          ? 'no'
+          : /price|cost|much|charge|fee|kitn/.test(t)
+            ? 'price'
+            : /time|timing|open|close|when|kab/.test(t)
+              ? 'time'
+              : /person|human|call|doctor|talk/.test(t)
+                ? 'human'
+                : /book|visit|appoint|pain|clean|check/.test(t)
+                  ? 'book'
+                  : /thank|ok|bye/.test(t)
+                    ? 'bye'
+                    : /^(hi|hello|hey|namaste|sat sri akal)/.test(t)
+                      ? 'lost'
+                      : 'lost',
+        v,
+      )
+    }
   }
   // accordion, questions, message builder
   $$('.qa').forEach((q) => {
@@ -635,21 +725,23 @@ export default function init(root) {
       })
     }
   })
-  $('#moreq').onclick = (e) => {
-    $('#qas').classList.add('all')
-    const n = $('.qa.extra button')
-    n.focus()
-    e.target.remove()
-  }
-  $('#askme').onsubmit = (e) => {
-    e.preventDefault()
-    const v = $('#myq').value.trim()
-    if (!v) {
-      $('#myq').focus()
-      return
+  if ($('#moreq'))
+    $('#moreq').onclick = (e) => {
+      $('#qas').classList.add('all')
+      const n = $('.qa.extra button')
+      n.focus()
+      e.target.remove()
     }
-    window.open(wa('Hi EaseBuilds, I have a question: ' + v), '_blank', 'noopener')
-  }
+  if ($('#askme'))
+    $('#askme').onsubmit = (e) => {
+      e.preventDefault()
+      const v = $('#myq').value.trim()
+      if (!v) {
+        $('#myq').focus()
+        return
+      }
+      window.open(wa('Hi EaseBuilds, I have a question: ' + v), '_blank', 'noopener')
+    }
   const need = () => {
     const v = $$('#need :checked').map((x) => x.value),
       t = v.length > 1 ? v.slice(0, -1).join(', ') + ' and ' + v.at(-1) : v[0]
@@ -657,36 +749,48 @@ export default function init(root) {
       v.length ? `Hi EaseBuilds, I need ${t} for my business.` : 'Hi EaseBuilds, I would like to talk about a project.',
     )
   }
-  $('#need').onchange = need
-  need()
+  if ($('#need')) {
+    $('#need').onchange = need
+    need()
+  }
 
   // video and posters
-  const T = $('#teaser')
-  if (!calm && !navigator.connection?.saveData)
-    watch((e) => (e[0].isIntersecting ? T.play().catch(() => {}) : T.pause()), { threshold: 0.35 }).observe(T)
-  const dlg = $('#dlg'),
-    openD = (h) => {
-      $('#dbody').innerHTML = h
-      dlg.showModal()
+  if ($('#teaser')) {
+    const T = $('#teaser')
+    if (!calm && !navigator.connection?.saveData)
+      watch((e) => (e[0].isIntersecting ? T.play().catch(() => {}) : T.pause()), { threshold: 0.35 }).observe(T)
+    const dlg = $('#dlg'),
+      openD = (h) => {
+        $('#dbody').innerHTML = h
+        dlg.showModal()
+      }
+    $('#play').onclick = () => {
+      openD('<video src="/images/home/promo.mp4" controls autoplay playsinline width="608" height="1080"></video>')
+      T.pause()
     }
-  $('#play').onclick = () => {
-    openD('<video src="/images/home/promo.mp4" controls autoplay playsinline width="608" height="1080"></video>')
-    T.pause()
+    $$('.post').forEach(
+      (b) =>
+        (b.onclick = () =>
+          openD(`<img src="/images/home/post${b.dataset.p}.avif" alt="${b.firstElementChild.alt}" width="588" height="735">`)),
+    )
+    const shut = async () => {
+      if (!calm) await dlg.animate({ opacity: 0, scale: 0.97 }, { duration: 180, easing: 'ease-in' }).finished
+      dlg.close()
+    }
+    $('#x').onclick = shut
+    dlg.oncancel = (e) => {
+      e.preventDefault()
+      shut()
+    }
+    dlg.onclick = (e) => e.target == dlg && shut()
+    dlg.onclose = () => ($('#dbody').textContent = '')
   }
-  $$('.post').forEach(
-    (b) =>
-      (b.onclick = () =>
-        openD(`<img src="/images/home/post${b.dataset.p}.avif" alt="${b.firstElementChild.alt}" width="588" height="735">`)),
-  )
-  $('#x').onclick = () => dlg.close()
-  dlg.onclick = (e) => e.target == dlg && dlg.close()
-  dlg.onclose = () => ($('#dbody').textContent = '')
   // price helper
   $$('#ctabs button').forEach(
     (b, i) =>
       (b.onclick = () => {
         $$('#ctabs button').forEach((x) => x.setAttribute('aria-pressed', x == b))
-        $$('#form fieldset').forEach((x, k) => x.classList.toggle('on', k == i))
+        fade($('#form'), () => $$('#form fieldset').forEach((x, k) => x.classList.toggle('on', k == i)))
       }),
   )
   let co = 0,
@@ -724,11 +828,14 @@ export default function init(root) {
         : 'Hi EaseBuilds, I would like to talk about a project.',
     )
   }
-  $('#form').onchange = calc
-  calc()
+  if ($('#form')) {
+    $('#form').onchange = calc
+    calc()
+  }
   return () => {
     ctl.abort()
     obs.forEach((x) => x.disconnect())
     clearTimeout(stimer)
+    stopGlide()
   }
 }

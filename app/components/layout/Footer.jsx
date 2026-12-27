@@ -70,7 +70,7 @@ export default function Footer() {
             <ul>
               <li><a className={link} href={waLink('Hi EaseBuilds, I would like to talk about a project.')} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
               <li><a className={link} href="tel:+916283380110">Call Nitin</a></li>
-              <li><a className={link} href="mailto:easebuilds.in@gmail.com">easebuilds.in@gmail.com</a></li>
+              <li><a className={link} href="mailto:nitin@easebuilds.in">nitin@easebuilds.in</a></li>
             </ul>
             <address className="mt-2 not-italic leading-snug">
               Balbir Colony, Near Balson Palace, Opp. Urban Estate, Patiala, Punjab 147001
