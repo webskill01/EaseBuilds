@@ -1,0 +1,559 @@
+/* Blog list and articles. Scoped under .hm like the rest of the redesign. */
+.hm .tpl {
+  background: #fff;
+  color: var(--navy);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.hm .tph {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 8px 8px 20px;
+  background: var(--pale);
+  border-bottom: 1px solid var(--line);
+}
+.hm .tph p {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--deep);
+}
+.hm .cp {
+  flex: none;
+  min-width: 92px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 11px;
+  font-weight: 600;
+  background: var(--blue);
+  color: #fff;
+  transition: background-color 0.15s;
+}
+.hm .cp:hover {
+  background-color: var(--deep);
+}
+.hm .tpl .tpx {
+  margin: 0;
+  max-width: none;
+  padding: 18px 20px 20px;
+  overflow-wrap: anywhere;
+}
+
+/* list: hero */
+.hm .rdy .stack {
+  margin-top: 16px;
+}
+.hm .rdy .tpl {
+  border: 0;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 34px 60px -30px rgb(2 12 60 / 0.8);
+}
+.hm .rdy .tpx {
+  flex: 1;
+  font-size: 1.12rem;
+}
+.hm .rdy .more {
+  margin: 0 20px 20px;
+  color: var(--blue);
+}
+
+/* list: articles */
+.hm .arts {
+  padding: clamp(56px, 7vw, 100px) 0;
+  background: var(--pale);
+  scroll-margin-top: 40px;
+}
+.hm .arts .top {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px 40px;
+  margin-bottom: 24px;
+}
+.hm .find {
+  position: relative;
+  width: min(380px, 100%);
+}
+.hm .find svg {
+  position: absolute;
+  left: 16px;
+  top: 15px;
+  width: 24px;
+  stroke: var(--blue);
+}
+.hm .find input {
+  width: 100%;
+  height: 54px;
+  padding: 0 16px 0 50px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--navy);
+  font: inherit;
+}
+.hm .find input::placeholder {
+  color: #55689a;
+}
+.hm .cnt {
+  margin: 18px 0 14px;
+}
+.hm .cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.hm .cards li[hidden] {
+  display: none;
+}
+.hm .cards a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: #fff;
+  overflow: hidden;
+  text-decoration: none;
+  transition:
+    border-color 0.15s,
+    translate 0.2s;
+}
+.hm .cards a:hover {
+  border-color: var(--blue);
+  translate: 0 -3px;
+}
+.hm .cards img {
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+}
+.hm .cards a > div {
+  padding: 20px 22px 24px;
+}
+.hm .cards p {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--blue);
+}
+.hm .cards h3 {
+  margin: 8px 0 10px;
+  font-size: 1.4rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.hm .cards span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  color: #2c3f74;
+}
+.hm .none {
+  padding: 40px 0;
+}
+.hm .none h3 {
+  font-size: 1.6rem;
+  font-weight: 650;
+}
+.hm .none p {
+  margin: 6px 0 20px;
+}
+
+/* article: header */
+.hm .read {
+  position: fixed;
+  z-index: 60;
+  inset: 0 0 auto;
+  height: 4px;
+  background: #8fb3ff;
+  transform-origin: 0 0;
+  scale: 0 1;
+}
+@supports (animation-timeline: scroll()) {
+  .hm .read {
+    animation: read linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes read {
+  to {
+    scale: 1 1;
+  }
+}
+.hm .inner > .ahead {
+  min-height: 0;
+  padding: 150px 0 64px;
+}
+.hm .ahead .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 70px);
+  align-items: center;
+}
+.hm .inner .ahead h1 {
+  font-size: clamp(2.1rem, 1.3rem + 2.5vw, 3.6rem);
+  line-height: 1.08;
+}
+.hm .ahead .cat {
+  margin: 0 0 14px;
+  font-weight: 600;
+}
+.hm .ahead .cat a {
+  text-underline-offset: 4px;
+}
+.hm .ahead .by {
+  margin-top: 22px;
+}
+.hm .ahead .by span {
+  display: block;
+}
+.hm .ahead img {
+  width: 100%;
+  aspect-ratio: 3/2;
+  object-fit: cover;
+  border-radius: 22px;
+}
+
+/* article: body */
+.hm .abody {
+  padding: clamp(40px, 6vw, 80px) 0;
+  background: #fff;
+}
+.hm .abody > .wrap {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 46rem);
+  justify-content: center;
+  gap: clamp(36px, 6vw, 90px);
+}
+.hm .abody aside > div {
+  position: sticky;
+  top: 110px;
+  max-height: calc(100svh - 130px);
+  overflow-y: auto;
+}
+.hm .abody aside h2 {
+  font-size: 1.25rem;
+  letter-spacing: 0;
+  margin-bottom: 10px;
+}
+.hm .toc {
+  display: grid;
+  gap: 2px;
+}
+.hm .toc a {
+  padding: 8px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  line-height: 1.3;
+  color: #2c3f74;
+}
+.hm .toc a:hover {
+  background: var(--pale);
+}
+.hm .toc a[aria-current] {
+  background: var(--pale);
+  color: var(--blue);
+  font-weight: 600;
+}
+.hm .abody aside .b {
+  width: 100%;
+  margin-top: 18px;
+}
+.hm .tocm {
+  display: none;
+}
+.hm .bc {
+  font-size: 1.2rem;
+  line-height: 1.65;
+}
+.hm .bc section {
+  scroll-margin-top: 110px;
+}
+.hm .bc section + section,
+.hm .bc .cta {
+  margin-top: 52px;
+}
+.hm .bc h2 {
+  font-size: clamp(1.75rem, 1.4rem + 1.1vw, 2.3rem);
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+.hm .bc h3 {
+  font-size: 1.5rem;
+  font-weight: 650;
+  line-height: 1.2;
+  margin: 34px 0 12px;
+}
+.hm .bc h4 {
+  font-size: 1.25rem;
+  font-weight: 650;
+  line-height: 1.3;
+  margin: 22px 0 6px;
+}
+.hm .bc :is(p, ul, ol, .tpl, .box, .tw, .cols) {
+  margin: 0 0 20px;
+}
+.hm .bc :is(ul, ol) {
+  padding-left: 24px;
+}
+.hm .bc ul {
+  list-style: disc;
+}
+.hm .bc ol {
+  list-style: decimal;
+}
+.hm .bc li {
+  margin-bottom: 10px;
+  padding-left: 4px;
+}
+.hm .bc li::marker {
+  color: var(--blue);
+}
+.hm .bc strong {
+  font-weight: 650;
+}
+.hm .bc a:not(.b) {
+  text-decoration: underline;
+  color: var(--blue);
+  text-underline-offset: 3px;
+}
+.hm .bc .box {
+  padding: 22px 24px;
+  border-radius: 18px;
+  background: var(--pale);
+}
+.hm .bc .box .box {
+  background: #fff;
+}
+.hm .bc .cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.hm .bc .cols > * {
+  margin: 0;
+}
+.hm .bc .pt {
+  padding-top: 16px;
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.hm .bc :is(.box, .cols, .pt, .cta, .tpl, td, li) > :last-child {
+  margin-bottom: 0;
+}
+.hm .bc :is(.box, .pt, .cols > div) > :first-child {
+  margin-top: 0;
+}
+.hm .bc .fl {
+  display: flex;
+  gap: 10px;
+  align-items: start;
+  margin-bottom: 8px;
+}
+.hm .bc .fl > span:first-child {
+  color: var(--blue);
+  font-weight: 700;
+}
+.hm .bc .mono {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 1.02rem;
+  overflow-wrap: anywhere;
+}
+.hm .bc .tw {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.hm .bc table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+.hm .bc :is(th, td) {
+  padding: 14px 18px;
+  text-align: left;
+  vertical-align: top;
+}
+.hm .bc th {
+  background: var(--pale);
+  font-weight: 650;
+}
+.hm .bc td {
+  border-top: 1px solid var(--line);
+}
+.hm .bc .cta {
+  padding: 34px 32px;
+  border-radius: 24px;
+  background: var(--grad);
+  color: #fff;
+}
+.hm .bc .cta h3 {
+  margin-top: 0;
+  font-size: 1.7rem;
+}
+.hm .bc .cta .b {
+  background: #fff;
+  color: var(--deep);
+}
+.hm .abody footer {
+  margin-top: 48px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+.hm .abody footer b {
+  display: block;
+  font-weight: 650;
+}
+.hm .shr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+.hm .shr span {
+  margin-right: 6px;
+  font-weight: 600;
+}
+.hm .shr :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: var(--pale);
+  color: var(--deep);
+  font-weight: 600;
+  text-decoration: none;
+}
+.hm .shr :is(a, button):hover {
+  background: #dbe7ff;
+}
+
+@media (max-width: 1099px) {
+  .hm .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hm .abody > .wrap {
+    grid-template-columns: minmax(0, 46rem);
+  }
+  .hm .abody aside {
+    display: none;
+  }
+  .hm .tocm {
+    display: block;
+    margin-bottom: 32px;
+    border-radius: 16px;
+    background: var(--pale);
+  }
+  .hm .tocm summary {
+    padding: 14px 18px;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .hm .tocm .toc {
+    padding: 0 8px 12px;
+  }
+  .hm .tocm .toc a {
+    padding-block: 11px;
+  }
+}
+@media (max-width: 799px) {
+  .hm .arts .top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hm .find {
+    width: 100%;
+  }
+  .hm .cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .hm .inner > .ahead {
+    padding: 118px 0 40px;
+  }
+  .hm .ahead .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hm .bc {
+    font-size: 1.125rem;
+  }
+  .hm .bc .cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hm .bc :is(th, td) {
+    padding: 12px 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hm .cards a {
+    transition: none;
+  }
+}
+
+.hm .bc em {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-style: italic;
+  box-shadow: none;
+}
+.hm .bc :is(p, li) {
+  font-size: inherit;
+  color: inherit;
+}
+.hm .bc .lead {
+  margin-bottom: 8px;
+  font-weight: 650;
+}
+.hm .bc :is(.tph p, .tpx) {
+  margin: 0;
+}
+.hm .bc .tph p {
+  font-size: 1.05rem;
+  color: var(--deep);
+}
+.hm .bc ul:has(> .fl) {
+  list-style: none;
+  padding: 0;
+}
+.hm .bc .tw:not(:has(table)) {
+  border: 0;
+}
+@media (min-width: 1100px) {
+  .hm .cards .lead1 {
+    grid-column: 1/-1;
+  }
+  .hm .cards .lead1 a {
+    flex-direction: row;
+    align-items: center;
+  }
+  .hm .cards .lead1 img {
+    width: 50%;
+    aspect-ratio: 16/9;
+  }
+  .hm .cards .lead1 a > div {
+    padding: 28px 44px;
+  }
+  .hm .cards .lead1 h3 {
+    font-size: 2.1rem;
+    line-height: 1.12;
+  }
+}
+.hm .bc .b {
+  padding-block: 10px;
+  line-height: 1.25;
+  text-align: center;
+}
