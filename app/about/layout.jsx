@@ -73,7 +73,7 @@ export default function AboutLayout({ children }) {
       '@type': 'PostalAddress',
       addressLocality: 'Patiala',
       addressRegion: 'Punjab',
-      postalCode: '147001',
+      postalCode: '147002',
       addressCountry: 'IN',
     },
     

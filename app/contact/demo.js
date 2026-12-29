@@ -18,7 +18,7 @@ export default function init(root) {
   root.querySelector('#mpb').onclick = () => {
     const f = document.createElement('iframe')
     f.src =
-      'https://maps.google.com/maps?q=8CQQ%2BQXF%20Balbir%20Colony%2C%20Patiala%2C%20Punjab%20147001&z=16&output=embed'
+      'https://maps.google.com/maps?q=8CQQ%2BQXF%20Balbir%20Colony%2C%20Patiala%2C%20Punjab%20147002&z=16&output=embed'
     f.title = 'EaseBuilds Office Location Patiala'
     f.referrerPolicy = 'no-referrer-when-downgrade'
     root.querySelector('#mpv').replaceChildren(f)

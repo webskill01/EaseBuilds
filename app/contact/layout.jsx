@@ -94,10 +94,10 @@ export default function ContactLayout({ children }) {
       ],
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'Balbir Colony, Near Balson Palace, Opp. Urban Estate',
+        streetAddress: 'Balbir Colony, Near Balson Palace, Opp. Urban Estate Phase-1',
         addressLocality: 'Patiala',
         addressRegion: 'Punjab',
-        postalCode: '147001',
+        postalCode: '147002',
         addressCountry: 'IN'
       },
       geo: {

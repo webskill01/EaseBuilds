@@ -6,7 +6,7 @@ import { waLink } from '@/lib/wa'
 import ContactForm from './ContactForm'
 import { CONTACT_FAQS } from './data'
 
-const MAP = 'https://maps.google.com/?q=8CQQ%2BQXF+Balbir+Colony+Patiala+Punjab+147001'
+const MAP = 'https://maps.google.com/?q=8CQQ%2BQXF+Balbir+Colony+Patiala+Punjab+147002'
 
 const WAYS = [
   [
@@ -101,7 +101,7 @@ export default function ContactPage() {
                 <div className="adr">
                   <p>
                     <b>Address</b>
-                    Balbir Colony, Near Balson Palace, Opp. Urban Estate, Patiala, Punjab 147001, India
+                    Balbir Colony, Near Balson Palace, Opp. Urban Estate Phase-1, Patiala, Punjab 147002, India
                   </p>
                   <p>
                     <b>Business Hours</b>

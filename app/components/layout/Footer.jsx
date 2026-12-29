@@ -69,7 +69,7 @@ export default function Footer() {
               <li><a className={link} href="mailto:nitin@easebuilds.in">nitin@easebuilds.in</a></li>
             </ul>
             <address className="mt-2 not-italic leading-snug">
-              Balbir Colony, Near Balson Palace, Opp. Urban Estate, Patiala, Punjab 147001
+              Balbir Colony, Near Balson Palace, Opp. Urban Estate Phase-1, Patiala, Punjab 147002
             </address>
           </div>
         </div>
